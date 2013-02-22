@@ -1,0 +1,1 @@
+There's tips for using crouton floating all around the interwebs.  This wiki is for collecting them in one space.  Anything core to the usage of crouton will probably be moved into the [README](https://github.com/dnschneid/crouton/blob/master/README.md), but device- and environment-specific usage tips can find a home here.
