@@ -35,7 +35,7 @@ you have any more tips, please share them!
 ### CR-48
 The CR-48 touchpad does not function without the addition of Xephyr. This also kills 3D acceleration.
 To enable:
-sudo sh -e ~/Downloads/crouton -t xephyr,xfce -u
+`sudo sh -e ~/Downloads/crouton -t xephyr,xfce -u`
 
 ## Distributions
 
