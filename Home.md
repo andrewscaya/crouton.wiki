@@ -12,25 +12,24 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 
 ## Devices
 ### Chrome Pixel
-The Pixel is fully supported by crouton with only a few minor caveats you need to 
-keep in mind.
+The Pixel is fully supported by crouton with only a few minor caveats you need to keep in mind.
 
-When issuing the command to build your chroot, you will want to add '-t touch' to 
-your command. If you are adding a WM '-t touch,xfce' is how to do it.
+When issuing the command to build your chroot, you will want to add `-t touch` to your command. If you are adding a desktop environment target such as Xfce or Unity, you can combine it with touch via something like `-t touch,xfce`.
 
-Be aware that until your favorite window manager supports HiDPI, results may vary.  
-Users are having good luck using XFCE with a few minor tweaks:
+Be aware that until your favorite window manager supports high-DPI displays, results may vary.  Users are having good luck using Xfce with a few minor tweaks:
 
- 1. In XFCE, right-click the desktop and choose Desktop Settings.
- 2. In Icons tab, set icon size to 150.
- 3. Close window.
- 4. Right-click the desktop Applications > Settings > Appearance.
+ 1. In Xfce, right-click the desktop and choose Desktop Settings.
+ 2. In Icons tab, increase the icon size. Recommended: 72.
+ 3. Close the window.
+ 4. Right-click the desktop and choose Applications > Settings > Appearance.
  5. In the Icons tab, select Humanity, Humanity-Dark, or Tango. GNOME icons are not resolution independent.
- 6. In Fonts tab, enable Custom DPI and set it to 150.
+ 6. In Fonts tab, enable Custom DPI and set it to 150, or adjust to your liking.
  7. Close window.
+ 8. Right-click the desktop and choose Applications > Settings > Panel.
+ 9. Use the slider to increase the size of the panel.  Recommended for ease of touch: 72.
+ 10. Close the window.
 
-This should give you an interface normal humans are capable of working with. If
-you have any more tips, please share them!
+This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
 ### CR-48
 The CR-48 touchpad does not function without the addition of Xephyr. This also kills 3D acceleration.
