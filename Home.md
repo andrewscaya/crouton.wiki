@@ -11,6 +11,26 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 ## Installer
 
 ## Devices
+### Chrome Pixel
+The Pixel is fully supported by crouton with only a few minor caveats you need to 
+keep in mind.
+
+When issuing the command to build your chroot, you will want to add '-t touch' to 
+your command. If you are adding a WM '-t touch,xfce' is how to do it.
+
+Be aware that until your favorite window manager supports HiDPI, results may vary.  
+Users are having good luck using XFCE with a few minor tweaks:
+
+ 1. In XFCE, right-click the desktop and choose Desktop Settings.
+ 2. In Icons tab, set icon size to 150.
+ 3. Close window.
+ 4. Right-click the desktop Applications > Settings > Appearance.
+ 5. In the Icons tab, select Humanity, Humanity-Dark, or Tango. GNOME icons are not resolution independent.
+ 6. In Fonts tab, enable Custom DPI and set it to 150.
+ 7. Close window.
+
+This should give you an interface normal humans are capable of working with. If
+you have any more tips, please share them!
 
 ## Distributions
 
