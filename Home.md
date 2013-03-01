@@ -32,6 +32,11 @@ Users are having good luck using XFCE with a few minor tweaks:
 This should give you an interface normal humans are capable of working with. If
 you have any more tips, please share them!
 
+### CR-48
+The CR-48 touchpad does not function without the addition of Xephyr. This also kills 3D acceleration.
+To enable:
+sudo sh -e ~/Downloads/crouton -t xephyr,xfce -u
+
 ## Distributions
 
 ## Desktop Environments
