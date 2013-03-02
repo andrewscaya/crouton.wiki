@@ -40,4 +40,12 @@ To enable:
 
 ## Desktop Environments
 
+### XFCE
+
+* Special characters not showing in Vim, Terminal and other app?
+
+```sh   
+      export LANG=en_US.UTF-8
+```
+
 ## Applications
