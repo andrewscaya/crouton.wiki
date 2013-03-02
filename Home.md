@@ -53,7 +53,7 @@ To enable:
 * we can get awesome running under crouton, pretty awesome!
 Here are some steps (some are just lazy hacks)
 
- 1. make a copy of the startxfce4 (the one under chroot ), rename to awesome, replace any xfce4 string there to 'awesome'
+ 1. make a copy of the startxfce4 (the one under chroot ), rename to startawesome, replace any xfce4 string there to 'awesome'
  2. add the following xinitrc to ... chroot/precise/home/your_user_name/.config/awesome/ folder http://awesome.naquadah.org/wiki/Autostart 
     for now, I just used the traditional way, disable the other relevant lines such as audio etc
  3. now enter sudo enter-chroot startawesome it simply works.
