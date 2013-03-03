@@ -58,5 +58,6 @@ Here are some steps (some are just lazy hacks)
     for now, I just used the traditional way, disable the other relevant lines such as audio etc
  3. now enter sudo enter-chroot startawesome it simply works.
 
+* on chromebook, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of box!
 
 ## Applications
