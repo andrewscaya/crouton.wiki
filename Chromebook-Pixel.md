@@ -18,13 +18,8 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
  9. Use the slider to increase the size of the panel.  Recommended for ease of touch: 72.
  10. Close the window.
 
+This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
+
 #### Option #2 change resolution
 Trades the extreme definition for more a typical resolution that works perfectly with any window manager.
 http://pastebin.com/NKvgvHzY
-
-#### known Chromebook Pixel issues
-* Back lighting does not work
-* Supported resolutions missing from display settings
-* Volume keys, and brightness keys default to function keys.
-
-This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
