@@ -10,11 +10,16 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 
 ## Installer
 
-## Backups
-**NOTE: Be sure the crouton isn't running when you back it up, or your mileage may vary**
+### Backups
+*NOTE: be sure the chroot isn't running when you back it up, or you will have a bad time.*
 ```
-tar -cjf ~/Downloads/crouton.tar.bz2 -C /usr/local/chroots/nameofcrouton
+tar -cjf ~/Downloads/nameofchroot.tar.bz2 -C /usr/local/chroots nameofchroot
 ```
+You can restore it later using
+```
+tar -xf ~/Downloads/nameofchroot.tar.bz2 -C /usr/local/chroots
+```
+although you may want to run `delete-chroot nameofchroot` first to make sure nothing is there when you extract it.
 ## Devices
 ### [[Chrome Pixel]]
 
