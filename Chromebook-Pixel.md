@@ -21,11 +21,19 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
 #### Option #2 change resolution
-Trades the extreme definition for more a typical resolution that works perfectly with any window manager.  Create a script with the following, and run it whenever you start the chroot:
+Trades the extreme definition for a more standard resolution that works perfectly with any window manager.  Create a script with the following, and run it whenever you start the chroot:
 ```
 xrandr --newmode "1920x1280_60.00"  206.25  1920 2056 2256 2592  1280 1283 1293 1327 -hsync +vsync
 xrandr --addmode eDP1 "1920x1280_60.00"
 xrandr --newmode "1440x960_60.00"  113.75  1440 1528 1672 1904  960 963 973 996 -hsync +vsync                  
 xrandr --addmode eDP1 "1440x960_60.00"
 ```
-You should now be able to access 1920x1280 and 1440x960 internal resolutions from your environment's display settings.
+You should now be able to run either 
+```
+xrandr --output eDP1 --mode "1440x960_60.00"
+```
+Or
+```
+xrandr --output eDP1 --mode "1920x1280_60.00"
+```
+For reasons unknown, the display settings dropdown does not work for our custom resolutions.
