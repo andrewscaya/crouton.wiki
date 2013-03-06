@@ -18,6 +18,7 @@ When issuing the command to build your chroot, you will want to add `-t touch` t
 
 Be aware that until your favorite window manager supports high-DPI displays, results may vary.  Users are having good luck using Xfce with a few minor tweaks:
 
+#### Option #1 change dpi settings
  1. In Xfce, right-click the desktop and choose Desktop Settings.
  2. In Icons tab, increase the icon size. Recommended: 72.
  3. Close the window.
@@ -28,6 +29,9 @@ Be aware that until your favorite window manager supports high-DPI displays, res
  8. Right-click the desktop and choose Applications > Settings > Panel.
  9. Use the slider to increase the size of the panel.  Recommended for ease of touch: 72.
  10. Close the window.
+
+#### Option #2 change resolution
+http://pastebin.com/NKvgvHzY
 
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
