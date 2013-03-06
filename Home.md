@@ -36,6 +36,11 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
 Trades the extreme definition for more a typical resolution that works perfectly with any window manager.
 http://pastebin.com/NKvgvHzY
 
+#### known Chromebook Pixel issues
+* Back lighting does not work
+* Supported resolutions missing from display settings
+* Volume keys, and brightness keys default to function keys.
+
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
 ### CR-48
