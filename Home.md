@@ -21,7 +21,7 @@ tar -xf ~/Downloads/nameofchroot.tar.bz2 -C /usr/local/chroots
 ```
 although you may want to run `delete-chroot nameofchroot` first to make sure nothing is there when you extract it.
 ## Devices
-### [[Chrome Pixel]]
+### [[Chromebook Pixel]]
 
 ### CR-48
 The CR-48 touchpad does not function without the addition of Xephyr. This also kills 3D acceleration.
