@@ -21,19 +21,10 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
 #### Option #2 change resolution
-Trades the extreme definition for a more standard resolution that works perfectly with any window manager.  Create a script with the following, and run it whenever you start the chroot:
+Trades the extreme definition for a more standard resolution that works perfectly with any window manager.  You can use the included `setres` script to change your resolution to something custom.  The script does not do sanity-checking, so you may end up with a blank screen and have to kill the chroot from Chromium OS if you give a strange resolution.  Once you find a resolution you like, you will need to run it whenever you start the chroot.  Some examples:
 ```
-xrandr --newmode "1920x1280_60.00"  206.25  1920 2056 2256 2592  1280 1283 1293 1327 -hsync +vsync
-xrandr --addmode eDP1 "1920x1280_60.00"
-xrandr --newmode "1440x960_60.00"  113.75  1440 1528 1672 1904  960 963 973 996 -hsync +vsync                  
-xrandr --addmode eDP1 "1440x960_60.00"
+setres 1920 1280
+setres 1440 960
+setres 1280 850
 ```
-You should now be able to run either 
-```
-xrandr --output eDP1 --mode "1440x960_60.00"
-```
-Or
-```
-xrandr --output eDP1 --mode "1920x1280_60.00"
-```
-For reasons unknown, the display settings dropdown does not work for our custom resolutions.
+The display settings dropdown does not work for custom resolutions.
