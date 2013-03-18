@@ -1,3 +1,5 @@
+  Installing Linux on the Chromebook Pixel.
+
 ## Requirements
 * USB mouse
 * Flash drive with Ubuntu 12.10 installation ("Live CD").
@@ -68,27 +70,6 @@ exit 0
 ```
 
 10. Restart your Pixel. The resolution may be unset; if so, open Ubuntu's display settings and select 1712x1133.
-### Load audio drivers statically
-### (it's probably better to not load these drivers manually, but instead
-### use module-udev-detect -- see below -- for doing this automatically)
-#load-module module-alsa-sink
-load-module module-alsa-sink control=PCM
-
-#load-module module-alsa-source device=hw:1,0
-#load-module module-oss device="/dev/dsp" sink_name=output source_name=input
-#load-module module-oss-mmap device="/dev/dsp" sink_name=output source_name=input
-#load-module module-null-sink
-#load-module module-pipe-sink
-
-### Automatically load driver modules depending on the hardware available
-#.ifexists module-udev-detect.so
-#load-module module-udev-detect
-#load-module module-udev-detect ignore_dB=1
-
-#.else
-### Use the static hardware detection module (for systems that lack udev/hal support)
-load-module module-detect
-#.endif
 
 11. The volume scale will be useless since the first 20% or so only seems to make an effect. Open `/etc/pulse/default.pa` and find the comment starting with `### Load audio drivers statically`. Change the portion of configuration file to read as:
 
