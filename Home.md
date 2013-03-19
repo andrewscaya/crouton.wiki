@@ -23,10 +23,8 @@ although you may want to run `delete-chroot nameofchroot` first to make sure not
 ## Devices
 ### [[Chromebook Pixel]]
 
-### CR-48
-The CR-48 touchpad does not function without the addition of Xephyr. This also kills 3D acceleration.
-To enable:
-`sudo sh -e ~/Downloads/crouton -t xephyr,xfce -u`
+### Cr-48
+Due to a kernel bug, the trackpad in crouton does not work on the Cr-48 prior to Chromium OS version 3841 (R27). Currently this means you need to be on the dev channel.
 
 ## Distributions
 
