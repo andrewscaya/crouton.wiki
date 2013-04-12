@@ -28,3 +28,16 @@ setres 1440 960
 setres 1280 850
 ```
 The display settings dropdown does not work for custom resolutions.
+
+#### Option #3 set screen size on Xorg so that dpi goes up to 240
+
+Add a file /etc/X11/xorg.conf.d/90-monitor.conf to explicitly set the screen size, i.e. containing
+
+```
+Section "Monitor"
+    Identifier             "<default monitor>"
+    DisplaySize            270 180    # In millimeters
+EndSection
+```
+
+These numbers are actually taken from the Xorg log file in /var/log -- no clear to me why the correct numbers don't end up being used.  Not all apps handle this correctly
