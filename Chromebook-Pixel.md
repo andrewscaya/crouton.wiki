@@ -4,7 +4,16 @@ When issuing the command to build your chroot, you will want to add `-t touch` t
 
 Be aware that until your favorite window manager supports high-DPI displays, results may vary.  Users are having good luck using Xfce with a few minor tweaks:
 
-#### Option #1 change dpi settings
+#### Option #1 - Use X11's `-dpi` flag:
+
+ 1. `sudo enter-chroot`
+ 2. Add `-dpi 239` to `/etc/X11/xinit/xserverrc`, like so:
+        
+        #!/bin/sh
+        exec /usr/bin/X -nolisten tcp "$@" -dpi 239
+
+
+#### Option #2 change dpi settings in Xfce:
 Support for dpi changes are quite spotty... but this way you get to keep text sharp.
 
  1. In Xfce, right-click the desktop and choose Desktop Settings.
@@ -20,7 +29,7 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
 
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
-#### Option #2 change resolution
+#### Option #3 change resolution
 Trades the extreme definition for a more standard resolution that works perfectly with any window manager.  You can use the included `setres` script to change your resolution to something custom.  The script does not do sanity-checking, so you may end up with a blank screen and have to kill the chroot from Chromium OS if you give a strange resolution.  Once you find a resolution you like, you will need to run it whenever you start the chroot.  Some examples:
 ```
 setres 1920 1280
@@ -29,7 +38,7 @@ setres 1280 850
 ```
 The display settings dropdown does not work for custom resolutions.
 
-#### Option #3 set screen size on Xorg so that dpi goes up to 240
+#### Option #4 set screen size on Xorg so that dpi goes up to 240
 
 Add a file /etc/X11/xorg.conf.d/90-monitor.conf to explicitly set the screen size, i.e. containing
 
