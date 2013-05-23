@@ -33,6 +33,7 @@ This should give you an interface normal humans are capable of working with. If 
 Trades the extreme definition for a more standard resolution that works perfectly with any window manager.  You can use the included `setres` script to change your resolution to something custom.  The script does not do sanity-checking, so you may end up with a blank screen and have to kill the chroot from Chromium OS if you give a strange resolution.  Once you find a resolution you like, you will need to run it whenever you start the chroot.  Some examples:
 ```
 setres 1920 1280
+setres 1680 1120
 setres 1440 960
 setres 1280 850
 ```
