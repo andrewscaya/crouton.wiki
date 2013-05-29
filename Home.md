@@ -51,3 +51,4 @@ Here are some steps (some are just lazy hacks)
 * on chromebook, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of box!
 
 ## Applications
+* [[Printing]]
