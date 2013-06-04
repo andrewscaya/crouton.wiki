@@ -57,7 +57,7 @@ This is supposed to work:
 
 However, you may find that the vpn `tap` doesn't always want to go down gracefully, in which case you can try a more aggressive approach:
 
-`$ pkill -9 vpnc`
+`$ sudo pkill -9 vpnc`
 
 ### Optionally Disable Wifi Power Management
 
