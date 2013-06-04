@@ -52,3 +52,4 @@ Here are some steps (some are just lazy hacks)
 
 ## Applications
 * [[Printing]]
+* [[VPNC]] - connect to VPNs not supported by Chromium OS
