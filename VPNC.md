@@ -67,8 +67,8 @@ Chromium OS enables wifi power management by default, which will cause your wifi
 
 Once installed, you can enable or disable wifi power management in your vpnc connect/disconnect scripts as follows:
 
-`$ sudo iwconfig wlan0 power off
-$ sudo iwconfig wlan0 power on`
+<pre>$ sudo iwconfig wlan0 power off
+$ sudo iwconfig wlan0 power on</pre>
 
 ### Optionally Disable Chromium OS Power Management
 
