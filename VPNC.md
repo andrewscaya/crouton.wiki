@@ -39,7 +39,7 @@ built with openssl support):
 
 `vpnc` doesn't seem to work with `tun` devices in a Chromium chroot, but `tap` works just fine.
 
-`sudo vpnc --ifmode tap ~/vpn/myvpn.conf`
+`$ sudo vpnc --ifmode tap ~/vpn/myvpn.conf`
 
 Given a valid `~/vpn/myvpn.conf`, this will create a VPN tunnel that is shared by both the chroot and Chromium OS.
 
@@ -53,12 +53,12 @@ As with the VPN connection itself, `/var/host/shill/resolv.conf` is shared betwe
 
 Chromium OS enables wifi power management by default, which will cause your wifi radio to turn off somewhat aggressively during short idle periods. This can be very inconvenient when using vpnc since there is no auto-reconnect, and especially if your particular VPN requires a token passcode on each connect. You may find it useful to disable wifi power manager while connected to the VPN to help stay connected. This can be accomplished via the `wireless-tools` package:
 
-`sudo apt-get install wireless-tools`
+`$ sudo apt-get install wireless-tools`
 
 Once installed, you can enable or disable wifi power management in your vpnc connect/disconnect scripts as follows:
 
-`sudo iwconfig wlan0 power off
-sudo iwconfig wlan0 power on`
+`$ sudo iwconfig wlan0 power off
+$ sudo iwconfig wlan0 power on`
 
 ### Optionally Disable Chromium OS Power Management
 
