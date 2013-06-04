@@ -49,6 +49,16 @@ The VPNC options for automatically updating DNS don't seem to work, so until som
 
 As with the VPN connection itself, `/var/host/shill/resolv.conf` is shared between the chroot and Chromium OS, so your DNS changes will take effect in both environments.
 
+### Disconnect from the VPN
+
+This is supposed to work:
+
+`$ sudo vpnc-disconnect`
+
+However, you may find that the vpn `tap` doesn't always want to go down gracefully, in which case you can try a more aggressive approach:
+
+`$ pkill -9 vpnc`
+
 ### Optionally Disable Wifi Power Management
 
 Chromium OS enables wifi power management by default, which will cause your wifi radio to turn off somewhat aggressively during short idle periods. This can be very inconvenient when using vpnc since there is no auto-reconnect, and especially if your particular VPN requires a token passcode on each connect. You may find it useful to disable wifi power manager while connected to the VPN to help stay connected. This can be accomplished via the `wireless-tools` package:
