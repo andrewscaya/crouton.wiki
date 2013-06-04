@@ -10,7 +10,7 @@ These instructions assume you are running an Ubuntu chroot and have been tested 
 
 ### Configuration
 
-Create a vpnc conf file as per `man vpnc`. A selection from the man page to help get you started:
+Create a `vpnc` conf file as per `man vpnc`. A selection from the man page to help get you started:
 
 <pre>This is an example vpnc.conf with pre-shared keys:
 
