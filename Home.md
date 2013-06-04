@@ -23,9 +23,6 @@ although you may want to run `delete-chroot nameofchroot` first to make sure not
 ## Devices
 ### [[Chromebook Pixel]]
 
-### Cr-48
-Due to a kernel bug, the trackpad in crouton does not work on the Cr-48 prior to Chromium OS version 3841 (R27). Currently this means you need to be on the dev channel.
-
 ## Distributions
 
 ## Desktop Environments
