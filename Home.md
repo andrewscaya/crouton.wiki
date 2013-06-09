@@ -36,7 +36,7 @@ although you may want to run `sudo delete-chroot nameofchroot` first to make sur
   2. Enter the chroot: `sudo enter-chroot`
   3. Install awesome: `sudo apt-get install awesome`
   4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
-  5. Copy default configuration from /etc/xdg/awesome: `cp -r /etc/xdg/ ~/.config/.`
+  5. Copy default configuration from /etc/xdg/awesome: `cp -r /etc/xdg/awesome/ ~/.config/.`
   6. Start X11 to try it out: `xinit`
 
 * Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
