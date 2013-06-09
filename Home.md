@@ -20,20 +20,14 @@ You can restore it later using
 sudo tar -xf ~/Downloads/nameofchroot.tar.bz2 -C /usr/local/chroots
 ```
 although you may want to run `sudo delete-chroot nameofchroot` first to make sure nothing is there when you extract it.
+
 ## Devices
+
 ### [[Chromebook Pixel]]
 
 ## Distributions
 
 ## Desktop Environments
-
-### XFCE
-
-* Special characters not showing in Vim, Terminal and other app?
-
-```sh   
-      export LANG=en_US.UTF-8
-```
 
 ### awesome
 
