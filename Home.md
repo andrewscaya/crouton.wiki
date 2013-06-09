@@ -38,12 +38,24 @@ although you may want to run `sudo delete-chroot nameofchroot` first to make sur
 ### Awesome
 
 * we can get awesome running under crouton, pretty awesome!
-Here are some steps (some are just lazy hacks)
 
- 1. make a copy of the startxfce4 (the one under chroot ), rename to startawesome, replace any xfce4 string there to 'awesome'
- 2. add the following xinitrc to ... chroot/precise/home/your_user_name/.config/awesome/ folder http://awesome.naquadah.org/wiki/Autostart 
-    for now, I just used the traditional way, disable the other relevant lines such as audio etc
- 3. now enter sudo enter-chroot startawesome it simply works.
+1) Install x11 from instructions. 
+$ sudo sh -e ./crouton -t x11
+2) enter chroot. 
+$ sudo enter-chroot
+3) install awesome. 
+$ sudo apt-get install awesome
+4) add exec awesome to ~/.xinitrc
+$ echo "exec awesome" > ~/.xinitrc
+5) copy default conf from /etc/xdg/awesome
+$ mkdir ~/.config
+$ mkdir ~/.config/awesome
+$ cp -r /etc/xdg/awesome ~/.config/awesome/.
+6) startx
+$ xinit
+
+from crosh shell
+$ sudo enter-chroot xinit
 
 * on chromebook, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of box!
 
