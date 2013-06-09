@@ -35,44 +35,18 @@ although you may want to run `sudo delete-chroot nameofchroot` first to make sur
       export LANG=en_US.UTF-8
 ```
 
-### Awesome
+### awesome
 
-* we can get awesome running under crouton, pretty awesome!
+* awesome works fine in crouton:
+  1. Install X11: `sudo sh -e ./crouton -t x11 `
+  2. Enter the chroot: `sudo enter-chroot`
+  3. Install awesome: `sudo apt-get install awesome`
+  4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
+  5. Copy default configuration from /etc/xdg/awesome: `cp -r /etc/xdg/awesome ~/.config/`
+  6. Start X11 to try it out: `xinit`
 
-1) Install x11 from instructions. 
-
-``` $ sudo sh -e ./crouton -t x11 ```
-
-2) enter chroot. 
-
-``` $ sudo enter-chroot ```
-
-3) install awesome. 
-
-``` $ sudo apt-get install awesome ```
-
-4) add exec awesome to ~/.xinitrc
-
-``` $ echo "exec awesome" > ~/.xinitrc ```
-
-5) copy default conf from /etc/xdg/awesome
-
-``` $ mkdir ~/.config ```
-
-``` $ mkdir ~/.config/awesome ```
-
-``` $ cp -r /etc/xdg/awesome ~/.config/awesome/. ```
-
-6) startx
-
-``` $ xinit ```
-
-
-from crosh shell
-
-```$ sudo enter-chroot xinit ```
-
-* on chromebook, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of box!
+* Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
+* On Chromebooks, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of the box!
 
 ## Applications
 * [[Printing]]
