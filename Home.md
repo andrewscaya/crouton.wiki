@@ -15,6 +15,8 @@ Use `sudo edit-chroot -b nameofchroot` (in a crosh terminal shell) to back up yo
 
 If you get an error that the -b option is not available in edit-chroot, it means you need to download the latest version of crouton and use it to update your chroot. The crouton update flag is -u. For example `sudo sh -e crouton -r raring -t xfce -u` could be used to update an existing chroot based on the Raring Release and xfce Target. The update includes a newer version of edit-chroot which support the -b and -r options.
 
+In the event that you want to restore a backup to a stock chromebook (with developer mode enabled) you can use the crouton installer with the -f option specifying the backup's tarball, e.g., `sudo sh -e crouton -r raring -t xfce -f /media/removable/SD\ Card/backup/raring-20130617-1234.tar.gz`
+
 ## Devices
 
 ### [[Chromebook Pixel]]
