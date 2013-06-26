@@ -28,13 +28,13 @@ After modifying `~/.xbindkeysrc.scm`, you need to restart the chroot X server (`
 
 You can debug syntax errors by running:
 
-```METHOD='x11' xbindkeys -fg /etc/crouton/xbindkeysrc.scm -v```,
+`METHOD='x11' xbindkeys -fg /etc/crouton/xbindkeysrc.scm -v`,
 
 replacing `x11` by `xephyr` if you are using Xephyr (ARM or explicit choice)
  
 ### Map Alt+Click to middle button
 
-Getting a middle click is tricky, especially on the Samsung ARM Chromebook: it requires quite a bit of skill to get 3 fingers on the trackpad at the same time, and sometimes a right click is generated instead.
+Getting a middle click is tricky, especially on the Samsung ARM Chromebook: it requires quite a bit of skill to get 3 fingers down on the trackpad at the same time, and sometimes a right click is generated instead.
 
 If your window manager or applications do not require Alt+Click for any other purpose, you can map it to generate a middle button click:
 
