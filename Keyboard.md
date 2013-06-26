@@ -6,7 +6,7 @@ Chrome/Chromium OS enables sysrq functionality on the F10/Volume Up key when the
 
 Installing crouton's keyboard target provides an xkb overlay that provides similar functions to bindings found in Chromium OS:
 
-`crouton -t keyboard -n chroot_name -u`
+`sudo sh -e ~/Downloads/crouton -t keyboard -u`
 
 Chromium OS key bindings can be inspected by typing Ctrl+Alt+/ (or whatever key is directly next to the right Shift key):
  * All Search+key bindings are supported, with the difference that the top row (function keys) maps to F1->F10 by default. Search+function keys map to actual functions (navigation, brightness, volume, etc.).
