@@ -8,6 +8,8 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 
 # Usage Tips & Tricks
 
+ * [[Keyboard]]: How to install Chromebook keyboard layout, add custom key bindings, etc.
+
 ## Installer
 
 ### Backups
@@ -42,6 +44,3 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 * [[Printing]]
 * [[VPNC]] - connect to VPNs not supported by Chromium OS
 * [Running servers](https://github.com/dnschneid/crouton/wiki/Running-servers-in-crouton) 
-
-## Keyboard
-Chrome/Chromium OS enables sysrq functionality on the F10/Volume Up key when the system is put in developer mode.  This behavior is reflected in crouton chroot environments and the Alt+F10/Volume Up key combination will be intercepted and interpreted as Alt+sysrq.  Installing crouton's keyboard target provides an xkb overlay that duplicates function keys to a combination of the search key with the numeral, minus and plus keys.
