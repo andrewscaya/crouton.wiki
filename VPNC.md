@@ -72,4 +72,10 @@ $ sudo iwconfig wlan0 power on</pre>
 
 ### Optionally Disable Chromium OS Power Management
 
-The same disclaimers apply if Chromium OS decides to put your Chromebook into sleep. You may want to look into the various options available to disable Chromium OS power management, such as [Caffeine](https://groups.google.com/forum/#!topic/chromebook-central/QORv0mDLts0).
+The same disclaimers apply if Chromium OS decides to put your Chromebook into sleep. You may want to look into the various options available to disable Chromium OS power management, such as [Caffeine](https://groups.google.com/forum/#!topic/chromebook-central/QORv0mDLts0), or using `croutonpowerd` as follows:
+
+Disable Chromium OS power management:<br>
+`$ croutonpowerd -i &`
+
+Enable Chromium OS power management (avoid killing the --daemon instance that was started by crouton):<br>
+`$ pkill -f croutonpowerd\ -i`
