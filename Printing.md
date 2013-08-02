@@ -8,10 +8,10 @@ You want to print from your crouton?
 `sudo adduser <username> lpadmin`
 
 3. init scripts don't work right in crouton so we need to start cups somehow. One way is to edit `/etc/rc.local` and add:
-`/etc/init.d/cups start`
+`/usr/sbin/cupsd`
 
 4. If you want to connect to remote CUPS servers, install `cups-browsed`, put your configuration into `/etc/cups/cups-browsed.conf`, and in `/etc/rc.local` add:
-`/etc/init.d/cups-browsed start`
+`/usr/sbin/cups-browsed &`
 
 5. Finally, log out of your crouton and back in.  You should now be able use Printer Settings to configure your printer.
 
