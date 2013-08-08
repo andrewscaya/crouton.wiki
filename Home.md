@@ -9,6 +9,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 # Usage Tips & Tricks
 
  * [[Keyboard]]: How to install Chromebook keyboard layout, add custom key bindings, etc.
+ * [[Languages]]: How to change your language
 
 ## Installer
 
