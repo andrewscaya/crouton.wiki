@@ -133,3 +133,5 @@ I've upgraded this Chromebook to 64 gigs of SSD drive space and added another 2 
 People will not BELIEVE you are doing this on a Chromebook, my friends! :-)
 
 Terry
+
+(Page adapted from a post at the LinuxMusicians.com KXStudio forum: http://linuxmusicians.com/viewtopic.php?f=47&t=11394 )
