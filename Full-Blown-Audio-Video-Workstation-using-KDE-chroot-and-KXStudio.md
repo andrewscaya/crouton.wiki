@@ -47,7 +47,7 @@ It probably is a good idea to stop cras while using the audio in KXStudio. It ma
 
 `sudo initctl stop cras`
 
-`cras stop/waiting` indicates success?
+`cras stop/waiting` indicates success.
 
 You can always verify if cras is running with something like 
 
