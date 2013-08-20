@@ -46,6 +46,7 @@ JACK worked from Cadence after manually starting it (auto-start does not seem to
 It probably is a good idea to stop cras while using the audio in KXStudio. It may not be fully necessary, but strange things may happen if you try to play sounds in Chrome OS (even inadvertently).
 
 `sudo initctl stop cras`
+
 `cras stop/waiting` indicates success?
 
 You can always verify if cras is running with something like 
