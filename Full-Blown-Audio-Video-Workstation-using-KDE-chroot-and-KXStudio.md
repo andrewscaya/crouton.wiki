@@ -53,7 +53,7 @@ You can always verify if cras is running with something like
 
 `ps -eaf | grep cras`
 
-Run that last command in the crosh shell before starting up KDE/KXStudio - it was worthless running it in KXStudio's terminal (to me at least!)
+Run that last command in the crosh shell before starting up KDE/KXStudio.
 
 
 (Page adapted from a post at the LinuxMusicians.com KXStudio forum: http://linuxmusicians.com/viewtopic.php?f=47&t=11394 )
