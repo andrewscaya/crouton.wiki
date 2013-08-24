@@ -2,8 +2,7 @@ Note: Not all of this will work with a Samsung ARM processor! But JACK audio see
 
 I have a fully working installation of KDE KXStudio running on a 3-pound, $199 Chromebook! 
 
-
-Hit [b]CTRL-ALT-T[/b] to enter crosh and type in `shell` and hit enter to get to the command line.
+Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the command line.
 
 Install a 12.04 KDE desktop using this command next:
 
@@ -15,9 +14,9 @@ Enter your new KDE installation now by typing:
 
 `sudo startkde`
 
-Now go to the http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade]KXStudio:Ubuntu:Upgrade page and run all the commands there in your terminal. You may need to install synaptic to get the ppa command to work (I did):
+Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties to get the ppa command to work:
 
-`sudo apt-get install synaptic`
+`sudo apt-get install python-software-properties`
 
 Do install the KDE4 ppa as well. (in the instructions page)
 
@@ -45,15 +44,10 @@ JACK worked from Cadence after manually starting it (auto-start does not seem to
 
 It probably is a good idea to stop cras while using the audio in KXStudio. It may not be fully necessary, but strange things may happen if you try to play sounds in Chrome OS (even inadvertently).
 
-`sudo initctl stop cras`
-
-`cras stop/waiting` indicates success.
-
 You can always verify if cras is running with something like 
 
 `ps -eaf | grep cras`
 
 Run that last command in the crosh shell before starting up KDE/KXStudio.
 
-
-(Page adapted from a post at the LinuxMusicians.com KXStudio forum: http://linuxmusicians.com/viewtopic.php?f=47&t=11394 )
+(Page adapted from [a post](http://linuxmusicians.com/viewtopic.php?f=47&t=11394) at the LinuxMusicians.com KXStudio forum)
