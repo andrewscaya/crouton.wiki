@@ -49,6 +49,9 @@ The VPNC options for automatically updating DNS don't seem to work, so until som
 
 As with the VPN connection itself, `/var/host/shill/resolv.conf` is shared between the chroot and Chromium OS, so your DNS changes will take effect in both environments.
 
+[Here is an example bash script to connect to a cisco vpn, including backing up and overwriting dns on connect, and restoring dns on disconnect.](https://github.com/RaymiiOrg/df/blob/master/vpnc.sh)
+
+
 ### Disconnect from the VPN
 
 This is supposed to work:
