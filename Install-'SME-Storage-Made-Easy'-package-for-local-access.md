@@ -8,6 +8,8 @@ The link is here -
 
   **'[Storage Made Easy Cloud Dashboard Pro](https://chrome.google.com/webstore/detail/storage-made-easy-cloud-d/fifbddboijfpcjflfocelaelpbefjbha)'**
 
+[insert smes-ss6 here]
+
 If you're looking for a quick & easy guide, it's already been done at the _**'Ubuntu in The Wild'**_ site here -
 
   **'[Merge cloud storage on Ubuntu using SME](http://ubuntuinthewild.blogspot.com/2012/05/merge-cloud-storage-on-ubuntu-using-sme.html)'**
