@@ -22,12 +22,12 @@ _Part 1 - In the Browser_
 
 * Goto the StorageMadeEasy site - http://storagemadeeasy.com/
 
-* Scroll down near the bottom of the page and click on the link that says: 'Click here for Personal Cloud and Sync solutions'.
+* Scroll down near the bottom of the page and click on the link that says: _'Click here for Personal Cloud and Sync solutions'_.
 
 
-*  Scroll down to the middle of the page that shows 'Cloud Apps for your Desktop' and click on the link that says: 'Linux Cloud Drive'
+*  Scroll down to the middle of the page that shows _'Cloud Apps for your Desktop'_ and click on the link that says: 'Linux Cloud Drive'
 
-* Once you're on this page you can read about all the features and benifits of SMEStorage and decide if it's something you need or want. If so, then scroll down to the middle of the page and click on the 'Download' link for your distribution, most likely Ubuntu or Debian - it's actually the same .deb file. Make sure it's saved in the ~/Downloads folder so you can access it from your chroot later.
+* Once you're on this page you can read about all the features and benifits of SMEStorage and decide if it's something you need or want. If so, then scroll down to the middle of the page and click on the _'Download'_ link for your distribution, most likely Ubuntu or Debian - it's actually the same [.deb](https://storagemadeeasy.com/files/a1ab4ef2bc8a4323d2e186cfdfa4a779.deb) file. Make sure it's saved in the ~/Downloads folder so you can access it from your chroot later.
 
 * At this point, you can register for a free SMES account by scrolling back up to the top of the page and clicking on the link that says: 'Register', just to the left of 'Sign In' which you'll use later. In the area that shows 'FREE Cloud Packages' you click on the 'Sign Up' button under +3 clouds, it's not highlighted until you hover over it.
 * Complete the User Registration form after double-ckecking that the Selected package is the Free one. Once submitted, you should receive an email message with a link to activate your account. After this, you should get a 2nd email message showing your login name and telling you what to do next with some helpful links. ( You might want to save this 2nd email message because it has a 'reset password' link that you can use if you forget your password. ) They recommend you at least read a wiki page about 'The top 5 things to understand about SMEStorage' here - https://storagemadeeasy.com/wiki/top5things/
