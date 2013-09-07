@@ -24,19 +24,33 @@ _Part 1 - In the Browser_
 
 * Scroll down near the bottom of the page and click on the link that says: _'Click here for Personal Cloud and Sync solutions'_.
 
+[insert smes-ss1a here]
 
 *  Scroll down to the middle of the page that shows _'Cloud Apps for your Desktop'_ and click on the link that says: 'Linux Cloud Drive'
 
 * Once you're on this page you can read about all the features and benifits of SMEStorage and decide if it's something you need or want. If so, then scroll down to the middle of the page and click on the _'Download'_ link for your distribution, most likely Ubuntu or Debian - it's actually the same [.deb](https://storagemadeeasy.com/files/a1ab4ef2bc8a4323d2e186cfdfa4a779.deb) file. Make sure it's saved in the ~/Downloads folder so you can access it from your chroot later.
 
+[insert smes-ss2 here]
+
 * At this point, you can register for a free SMES account by scrolling back up to the top of the page and clicking on the link that says: 'Register', just to the left of 'Sign In' which you'll use later. In the area that shows 'FREE Cloud Packages' you click on the 'Sign Up' button under +3 clouds, it's not highlighted until you hover over it.
-* Complete the User Registration form after double-ckecking that the Selected package is the Free one. Once submitted, you should receive an email message with a link to activate your account. After this, you should get a 2nd email message showing your login name and telling you what to do next with some helpful links. ( You might want to save this 2nd email message because it has a 'reset password' link that you can use if you forget your password. ) They recommend you at least read a wiki page about 'The top 5 things to understand about SMEStorage' here - https://storagemadeeasy.com/wiki/top5things/
+
+[insert smes-ss1b here]
+
+* Complete the User Registration form after double-ckecking that the Selected package is the Free one.
+
+[insert smes-ss3 here]
+
+* Once submitted, you should receive an email message with a link to activate your account. After this, you should get a 2nd email message showing your login name and telling you what to do next with some helpful links. ( You might want to save this 2nd email message because it has a 'reset password' link that you can use if you forget your password. ) They recommend you at least read a wiki page about 'The top 5 things to understand about SMEStorage' here - https://storagemadeeasy.com/wiki/top5things/
 
 * Now it's time to go back to http://storagemadeeasy.com/, sign-in and setup your 'Cloud Providers'. You can do most things from your 'Dashboard' like add providers, change your settings for Sync, File versioning and more.
+
+[insert smes-ss4 here]
 
 _Part 2 - In the Shell_
 
 * Once you have setup your Cloud Providers, you can drop to a Cros shell and then enter your chroot via your favorite installed Desktop Environment (I.E.) _'sudo startxfce -n (chrootname)'_. Now in your chroot Desktop, open the Downloads folder in your file browser and select the 'storagemadeeasy_4.0.5.deb' file (or a later version), it should then open up in the Software Center if you have it installed or perhaps Gdebi - if no gui installer opens, you can drop to a shell and type 'sudo dpkg -i ~/Downloads/storagemadeeasy_4.0.5.deb' to install it from a command line. Now you can use the gui tools, namely '', '', and '' to access your SMES cloud storage. 
+
+[insert smes-ss5 here]
 
 * You can also 'mount' your SMEStorage folders and access them from a shell command line or a file browser via the script 'smes.mnt' available _[here](https://gist.github.com/DennisLfromGA/6478185#file-smes-mnt)_. If you want to use the script, either edit it to put in your own credentials and SMEStorage folder location or enter them on the command line - 'smes.mnt Folder_Location Username Password' - enter 'smes.mnt -h' for usage. You can copy the 'smes.mnt' script to your Downloads folder and use it in both the chroot and Cros shell, respectively -
 
