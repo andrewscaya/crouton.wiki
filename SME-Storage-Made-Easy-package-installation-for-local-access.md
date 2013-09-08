@@ -1,6 +1,5 @@
-
 ***
-The SME Storage Made Easy product is a very handy thing when loaded in a chroot.
+The _**SME Storage Made Easy**_ product is a very handy thing when loaded in a chroot.
 
 You get a free Amazon S3 (5GB) account from SMES when signing up for the free Personal account and up to 3 more other Cloud Providers can be linked in, also with the free Personal account.
 For the Cloud Providers, there are several Google products (Google Drive, Google Docs, Gmail, etc.), Amazon S3, Dropbox, Box.net, CloudMe, Office 365, SkyDrive, etc.
