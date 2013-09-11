@@ -1,12 +1,12 @@
-This won't work
+Don't try this on ARM
 ===
 
-After getting Dropbox to compile and run, it complains that it's missing the proprietary daemon, which is impossible to download anywhere. So this is a dead end for now. Vote at https://www.dropbox.com/votebox/358/linux-arm-support
+After getting Dropbox to compile and run, it complains that it's missing the proprietary daemon, which is impossible to download anywhere for the ARM (new Samsung $249 chromebook). Vote at https://www.dropbox.com/votebox/358/linux-arm-support
 
-In case the daemon is released
+For x86 and in case the daemon is released
 ===
 
-This is a work in progress to help compile dropbox by source
+This is a work in progress to help compile dropbox by source. Note the missing packages may differ for your distribution. This is for the default XFCE.
 
 `sudo apt-get install libnautilus-extension-dev python-gtk2 python-docutils`
 
