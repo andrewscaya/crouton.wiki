@@ -6,7 +6,11 @@ After getting Dropbox to compile and run, it complains that it's missing the pro
 For x86 and in case the daemon is released
 ===
 
-This is a work in progress to help compile dropbox by source. Note the missing packages may differ for your distribution. This is for the default XFCE.
+Use apt-get if you can:
+
+`sudo apt-get install nautilus-dropbox`
+
+If not, this is a work in progress to help compile dropbox by source. Note the missing packages may differ for your distribution. This is for the default XFCE.
 
 `sudo apt-get install libnautilus-extension-dev python-gtk2 python-docutils`
 
