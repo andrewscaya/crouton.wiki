@@ -51,7 +51,8 @@ _Part 1 - In the Browser_
 
 _Part 2 - In the Shell_
 
-* Once you have setup your Cloud Providers, you can drop to a Cros shell and then enter your chroot via your favorite installed Desktop Environment (I.E.) _``'sudo startxfce -n (chrootname)'``. Now in your chroot Desktop, open the Downloads folder in your file browser and select the 'storagemadeeasy_4.0.5.deb' file (or a later version), it should then open up in the Software Center if you have it installed or perhaps Gdebi - if no gui installer opens, you can drop to a shell and type ``'sudo dpkg -i ~/Downloads/storagemadeeasy_4.0.5.deb'``_ to install it from a command line. Now you can use the gui tools, namely 'SME Client', 'SME Explorer', and 'SME Sync' to access your SMES cloud storage. 
+* Once you have setup your Cloud Providers, you can drop to a Cros shell and then enter your chroot via your favorite installed Desktop Environment (I.E.) _``'sudo startxfce -n (chrootname)'``. Now in your chroot Desktop, open the Downloads folder in your file browser and select the 'storagemadeeasy_4.0.5.deb' file (or a later version), it should then open up in the Software Center if you have it installed or perhaps Gdebi - if no gui installer opens, you can drop to a shell and type ``'sudo dpkg -i ~/Downloads/storagemadeeasy_4.0.5.deb'``_ to install it from a command line. Now you can use the gui tools, namely 'SME Client', 'SME Explorer', and 'SME Sync' to access your SMES cloud storage.  
+**NOTE**: Some individuals have reported problems with dependencies when attempting to install this package and a good tip from [the master](https://github.com/dnschneid) is provided in [this link](https://github.com/dnschneid/crouton/issues/312#issuecomment-24287882). 
 
 ![Ubuntu Software Center](smes-images/5.png)
 
