@@ -55,6 +55,6 @@ _Part 2 - In the Shell_
 
 ![Ubuntu Software Center](smes-images/5.png)
 
-* You can also 'mount' your SMEStorage folders and access them from a shell command line or a file browser via the script 'smes.mnt' available _[here](https://gist.github.com/DennisLfromGA/6478185#file-smes-mnt)_. If you want to use the script, either edit it to put in your own credentials and SMEStorage folder location or enter them on the command line - _``'smes.mnt Folder_Location Username Password'`` - enter ``'smes.mnt -h'``_ for usage. You can copy the 'smes.mnt' script to your Downloads folder and use it in both the chroot and Cros shell, respectively -
+* You can also 'mount' or 'unmount' your SMEStorage folders and access them from a shell command line or a file browser via the script 'sme.mount' available _[here](https://gist.github.com/DennisLfromGA/6576568#file-sme-mount)_. If you want to use the script, either edit it to put in your own credentials and SMEStorage folder location or enter them on the command line - _``'sme.mount Folder_Location Username Password'`` - enter ``'sme.mount -h'``_ for usage. You can copy the 'sme.mount' script to your Downloads folder and use it in both the chroot and Cros shell, respectively -
 
-  _``sh -e ~/Downloads/smes.mnt [SMES_Folder_Loc] [SMES_Username] [SMES_Password]``_
+  _``sh -e ~/Downloads/sme.mount [SMES_Folder_Loc] [SMES_Username] [SMES_Password]``_
