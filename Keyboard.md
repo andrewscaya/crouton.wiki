@@ -12,11 +12,31 @@ Chromium OS key bindings can be inspected by typing Ctrl+Alt+/ (or whatever key 
  * All Search+key bindings are supported, with the difference that the top row (function keys) maps to F1->F10 by default. Search+function keys map to actual functions (navigation, brightness, volume, etc.).
  * The other bindings (Ctrl+key, Alt+key, ...) are not supported, and will probably never be, as they may interfere with useful key combinations in some Linux applications.
 
-## non-US layout
+### non-US layout
 
 Non-US layout can be setup by typing: `setxkbmap -layout de` (replace `de` by your layout). Some layouts also need to specify a variant, e.g. `setxkbmap -layout ch -variant fr`. This command needs to be run every time the chroot X server is started (you may want to put it in your window manager startup script).
 
 Non-US layouts are compatible with the Chromebook keyboard model, so you still get Search+key bindings.
+
+### `Super_L` key
+
+Without the `keyboard` target, the Search key maps to `Super_L`, after installing the target, it becomes the overlay key (`Overlay1_Enable`), that allows you to use Search+key combos.
+
+Some window managers require a `Super_L` key, so you can work around this issue by remapping either `Super_L` or `Overlay1_Enable` to another key.
+
+For example, to use Left Alt as overlay key, and Search key as `Super_L`:
+```
+xmodmap -e "keycode 133 = Super_L"
+xmodmap -e "keycode 64 = Overlay1_Enable"
+```
+or, to keep the Search key as overlay, but use Left Alt as `Super_L` (the first line is not needed if you have not modified the keyboard map before, as keycode 133 maps to `Overlay1_Enable` by default):
+```
+xmodmap -e "keycode 133 = Overlay1_Enable" # Not needed on "fresh" keymap
+xmodmap -e "keycode 64 = Super_L"
+```
+You can figure out keycodes for all keys by looking at the output of `xev`. But DO NOT remap keycode 134 (normally mapped to `Super_R`) to `Overlay1_Enable`: it won't work (see issue [#362](https://github.com/dnschneid/crouton/issues/362)).
+
+`xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
 
 ## Extra key bindings
 
