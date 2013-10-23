@@ -1,4 +1,4 @@
-##This no longer seems to work since crouton started passing cras audio directly from the ChromeOS
+##Breakage Note: This installation of KXStudio no longer seems to work since crouton started passing cras audio directly from the ChromeOS
 
 Note: Not all of this will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described below.
 
