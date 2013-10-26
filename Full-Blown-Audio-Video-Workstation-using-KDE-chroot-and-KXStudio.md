@@ -18,6 +18,10 @@ Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Document
 
 `sudo apt-get install python-software-properties`
 
+I had to install and use Synaptic to do this entire installation, as the terminal commands did not work properly, right from adding the ppa and onward.
+
+The meta-all meta-video and meta-graphics packages are reporting broken packages and do not install, so you have to install each meta package individually. 
+
 Do install the KDE4 ppa as well. (in the instructions page)
 
 After everything is installed, log-out and it will bring you back to the Chrome OS.
