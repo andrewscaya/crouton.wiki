@@ -14,7 +14,7 @@ Enter your new KDE installation now by typing:
 
 `sudo startkde`
 
-Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties to get the ppa command to work:
+Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties and software-properties-common to get the ppa command to work:
 
 `sudo apt-get install python-software-properties`
 
