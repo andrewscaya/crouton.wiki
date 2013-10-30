@@ -40,7 +40,7 @@ Now enter your KXStudio installation with:
 
 `sudo startkde`
 
-Navigate to the KXStudio Welcome Page in System a little ways down and force the settings to be updated, and go ahead and apply the KXStudio theme.
+You may want to skip this as it might break the audio - still testing latest crouton: Navigate to the KXStudio Welcome Page in System a little ways down and force the settings to be updated, and go ahead and apply the KXStudio theme.
 
 Now log-out and `sudo startkde` again and you'll be in KXStudio!
 
