@@ -10,7 +10,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 
  * [[Keyboard]]: How to install Chromebook keyboard layout, add custom key bindings, etc.
  * [[Languages]]: How to change your language
- * [[udev: manage inserted devices]]
+ * [udev](https://github.com/dnschneid/crouton/wiki/udev%3A-manage-inserted-devices): manage inserted devices
 
 ## Installer
 
