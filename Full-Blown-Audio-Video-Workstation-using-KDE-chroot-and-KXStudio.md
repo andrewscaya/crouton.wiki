@@ -30,7 +30,7 @@ Frankly, I seemed to have better luck with the installations if I installed Syna
 
 `sudo apt-get install synaptic`
 
-Install the kxstudio-desktop-xfce desktop or the kxstudio-desktop-kde one if you opted to try that.
+Install the kxstudio-desktop-xfce desktop now, or the kxstudio-desktop-kde one if you opted to try that.
 
 The meta-all meta-video and meta-graphics packages are reporting broken packages and do not install, so you have to install each meta package individually. 
 
