@@ -52,21 +52,13 @@ The meta-all, meta-graphics and meta-video packages are reporting broken package
 
 After everything is installed, log-out and it will bring you back to the Chrome OS.
 
-Type in this at your crosh shell prompt to turn off the Chrome OS system audio:
-
-`sudo initctl stop cras`
-
-It will return:
-
-`cras stop/waiting`
-
 Now enter your KXStudio installation with:
 
 `sudo startkde`
 
 You may want to skip this as it might break the audio - still testing latest crouton: Navigate to the KXStudio Welcome Page in System a little ways down and force the settings to be updated, and go ahead and apply the KXStudio theme.
 
-Now log-out and `sudo startkde` again and you'll be in KXStudio!
+Now log-out and `sudo startxfce4` or `sudo startkde` again and you'll be in KXStudio!
 
 JACK worked from Cadence after manually starting it (auto-start does not seem to work), but I had to go into the ALSA mixer to turn on my headphones at one point (they muted themselves) - You might want to add the Speakers volume control also, but probably not necessary.
 
