@@ -14,6 +14,8 @@ Or you can try out the more heavyweight KDE desktop environment, but XFCE4 will 
 
 It takes about 10-15 minutes on a fast connection.
 
+(Note: Precise did not seem to work with the Chromebook - too many package dependencies were broken.)
+
 Enter your new KDE installation now by typing:
 
 `sudo startxfce`
