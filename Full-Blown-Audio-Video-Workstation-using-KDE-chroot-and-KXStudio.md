@@ -54,7 +54,7 @@ After everything is installed, log-out and it will bring you back to the Chrome 
 
 Now enter your KXStudio installation with:
 
-`sudo startkde`
+`sudo startxfce4` or `sudo startkde`
 
 You may want to skip this as it might break the audio - still testing latest crouton: Navigate to the KXStudio Welcome Page in System a little ways down and force the settings to be updated, and go ahead and apply the KXStudio theme.
 
