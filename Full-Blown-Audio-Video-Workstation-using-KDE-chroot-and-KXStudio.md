@@ -26,7 +26,11 @@ and
 
 `sudo apt-get install software-properties-common`
 
-Install the kxstudio-desktop-xfce or the kxstudio-desktop-kde if you opted to try that.
+Frankly, I seemed to have better luck with the installations if I installed Synaptic and used it to update at this point, over using sudo apt-get dist-upgrade
+
+sudo apt-get install synaptic
+
+Install the kxstudio-desktop-xfce desktop or the kxstudio-desktop-kde one if you opted to try that.
 
 The meta-all meta-video and meta-graphics packages are reporting broken packages and do not install, so you have to install each meta package individually. 
 
