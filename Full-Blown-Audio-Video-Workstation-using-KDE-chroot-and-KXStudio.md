@@ -48,7 +48,7 @@ Frankly, I seemed to have better luck with the installations if I installed Syna
 
 Install the kxstudio-desktop-xfce desktop now, or the kxstudio-desktop-kde one if you opted to try the KDE environment.
 
-The meta-all, meta-graphics and meta-video packages are reporting broken packages and do not install, so you have to install each meta package individually. Gimp and Blender are already there, among others. Try installing other video tools you want individually. (kdenlive is already there.) I haven't attempted video editing on my Chromebook yet, but it will be interesting to see how that holds up!
+The meta-all, meta-graphics and meta-video packages are reporting broken packages and do not install, so you have to install each meta package individually. Gimp, Inkscape and Blender are already there, among others. Try installing other video tools you want individually. (kdenlive is already there.) I haven't attempted video editing on my Chromebook yet, but it will be interesting to see how that holds up!
 
 After everything is installed, log-out and it will bring you back to the Chrome OS.
 
