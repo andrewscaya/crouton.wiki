@@ -6,13 +6,17 @@ Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the 
 
 Install a 12.04 KDE desktop using this command next:
 
-`sudo sh -e ~/Downloads/crouton -t chrome,kde -n kxstudio -r precise`
+`sudo sh -e ~/Downloads/crouton -t chrome,xfce -n kxstudio -r quantal`
+
+Or you can try out the more heavyweight KDE desktop environment, but XFCE4 will run faster.
+
+`sudo sh -e ~/Downloads/crouton -t chrome,kde -n kxstudio -r quantal`
 
 It takes about 10-15 minutes on a fast connection.
 
 Enter your new KDE installation now by typing:
 
-`sudo startkde`
+`sudo startxfce`
 
 Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties and software-properties-common to get the ppa command to work:
 
@@ -22,9 +26,9 @@ and
 
 `sudo apt-get install software-properties-common`
 
-The meta-all meta-video and meta-graphics packages are reporting broken packages and do not install, so you have to install each meta package individually. 
+Install the kxstudio-desktop-xfce or the kxstudio-desktop-kde if you opted to try that.
 
-Do install the KDE4 ppa as well. (in the instructions page)
+The meta-all meta-video and meta-graphics packages are reporting broken packages and do not install, so you have to install each meta package individually. 
 
 After everything is installed, log-out and it will bring you back to the Chrome OS.
 
