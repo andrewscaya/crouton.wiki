@@ -12,7 +12,7 @@ Or you can try out the more heavyweight KDE desktop environment, but XFCE4 will 
 
 `sudo sh -e ~/Downloads/crouton -t chrome,kde -n kxstudio -r quantal`
 
-(You can see whether you can pull off both XFCE and KDE with KXSTUDIO at the same time by typing `sudo sh -e ~/Downloads/crouton -t chrome,xfce,kde -n kxstudio -r quantal`)
+(You can see whether you can pull off both XFCE and KDE with KXSTUDIO at the same time by typing `sudo sh -e ~/Downloads/crouton -t chrome,xfce,kde -n kxstudio -r quantal` though I've not tested whether this would work.)
 
 It takes about 10-15 minutes on a fast connection.
 
