@@ -25,8 +25,11 @@ Or start up KDE if you opted for that by typing:
 `sudo startkde`
 
 Note: If you have other more recently installed chroots of xfce or kde, then add the chroot name like this:
+
 `sudo startxfce4 -n kxstudio`
+
 or
+
 `sudo startkde -n kxstudio`
 
 Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties and software-properties-common to get the ppa command to work:
