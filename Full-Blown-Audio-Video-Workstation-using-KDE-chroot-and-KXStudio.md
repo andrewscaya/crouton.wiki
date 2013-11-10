@@ -28,7 +28,7 @@ and
 
 Frankly, I seemed to have better luck with the installations if I installed Synaptic and used it to update at this point, over using sudo apt-get dist-upgrade
 
-sudo apt-get install synaptic
+`sudo apt-get install synaptic`
 
 Install the kxstudio-desktop-xfce desktop or the kxstudio-desktop-kde one if you opted to try that.
 
