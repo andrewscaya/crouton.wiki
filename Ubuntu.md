@@ -11,8 +11,6 @@ Alternatively, you can follow these instructions in a crosh shell:
 * `sudo apt-get install update-manager-core python-apt`
 * `do-release-upgrade`
 
-Alternatively, 
-
 Finally, make sure crouton is updated:
 * `sudo sh -e ~/Downloads/crouton -n <chroot_name> -u`
 
