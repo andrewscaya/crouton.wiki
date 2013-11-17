@@ -1,4 +1,4 @@
-### Audio is all over the place with recent changes to the Chrome Stable channel - the Beta channel seems to be working better, but there are still many issues being ironed out.### 
+### NOTICE: Audio is all over the place with recent changes to the Chrome Stable channel - the Beta channel seems to be working better, but there are still many issues being ironed out.
 
 Note: Not all of this will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described below.
 
