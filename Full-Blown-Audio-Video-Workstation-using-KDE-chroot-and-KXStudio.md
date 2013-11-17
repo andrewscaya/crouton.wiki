@@ -4,7 +4,7 @@ I have a fully working installation of KDE KXStudio running on a 3-pound, $199 C
 
 Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the command line.
 
-Install a 12.04 KDE desktop using this command next:
+Install a 12.10 XFCE desktop using this command next:
 
 `sudo sh -e ~/Downloads/crouton -t chrome,xfce -n kxstudio -r quantal`
 
