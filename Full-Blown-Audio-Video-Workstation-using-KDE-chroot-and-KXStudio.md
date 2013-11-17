@@ -4,6 +4,8 @@ I have a fully working installation of KDE KXStudio running on a 3-pound, $199 C
 
 Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the command line.
 
+(Note: Precise or 12.04 did not seem to work with the Chromebook - too many package dependencies were broken.)
+
 Install a 12.10 XFCE desktop using this command next:
 
 `sudo sh -e ~/Downloads/crouton -t chrome,xfce -n kxstudio -r quantal`
@@ -15,8 +17,6 @@ Or you can try out the more heavyweight KDE desktop environment, but XFCE4 will 
 (You can see whether you can pull off both XFCE and KDE with KXSTUDIO at the same time by typing `sudo sh -e ~/Downloads/crouton -t chrome,xfce,kde -n kxstudio -r quantal` though I've not tested whether this would work.)
 
 It takes about 10-15 minutes on a fast connection.
-
-(Note: Precise did not seem to work with the Chromebook - too many package dependencies were broken.)
 
 Enter your new XFCE installation now by typing:
 
