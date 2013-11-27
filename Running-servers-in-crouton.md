@@ -9,7 +9,7 @@ Add the following to /etc/rc.local to enable ssh into your chroot. Tested in Ubu
 
 ```
 mkdir -p -m0755 /var/run/sshd
-/usr/sbin/sshd -D &
+/usr/sbin/sshd
 ```
 # LAMP
 You'll need to start Apache and MySQL on your rc.local
