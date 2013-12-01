@@ -40,7 +40,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
   2. Enter the chroot: `sudo enter-chroot`
   3. Install awesome: `sudo apt-get install awesome`
   4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
-  5. Copy default configuration from /etc/xdg/awesome: `cp -r /etc/xdg/awesome ~/.config/.`
+  5. Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
   6. Start X11 to try it out: `xinit`
 
 * Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
