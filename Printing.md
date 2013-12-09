@@ -15,4 +15,4 @@ You want to print from your crouton?
 
 5. Finally, log out of your crouton and back in.  You should now be able use Printer Settings to configure your printer.
 
-_This has been tested on a shared network printer.  It may also work for directly connected printers, this needs to be confirmed._
+_This has been tested on a shared network printer.  It also works for directly connected printers, including an ML-1740._
