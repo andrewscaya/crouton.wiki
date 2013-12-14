@@ -1,7 +1,5 @@
 ### NOTICE: Audio is all over the place with recent changes to the Chrome Stable channel - the Beta channel seems to be working better, but there are still many issues being ironed out.
 
-Note: Not all of the following will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described below.
-
 David Schneider suggested:  If cras adds too much latency then be sure to add yourself to the hwaudio group, stop cras, and change the default alsa pcm to hw0.
 
 I haven't tried that yet, but here is how to stop cras:
@@ -17,6 +15,8 @@ It will return:
 cras stop/waiting
 
 --------------------------------------------------------------------------------------------
+
+__Note: Not all of the following will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described above.__
 
 I have a fully working installation of KDE KXStudio running on a 3-pound, $199 Chromebook! 
 
