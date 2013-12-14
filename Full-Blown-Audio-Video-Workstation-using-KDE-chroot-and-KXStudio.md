@@ -18,6 +18,8 @@ cras stop/waiting
 
 __Note: Not all of the following will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described above.__
 
+**We cannot make KXStudio work as-is on an ARM based Chromebook, like a Samsung - you'll have to install your own QJacktl and other audio utilities as KXStudio's PPA's are written for x86/64 machines... but to use JACK you'll need to _definitely_ shut off cras to avoid a bad restart-causing crash coming about from trying to run the two sound systems at the same time.**
+
 I have a fully working installation of KDE KXStudio running on a 3-pound, $199 Chromebook! 
 
 Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the command line.
@@ -80,7 +82,6 @@ Now log-out and `sudo startxfce4` or `sudo startkde` again and you'll be in KXSt
 
 JACK worked from Cadence after manually starting it (auto-start does not seem to work), but I had to go into the ALSA mixer to turn on my headphones at one point (they muted themselves) - You might want to add the Speakers volume control also, but probably not necessary.
 
-**We cannot make KXStudio work on an ARM based Chromebook, like a Samsung - you'll have to install your own QJacktl and other audio utilities as KXStudio's PPA's are written for x86/64 machines... but to use JACK you'll need to _definitely_ shut off cras to avoid a bad restart-causing crash coming about from trying to run the two sound systems at the same time.**
 
 It probably is a good idea to stop cras while using the audio in KXStudio. It may not be fully necessary, but strange things may happen if you try to play sounds in Chrome OS (even inadvertently).
 
