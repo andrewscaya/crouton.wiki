@@ -15,26 +15,29 @@ First we need some tools installed on our chroot. I did this on a precise with x
 
 Cloning the kernel branche chromeos-3.8 in our home folder
 
-`$ cd ~`
-
-`$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel-next -b chromeos-3.8`
+```
+$ cd ~
+$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel-next -b chromeos-3.8
+```
 
 Before we start building we need to setup our kernel config more info can be found [here](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
 First I disabled the -Werror, because I got one small problem when building some wifi module. This could be the problem of the gcc compiler I used.
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
-`$ cd kernel-next`
-
-`$ vi chromeos/config/base.config`
+```
+$ cd kernel-next
+$ vi chromeos/config/base.config
+```
 
 Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
 
 Look at which flavour you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview
 
-`$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview`
-
-`$ make oldconfig`
+```
+$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
+$ make oldconfig
+```
 
 ## Building kernel headers and kernel image
 
@@ -44,9 +47,11 @@ Now we can start building kernel_headers and kernel_image. Note that this will t
 
 After it is finished without errors you should now see 2 *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
 
-<code>$ ls -al ~|grep .deb
+```
+$ ls -al ~|grep .deb
 -rw-r--r--  1 root    root    8340026 Dec 27 18:08 linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
--rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb</code>
+-rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
+```
 
 ## Installing kernel headers/image
 
