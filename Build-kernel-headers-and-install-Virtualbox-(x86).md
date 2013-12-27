@@ -57,4 +57,27 @@ $ ls -al ~|grep .deb
 
 Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot. We can do this in rc.local.
 
+Create the following /etc/rc.local or add this to your /etc/rc.local if you already have one.
+
+```bash
+umount stuff here
+
+```
+
+You can now logout and login again in your chroot to see if the script rc.local works.
+If all is well, all the stuff in /lib/modules is umounted so we can install our 2 deb files.
+
+```
+sudo dpkg -i linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
+sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
+```
+
+Before installing virtualbox you need to turn off module locking. So you have permission to insmod modules in the kernel.
+
+```
+
+
+
+
+
 
