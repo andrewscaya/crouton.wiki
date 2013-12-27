@@ -36,5 +36,20 @@ Look at which flavour you need for your chromebook. We have x86_64 so we setup t
 
 `$ make oldconfig`
 
-more to come ...
+## Building kernel headers and kernel image
+
+Now we can start building kernel_headers and kernel_image. Note that this will take some time. I don't like doing this with sudo, but it broke when trying to build the deb files at the end it needed su rights. When I have some time I will look at this and update the guide.  
+
+`sudo make-kpkg kernel_image kernel_headers` 
+
+After it is finished without errors you should now see 2 *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
+
+<code>$ ls -al ~|grep .deb
+-rw-r--r--  1 root    root    8340026 Dec 27 18:08 linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
+-rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb</code>
+
+## Installing kernel headers/image
+
+Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot. We can do this in rc.local.
+
 
