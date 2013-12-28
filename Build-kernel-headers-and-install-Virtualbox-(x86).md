@@ -57,11 +57,52 @@ $ ls -al ~|grep .deb
 
 Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot. We can do this in rc.local.
 
-Create the following /etc/rc.local or add this to your /etc/rc.local if you already have one.
+Create the following /etc/rc.local or add this to your /etc/rc.local if you already have one. 
 
 ```bash
-umount stuff here
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
 
+# umount bindmounts /lib/modules from enter-chroot
+for m in `cat /proc/mounts | /usr/bin/cut -d ' ' -f2 | grep /lib/modules| grep -v "^/$" `; do
+        umount "$m"
+done
+
+# disable module locking and try to load vboxdrv
+
+chmod 0666 /sys/module/lsm/parameters/module_locking
+echo 0 > /sys/module/lsm/parameters/module_locking
+if [ -f /etc/init.d/vboxdrv ]; then
+        /etc/init.d/vboxdrv start
+fi
+i="0"
+while [ $i -lt 5 ]; do
+        loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
+        if [ "$loaded" = "vboxdrv" ]; then
+                break
+        fi
+        sleep 1
+        i=$((i+1))
+done
+echo 1 > /sys/module/lsm/parameters/module_locking
+chmod 0400 /sys/module/lsm/parameters/module_locking
+
+exit 0
+
+```
+Also be sure to change the execution bit 
+```
+$ sudo chmod +x /etc/rc.local
 ```
 
 You can now logout and login again in your chroot to see if the script rc.local works.
@@ -72,9 +113,10 @@ sudo dpkg -i linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
 
-Before installing virtualbox you need to turn off module locking. So you have permission to insmod modules in the kernel.
+Now you can go over to https://www.virtualbox.org/wiki/Linux_Downloads download virtual box and install it.
+After installing logout of your chroot and log back in. virtualbox drivers should now be loaded. You can check it with looking at lsmod or cat /proc/modules.
 
-```
+
 
 
 
