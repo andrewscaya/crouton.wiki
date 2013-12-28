@@ -5,10 +5,10 @@ For installing virtualbox we need kernel headers package to compile the virtualb
 
 ## Getting the kernel source
 
-There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found. You have to know on which branch you're on. Branches can be identified with chromeos-**_version_** where version is your kernel version.
-
-**Note:** Older devices will use "kernel" instead of "kernel-next".
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found. You have to know on which branch you're on. Branches can be identified with chromeos-**_version_** where version is your kernel version.  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
+
+**Note:** Older devices will use "kernel" instead of "kernel-next".  
 
 First we need some tools installed on our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
@@ -86,23 +86,24 @@ for m in `cat /proc/mounts | /usr/bin/cut -d ' ' -f2 | grep /lib/modules| grep -
 done
 
 # disable module locking and try to load vboxdrv
-
-chmod 0666 /sys/module/lsm/parameters/module_locking
-echo 0 > /sys/module/lsm/parameters/module_locking
 if [ -f /etc/init.d/vboxdrv ]; then
-        /etc/init.d/vboxdrv start
+	chmod 0666 /sys/module/lsm/parameters/module_locking
+	echo 0 > /sys/module/lsm/parameters/module_locking
+
+	/etc/init.d/vboxdrv start
+
+	i="0"
+	while [ $i -lt 5 ]; do
+		loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
+		if [ "$loaded" = "vboxdrv" ]; then
+			break
+		fi	
+		sleep 1
+		i=$((i+1))
+	done
+	echo 1 > /sys/module/lsm/parameters/module_locking
+	chmod 0400 /sys/module/lsm/parameters/module_locking
 fi
-i="0"
-while [ $i -lt 5 ]; do
-        loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
-        if [ "$loaded" = "vboxdrv" ]; then
-                break
-        fi
-        sleep 1
-        i=$((i+1))
-done
-echo 1 > /sys/module/lsm/parameters/module_locking
-chmod 0400 /sys/module/lsm/parameters/module_locking
 
 exit 0
 
