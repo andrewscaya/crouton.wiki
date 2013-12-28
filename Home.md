@@ -54,4 +54,4 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 * [Running servers](https://github.com/dnschneid/crouton/wiki/Running-servers-in-crouton) 
 * [[Full Blown Audio Video Workstation using KDE chroot and KXStudio]] 
 * [SME Storage Made Easy - package installation for local access](https://github.com/dnschneid/crouton/wiki/SME-Storage-Made-Easy-package-installation-for-local-access)
-* [[Build-kernel-headers-and-install-Virtualbox-(x86)]]
+* [Build kernel headers and install Virtualbox (x86)](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-%28x86%29)
