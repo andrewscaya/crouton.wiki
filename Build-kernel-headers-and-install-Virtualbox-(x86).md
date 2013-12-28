@@ -1,14 +1,14 @@
 ## General info
 
-This guide is tested on a [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has a Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
+This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has a Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
 For installing virtualbox we need kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that. 
 
 ## Getting the kernel source
 
-The kernel source can be found in the [git](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/). You have to know on which branch you are. Branches can be identified with chromeos-**_version_** where version is your kernel version.
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found. You have to know on which branch you're on. Branches can be identified with chromeos-**_version_** where version is your kernel version.
 
 **Note:** Older devices will use "kernel" instead of "kernel-next".
-On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branche.
+On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
 
 First we need some tools installed on our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
@@ -17,7 +17,7 @@ First we need some tools installed on our chroot. I did this on a precise with x
 ```
 $ sudo apt-get install git-core make kernel-package
 ```
-Cloning the kernel branche chromeos-3.8 in our home folder
+Cloning the kernel branche chromeos-3.8 in our home folder.
 
 ```
 $ cd ~
