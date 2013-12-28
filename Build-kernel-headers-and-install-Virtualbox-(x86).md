@@ -139,6 +139,7 @@ Or in a chronos shell
 $ sudo /sbin/rmmod vboxpci
 $ sudo /sbin/rmmod vboxnetadp
 $ sudo /sbin/rmmod vboxnetflt
+$ sudo /sbin/rmmod vboxdrv
 ```
 
 
