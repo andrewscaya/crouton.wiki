@@ -12,7 +12,7 @@ On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
 
 First we need some tools installed on our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
-**Note:** All the shell commands on this page need to be done in the shell of your chroot.
+**Note:** All the shell commands on this page need to be done in the shell of your chroot if not specified otherwise.
 
 ```
 $ sudo apt-get install git-core make kernel-package
@@ -126,6 +126,20 @@ sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 
 Now you can go over to https://www.virtualbox.org/wiki/Linux_Downloads download virtualbox and install it.
 After installing logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it with looking at lsmod or cat /proc/modules.
+
+**Note:** The vboxdrv will stay loaded when you log out of your chroot.  
+You can unload it before logging out with
+
+```
+$ sudo /etc/init.d/vboxdrv stop
+```
+Or in a chronos shell
+
+```
+$ sudo /sbin/rmmod vboxpci
+$ sudo /sbin/rmmod vboxnetadp
+$ sudo /sbin/rmmod vboxnetflt
+```
 
 
 
