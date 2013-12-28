@@ -5,14 +5,18 @@ For installing virtualbox we need kernel headers package to compile the virtualb
 
 ## Getting the kernel source
 
-The kernel source can be found in the [git](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/). You have to know on which branch you are. Branches can be identified with chromeos-<version> where version is your kernel version.
+The kernel source can be found in the [git](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/). You have to know on which branch you are. Branches can be identified with chromeos-_version_ where version is your kernel version.
+
 **Note:** Older devices will use "kernel" instead of "kernel-next".
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branche.
 
 First we need some tools installed on our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
-`$ sudo apt-get install git-core make kernel-package` 
+**Note:** All the shell commands listed below need to be done in the shell of your chroot.
 
+```
+$ sudo apt-get install git-core make kernel-package
+```
 Cloning the kernel branche chromeos-3.8 in our home folder
 
 ```
@@ -33,6 +37,7 @@ $ vi chromeos/config/base.config
 Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
 
 Look at which flavour you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview
+Look for more info on which flavour to choose on the config info site I mentioned above.
 
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
@@ -43,7 +48,9 @@ $ make oldconfig
 
 Now we can start building kernel_headers and kernel_image. Note that this will take some time. I don't like doing this with sudo, but it broke when trying to build the deb files at the end it needed su rights. When I have some time I will look at this and update the guide.  
 
-`sudo make-kpkg kernel_image kernel_headers` 
+```
+sudo make-kpkg kernel_image kernel_headers
+```
 
 After it is finished without errors you should now see 2 *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
 
@@ -107,14 +114,18 @@ $ sudo chmod +x /etc/rc.local
 
 You can now logout and login again in your chroot to see if the script rc.local works.
 If all is well, all the stuff in /lib/modules is umounted so we can install our 2 deb files.
+You can check this with the following.
+```
+$ cat /proc/mounts | grep /lib/modules
+```
 
 ```
 sudo dpkg -i linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
 
-Now you can go over to https://www.virtualbox.org/wiki/Linux_Downloads download virtual box and install it.
-After installing logout of your chroot and log back in. virtualbox drivers should now be loaded. You can check it with looking at lsmod or cat /proc/modules.
+Now you can go over to https://www.virtualbox.org/wiki/Linux_Downloads download virtualbox and install it.
+After installing logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it with looking at lsmod or cat /proc/modules.
 
 
 
