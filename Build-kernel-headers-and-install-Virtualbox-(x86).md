@@ -1,32 +1,32 @@
 ## General info
 
-This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has a Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
-For installing virtualbox we need kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that. 
+This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has an Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
+For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that. 
 
 ## Getting the kernel source
 
-There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found. You have to know on which branch you're on. Branches can be identified with chromeos-**_version_** where version is your kernel version.  
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
 
 **Note:** Older devices will use "kernel" instead of "kernel-next".  
 
-First we need some tools installed on our chroot. I did this on a precise with xfce chroot, but it should also work on others.
+First we need some tools installed in our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
 **Note:** All the shell commands on this page need to be done in the shell of your chroot if not specified otherwise.
 
 ```
 $ sudo apt-get install git-core make kernel-package
 ```
-Cloning the kernel branche chromeos-3.8 in our home folder.
+Cloning the kernel branch chromeos-3.8 to our home folder.
 
 ```
 $ cd ~
 $ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel-next -b chromeos-3.8
 ```
 
-Before we start building we need to setup our kernel config more info can be found [here](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
+Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
-First I disabled the -Werror, because I got one small problem when building some wifi module. This could be the problem of the gcc compiler I used.  
+First I had to run with -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
 ```
@@ -36,8 +36,8 @@ $ vi chromeos/config/base.config
 
 Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
 
-Look at which flavour you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview.  
-More info on which flavour to choose see the kernel config info site I mentioned above.
+Look at which flavor you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview.  
+More info on which flavor to choose see the kernel config info site mentioned above.
 
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
@@ -46,16 +46,16 @@ $ make oldconfig
 
 ## Building kernel headers and kernel image
 
-Now we can start building kernel_headers and kernel_image. Note that this will take some time. I don't like doing this with sudo, but it broke when trying to build the deb files at the end it needed su rights. When I have some time I will look at this and update the guide.  
+Now we can start building kernel_headers and kernel_image. Note that this will take some time. I don't like doing this with sudo, but it broke when trying to build the deb files at the end because it needed su rights. When I have some time I will look at this and update the guide.
 
 ```
 sudo make-kpkg kernel_image kernel_headers
 ```
 
-After it is finished without errors you should now see 2 *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
+After it is finished without errors you should now see two *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
 
 ```
-$ ls -al ~|grep .deb
+$ ls -al ~ | grep .deb
 -rw-r--r--  1 root    root    8340026 Dec 27 18:08 linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 -rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
@@ -114,7 +114,7 @@ $ sudo chmod +x /etc/rc.local
 ```
 
 You can now logout and login again in your chroot to see if the script rc.local works.  
-If all is well, all the stuff in /lib/modules is umounted so we can install our 2 deb files.  
+If all is well, everything in /lib/modules is umounted so we can install our two deb files.  
 You can check this with the following.
 ```
 $ cat /proc/mounts | grep /lib/modules
@@ -125,8 +125,8 @@ sudo dpkg -i linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
 
-Now you can go over to https://www.virtualbox.org/wiki/Linux_Downloads download virtualbox and install it.
-After installing logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it with looking at lsmod or cat /proc/modules.
+Now you can [download virtualbox](https://www.virtualbox.org/wiki/Linux_Downloads) and install it.
+After installing, logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it by looking at lsmod or cat /proc/modules.
 
 **Note:** The vboxdrv will stay loaded when you log out of your chroot.  
 You can unload it before logging out with
