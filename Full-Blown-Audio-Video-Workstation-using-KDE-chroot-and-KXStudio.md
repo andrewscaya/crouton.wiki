@@ -54,12 +54,12 @@ or
 
 `sudo startkde -n kxstudio`
 
-Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties and software-properties-common to get the ppa command to work:
+Now go to the [KXStudio:Ubuntu:Upgrade](http://kxstudio.sourceforge.net/Documentation:Ubuntu:Upgrade) page and run all the commands there in your terminal. You will need to install python-software-properties or software-properties-common to get the add-apt-repository command to work:
 
+For release <= ubuntu 12.04  
 `sudo apt-get install python-software-properties`
 
-and
-
+For release >= ubuntu 12.10  
 `sudo apt-get install software-properties-common`
 
 Frankly, I seemed to have better luck with the installations if I installed Synaptic and used it to update at this point, over using sudo apt-get dist-upgrade
