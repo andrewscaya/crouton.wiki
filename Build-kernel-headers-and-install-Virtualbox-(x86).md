@@ -62,7 +62,9 @@ $ ls -al ~ | grep .deb
 
 ## Installing kernel headers/image
 
-Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot. We can do this in rc.local.
+Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot.  
+We also need to disable module_locking for loading the vboxdrv kernel modules and actually load the modules.  
+This can be done in rc.local.
 
 Create the following /etc/rc.local or add this to your /etc/rc.local if you already have one. 
 
