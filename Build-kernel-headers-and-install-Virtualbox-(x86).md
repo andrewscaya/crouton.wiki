@@ -46,10 +46,10 @@ $ make oldconfig
 
 ## Building kernel headers and kernel image
 
-Now we can start building kernel_headers and kernel_image. Note that this will take some time. I don't like doing this with sudo, but it broke when trying to build the deb files at the end because it needed su rights. When I have some time I will look at this and update the guide.
+Now we can start building kernel_headers and kernel_image. Note that this will take some time.
 
 ```
-sudo make-kpkg kernel_image kernel_headers
+$ make-kpkg --rootcmd fakeroot kernel_image kernel_headers
 ```
 
 After it is finished without errors you should now see two *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
