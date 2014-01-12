@@ -6,4 +6,4 @@ Now, with the help of Googler [**Francois Beaufort**](https://plus.google.com/+F
 
 Check it out:
 
-![Screencasting via crouton](https://www.dropbox.com/s/48v7imu1359eykp/Screencasting%20via%20crouton.png)
+<center>![Screencasting via crouton](https://www.dropbox.com/s/48v7imu1359eykp/Screencasting%20via%20crouton.png)</center>
