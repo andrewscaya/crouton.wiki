@@ -6,6 +6,7 @@ In order to build a package from source you must first have the build-essential 
 Before building a package you will need all the dependencies. First you will need to change directories to where you want the completed build files to go, in most cases you'll want to create a new directory.
 
 `mkdir ~/{package-name}`
+
 `cd ~/{package-name}`
 
 You then run the command to pull the dependencies from apt-get:
