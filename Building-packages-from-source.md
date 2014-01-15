@@ -20,7 +20,7 @@ Run the command to build the package from source:
 `sudo apt-get source --compile {package-name}`
 
 ### Note:
-If this step fails due to an error with OpenJDK see the page on how to install Oracle Java and then retry.
+If this step fails due to an error with OpenJDK see the page on [Installing Oracle JDK](https://github.com/dnschneid/crouton/wiki/Installing-Oracle-JDK) and then retry.
 
 ## Install the package
 At this point in time you should see a bunch of *.deb files for the package you want to install and all of the dependencies. Use the following command to install all of them:
