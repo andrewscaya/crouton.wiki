@@ -11,6 +11,7 @@ Note: The paths mentioned can be changed depending on the distro or how you've s
 From your download directory:
 
 `tar -xvzf jdk-7u60.tar.gz`
+
 `sudo mv jdk1.7.0_60 /usr/lib/jvm`
 
 ## Updating System Settings
