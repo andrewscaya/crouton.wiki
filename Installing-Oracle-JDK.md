@@ -54,7 +54,7 @@ The following alternatives must be changed at minimum:
 
 `sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"`
 
-### Update 
+This is all that's required for simple compiling.
 
 # Advanced Steps (for packages that rely on default-java, ie: Eclipse)
 
