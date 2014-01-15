@@ -1,4 +1,3 @@
-# Prerequisites
 ## Build Essential
 In order to build a package from source you must first have the build-essential package installed:
 sudo apt-get install build-essential
