@@ -19,6 +19,7 @@ From your download directory:
 The following steps are required to get get your system to point to Oracle Java when running Java applications and compiling.
 
 1. Update /etc/profile using a text editor (ie: nano, gedit, emacs, vi, kate)
+
 Add the following lines to the bottom of /etc/profile (or update any lines if a previous version of Oracle Java was installed):
 
 `JAVA_HOME=/usr/lib/jvm/jdk1.7.0_60`
