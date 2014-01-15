@@ -42,6 +42,7 @@ Note: after editing /etc/profile. type the following to apply changes:
 Typing `java -version` should then show your current version of java
 
 2. Update Aternatives
+
 Note: These are the manual commands for updating the java and javac alternatives. These changes are included in the advanced section below and don't need to be followed if you follow the advanced instructions.
 
 The following alternatives must be changed at minimum:
