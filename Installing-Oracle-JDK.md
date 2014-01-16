@@ -10,9 +10,10 @@ Note: The paths mentioned can be changed depending on the distro or how you've s
 
 From your download directory:
 
-`tar -xvzf jdk-7u60.tar.gz`
-
-`sudo mv jdk1.7.0_60 /usr/lib/jvm`
+```
+tar -xvzf jdk-7u60.tar.gz
+sudo mv jdk1.7.0_60 /usr/lib/jvm
+```
 
 ## Updating System Settings
 
@@ -22,19 +23,15 @@ The following steps are required to get get your system to point to Oracle Java 
 
 Add the following lines to the bottom of /etc/profile (or update any lines if a previous version of Oracle Java was installed):
 
-`JAVA_HOME=/usr/lib/jvm/jdk1.7.0_60`
-
-`PATH=$PATH:$HOME/bin:$JAVA_HOME/bin`
-
-`JRE_HOME=/usr/lib/jvm/jdk1.7.0_60/jre`
-
-`PATH=$PATH:$HOME/bin:$JRE_HOME/bin`
-
-`export JAVA_HOME`
-
-`export JRE_HOME`
-
-`export PATH`
+```
+JAVA_HOME=/usr/lib/jvm/jdk1.7.0_60
+PATH=$PATH:$HOME/bin:$JAVA_HOME/bin
+JRE_HOME=/usr/lib/jvm/jdk1.7.0_60/jre
+PATH=$PATH:$HOME/bin:$JRE_HOME/bin
+export JAVA_HOME
+export JRE_HOME
+export PATH
+```
 
 Note: after editing /etc/profile. type the following to apply changes:
 
@@ -47,14 +44,12 @@ Typing `java -version` should then show your current version of java
 Note: These are the manual commands for updating the java and javac alternatives. These changes are included in the advanced section below and don't need to be followed if you follow the advanced instructions.
 
 The following alternatives must be changed at minimum:
-
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 1`
-
-`sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java"`
-
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 1`
-
-`sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"`
+```
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 1
+sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java"
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 1
+sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"
+```
 
 This is all that's required for simple compiling.
 
@@ -66,11 +61,11 @@ Install the package default-jre-headless:
 
 Update default java and update-java-alternatives to point to jdk1.7.0_60 (default is openjdk7)
 
-`cd /usr/lib/jvm`
-
-`sudo rm default-java`
-
-`sudo ln -s jdk1.7.0_60 default-java`
+```
+cd /usr/lib/jvm
+sudo rm default-java
+sudo ln -s jdk1.7.0_60 default-java
+```
 
 The next step depends on if jinfo files exist from openjdk installations.
 From /usr/lib/jvm:
@@ -87,171 +82,94 @@ You'll then need to generate a .jinfo file for Oracle Java 1.7.0_60. You can do 
 Note for ARM: You must remove the bottom line for "plugin" from the .jinfo if you're copying another .jinfo, because the arm version doesn't include a web plugin, or javaws.
 
 ## .jdk1.7.0_60.jinfo
-`name=jdk1.7.0_60`
-
-`priority=2014`
-
-`section=main`
-
-`hl java /usr/lib/jvm/jdk1.7.0_60/jre/bin/java`
-
-`hl keytool /usr/lib/jvm/jdk1.7.0_60/jre/bin/keytool`
-
-`hl pack200 /usr/lib/jvm/jdk1.7.0_60/jre/bin/pack200`
-
-`hl rmid /usr/lib/jvm/jdk1.7.0_60/jre/bin/rmid`
-
-`hl rmiregistry /usr/lib/jvm/jdk1.7.0_60/jre/bin/rmiregistry`
-
-`hl unpack200 /usr/lib/jvm/jdk1.7.0_60/jre/bin/unpack200`
-
-`hl orbd /usr/lib/jvm/jdk1.7.0_60/jre/bin/orbd`
-
-`hl servertool /usr/lib/jvm/jdk1.7.0_60/jre/bin/servertool`
-
-`hl tnameserv /usr/lib/jvm/jdk1.7.0_60/jre/bin/tnameserv`
-
-`hl jexec /usr/lib/jvm/jdk1.7.0_60/jre/lib/jexec`
-
-`jre policytool /usr/lib/jvm/jdk1.7.0_60/jre/bin/policytool`
-
-`jdk appletviewer /usr/lib/jvm/jdk1.7.0_60/bin/appletviewer`
-
-`jdk extcheck /usr/lib/jvm/jdk1.7.0_60/bin/extcheck`
-
-`jdk idlj /usr/lib/jvm/jdk1.7.0_60/bin/idlj`
-
-`jdk jar /usr/lib/jvm/jdk1.7.0_60/bin/jar`
-
-`jdk jarsigner /usr/lib/jvm/jdk1.7.0_60/bin/jarsigner`
-
-`jdk javac /usr/lib/jvm/jdk1.7.0_60/bin/javac`
-
-`jdk javadoc /usr/lib/jvm/jdk1.7.0_60/bin/javadoc`
-
-`jdk javah /usr/lib/jvm/jdk1.7.0_60/bin/javah`
-
-`jdk javap /usr/lib/jvm/jdk1.7.0_60/bin/javap`
-
-`jdk jcmd /usr/lib/jvm/jdk1.7.0_60/bin/jcmd`
-
-`jdk jconsole /usr/lib/jvm/jdk1.7.0_60/bin/jconsole`
-
-`jdk jdb /usr/lib/jvm/jdk1.7.0_60/bin/jdb`
-
-`jdk jhat /usr/lib/jvm/jdk1.7.0_60/bin/jhat`
-
-`jdk jinfo /usr/lib/jvm/jdk1.7.0_60/bin/jinfo`
-
-`jdk jmap /usr/lib/jvm/jdk1.7.0_60/bin/jmap`
-
-`jdk jps /usr/lib/jvm/jdk1.7.0_60/bin/jps`
-
-`jdk jrunscript /usr/lib/jvm/jdk1.7.0_60/bin/jrunscript`
-
-`jdk jsadebugd /usr/lib/jvm/jdk1.7.0_60/bin/jsadebugd`
-
-`jdk jstack /usr/lib/jvm/jdk1.7.0_60/bin/jstack`
-
-`jdk jstat /usr/lib/jvm/jdk1.7.0_60/bin/jstat`
-
-`jdk jstatd /usr/lib/jvm/jdk1.7.0_60/bin/jstatd`
-
-`jdk native2ascii /usr/lib/jvm/jdk1.7.0_60/bin/native2ascii`
-
-`jdk rmic /usr/lib/jvm/jdk1.7.0_60/bin/rmic`
-
-`jdk schemagen /usr/lib/jvm/jdk1.7.0_60/bin/schemagen`
-
-`jdk serialver /usr/lib/jvm/jdk1.7.0_60/bin/serialver`
-
-`jdk wsgen /usr/lib/jvm/jdk1.7.0_60/bin/wsgen`
-
-`jdk wsimport /usr/lib/jvm/jdk1.7.0_60/bin/wsimport`
-
-`jdk xjc /usr/lib/jvm/jdk1.7.0_60/bin/xjc`
+```
+name=jdk1.7.0_60
+priority=2014
+section=main
+hl java /usr/lib/jvm/jdk1.7.0_60/jre/bin/java
+hl keytool /usr/lib/jvm/jdk1.7.0_60/jre/bin/keytool
+hl pack200 /usr/lib/jvm/jdk1.7.0_60/jre/bin/pack200
+hl rmid /usr/lib/jvm/jdk1.7.0_60/jre/bin/rmid
+hl rmiregistry /usr/lib/jvm/jdk1.7.0_60/jre/bin/rmiregistry
+hl unpack200 /usr/lib/jvm/jdk1.7.0_60/jre/bin/unpack200
+hl orbd /usr/lib/jvm/jdk1.7.0_60/jre/bin/orbd
+hl servertool /usr/lib/jvm/jdk1.7.0_60/jre/bin/servertool
+hl tnameserv /usr/lib/jvm/jdk1.7.0_60/jre/bin/tnameserv
+hl jexec /usr/lib/jvm/jdk1.7.0_60/jre/lib/jexec
+jre policytool /usr/lib/jvm/jdk1.7.0_60/jre/bin/policytool
+jdk appletviewer /usr/lib/jvm/jdk1.7.0_60/bin/appletviewer
+jdk extcheck /usr/lib/jvm/jdk1.7.0_60/bin/extcheck
+jdk idlj /usr/lib/jvm/jdk1.7.0_60/bin/idlj
+jdk jar /usr/lib/jvm/jdk1.7.0_60/bin/jar
+jdk jarsigner /usr/lib/jvm/jdk1.7.0_60/bin/jarsigner
+jdk javac /usr/lib/jvm/jdk1.7.0_60/bin/javac
+jdk javadoc /usr/lib/jvm/jdk1.7.0_60/bin/javadoc
+jdk javah /usr/lib/jvm/jdk1.7.0_60/bin/javah
+jdk javap /usr/lib/jvm/jdk1.7.0_60/bin/javap
+jdk jcmd /usr/lib/jvm/jdk1.7.0_60/bin/jcmd
+jdk jconsole /usr/lib/jvm/jdk1.7.0_60/bin/jconsole
+jdk jdb /usr/lib/jvm/jdk1.7.0_60/bin/jdb
+jdk jhat /usr/lib/jvm/jdk1.7.0_60/bin/jhat
+jdk jinfo /usr/lib/jvm/jdk1.7.0_60/bin/jinfo
+jdk jmap /usr/lib/jvm/jdk1.7.0_60/bin/jmap
+jdk jps /usr/lib/jvm/jdk1.7.0_60/bin/jps
+jdk jrunscript /usr/lib/jvm/jdk1.7.0_60/bin/jrunscript
+jdk jsadebugd /usr/lib/jvm/jdk1.7.0_60/bin/jsadebugd
+jdk jstack /usr/lib/jvm/jdk1.7.0_60/bin/jstack
+jdk jstat /usr/lib/jvm/jdk1.7.0_60/bin/jstat
+jdk jstatd /usr/lib/jvm/jdk1.7.0_60/bin/jstatd
+jdk native2ascii /usr/lib/jvm/jdk1.7.0_60/bin/native2ascii
+jdk rmic /usr/lib/jvm/jdk1.7.0_60/bin/rmic
+jdk schemagen /usr/lib/jvm/jdk1.7.0_60/bin/schemagen
+jdk serialver /usr/lib/jvm/jdk1.7.0_60/bin/serialver
+jdk wsgen /usr/lib/jvm/jdk1.7.0_60/bin/wsgen
+jdk wsimport /usr/lib/jvm/jdk1.7.0_60/bin/wsimport
+jdk xjc /usr/lib/jvm/jdk1.7.0_60/bin/xjc
+```
 
 ## Advanced (Cont.) installing alternatives
 For each of the items you add to .jinfo above you need to add install a link in update-alternatives. The following set of commands would match the above file:
 
 ## installAlternatives.sh
-`sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/keytool" "keytool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/keytool" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/pack200" "pack200" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/pack200" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/rmid" "rmid" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/rmid" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/rmiregistry" "rmiregistry" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/rmiregistry" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/unpack200" "unpack200" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/unpack200" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/orbd" "orbd" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/orbd" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/servertool" "servertool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/servertool" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/tnameserv" "tnameserv" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/tnameserv" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jexec" "jexec" "/usr/lib/jvm/jdk1.7.0_60/jre/lib/jexec" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/policytool" "policytool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/policytool" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/appletviewer" "appletviewer" "/usr/lib/jvm/jdk1.7.0_60/bin/appletviewer" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/extcheck" "extcheck" "/usr/lib/jvm/jdk1.7.0_60/bin/extcheck" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/idlj" "idlj" "/usr/lib/jvm/jdk1.7.0_60/bin/idlj" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jar" "jar" "/usr/lib/jvm/jdk1.7.0_60/bin/jar" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jarsigner" "jarsigner" "/usr/lib/jvm/jdk1.7.0_60/bin/jarsigner" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/javadoc" "javadoc" "/usr/lib/jvm/jdk1.7.0_60/bin/javadoc" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/javah" "javah" "/usr/lib/jvm/jdk1.7.0_60/bin/javah" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/javap" "javap" "/usr/lib/jvm/jdk1.7.0_60/bin/javap" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jcmd" "jcmd" "/usr/lib/jvm/jdk1.7.0_60/bin/jcmd" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jconsole" "jconsole" "/usr/lib/jvm/jdk1.7.0_60/bin/jconsole" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jdb" "jdb" "/usr/lib/jvm/jdk1.7.0_60/bin/jdb" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jhat" "jhat" "/usr/lib/jvm/jdk1.7.0_60/bin/jhat" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jinfo" "jinfo" "/usr/lib/jvm/jdk1.7.0_60/bin/jinfo" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jmap" "jmap" "/usr/lib/jvm/jdk1.7.0_60/bin/jmap" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jps" "jps" "/usr/lib/jvm/jdk1.7.0_60/bin/jps" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jrunscript" "jrunscript" "/usr/lib/jvm/jdk1.7.0_60/bin/jrunscript" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jsadebugd" "jsadebugd" "/usr/lib/jvm/jdk1.7.0_60/bin/jsadebugd" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jstack" "jstack" "/usr/lib/jvm/jdk1.7.0_60/bin/jstack" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jstat" "jstat" "/usr/lib/jvm/jdk1.7.0_60/bin/jstat" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/jstatd" "jstatd" "/usr/lib/jvm/jdk1.7.0_60/bin/jstatd" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/native2ascii" "native2ascii" "/usr/lib/jvm/jdk1.7.0_60/bin/native2ascii" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/rmic" "rmic" "/usr/lib/jvm/jdk1.7.0_60/bin/rmic" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/schemagen" "schemagen" "/usr/lib/jvm/jdk1.7.0_60/bin/schemagen" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/serialver" "serialver" "/usr/lib/jvm/jdk1.7.0_60/bin/serialver" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/wsgen" "wsgen" "/usr/lib/jvm/jdk1.7.0_60/bin/wsgen" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/wsimport" "wsimport" "/usr/lib/jvm/jdk1.7.0_60/bin/wsimport" 2014;`
-
-`sudo update-alternatives --install "/usr/bin/xjc" "xjc" "/usr/lib/jvm/jdk1.7.0_60/bin/xjc" 2014;`
+```
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 2014;
+sudo update-alternatives --install "/usr/bin/keytool" "keytool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/keytool" 2014;
+sudo update-alternatives --install "/usr/bin/pack200" "pack200" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/pack200" 2014;
+sudo update-alternatives --install "/usr/bin/rmid" "rmid" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/rmid" 2014;
+sudo update-alternatives --install "/usr/bin/rmiregistry" "rmiregistry" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/rmiregistry" 2014;
+sudo update-alternatives --install "/usr/bin/unpack200" "unpack200" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/unpack200" 2014;
+sudo update-alternatives --install "/usr/bin/orbd" "orbd" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/orbd" 2014;
+sudo update-alternatives --install "/usr/bin/servertool" "servertool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/servertool" 2014;
+sudo update-alternatives --install "/usr/bin/tnameserv" "tnameserv" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/tnameserv" 2014;
+sudo update-alternatives --install "/usr/bin/jexec" "jexec" "/usr/lib/jvm/jdk1.7.0_60/jre/lib/jexec" 2014;
+sudo update-alternatives --install "/usr/bin/policytool" "policytool" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/policytool" 2014;
+sudo update-alternatives --install "/usr/bin/appletviewer" "appletviewer" "/usr/lib/jvm/jdk1.7.0_60/bin/appletviewer" 2014;
+sudo update-alternatives --install "/usr/bin/extcheck" "extcheck" "/usr/lib/jvm/jdk1.7.0_60/bin/extcheck" 2014;
+sudo update-alternatives --install "/usr/bin/idlj" "idlj" "/usr/lib/jvm/jdk1.7.0_60/bin/idlj" 2014;
+sudo update-alternatives --install "/usr/bin/jar" "jar" "/usr/lib/jvm/jdk1.7.0_60/bin/jar" 2014;
+sudo update-alternatives --install "/usr/bin/jarsigner" "jarsigner" "/usr/lib/jvm/jdk1.7.0_60/bin/jarsigner" 2014;
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 2014;
+sudo update-alternatives --install "/usr/bin/javadoc" "javadoc" "/usr/lib/jvm/jdk1.7.0_60/bin/javadoc" 2014;
+sudo update-alternatives --install "/usr/bin/javah" "javah" "/usr/lib/jvm/jdk1.7.0_60/bin/javah" 2014;
+sudo update-alternatives --install "/usr/bin/javap" "javap" "/usr/lib/jvm/jdk1.7.0_60/bin/javap" 2014;
+sudo update-alternatives --install "/usr/bin/jcmd" "jcmd" "/usr/lib/jvm/jdk1.7.0_60/bin/jcmd" 2014;
+sudo update-alternatives --install "/usr/bin/jconsole" "jconsole" "/usr/lib/jvm/jdk1.7.0_60/bin/jconsole" 2014;
+sudo update-alternatives --install "/usr/bin/jdb" "jdb" "/usr/lib/jvm/jdk1.7.0_60/bin/jdb" 2014;
+sudo update-alternatives --install "/usr/bin/jhat" "jhat" "/usr/lib/jvm/jdk1.7.0_60/bin/jhat" 2014;
+sudo update-alternatives --install "/usr/bin/jinfo" "jinfo" "/usr/lib/jvm/jdk1.7.0_60/bin/jinfo" 2014;
+sudo update-alternatives --install "/usr/bin/jmap" "jmap" "/usr/lib/jvm/jdk1.7.0_60/bin/jmap" 2014;
+sudo update-alternatives --install "/usr/bin/jps" "jps" "/usr/lib/jvm/jdk1.7.0_60/bin/jps" 2014;
+sudo update-alternatives --install "/usr/bin/jrunscript" "jrunscript" "/usr/lib/jvm/jdk1.7.0_60/bin/jrunscript" 2014;
+sudo update-alternatives --install "/usr/bin/jsadebugd" "jsadebugd" "/usr/lib/jvm/jdk1.7.0_60/bin/jsadebugd" 2014;
+sudo update-alternatives --install "/usr/bin/jstack" "jstack" "/usr/lib/jvm/jdk1.7.0_60/bin/jstack" 2014;
+sudo update-alternatives --install "/usr/bin/jstat" "jstat" "/usr/lib/jvm/jdk1.7.0_60/bin/jstat" 2014;
+sudo update-alternatives --install "/usr/bin/jstatd" "jstatd" "/usr/lib/jvm/jdk1.7.0_60/bin/jstatd" 2014;
+sudo update-alternatives --install "/usr/bin/native2ascii" "native2ascii" "/usr/lib/jvm/jdk1.7.0_60/bin/native2ascii" 2014;
+sudo update-alternatives --install "/usr/bin/rmic" "rmic" "/usr/lib/jvm/jdk1.7.0_60/bin/rmic" 2014;
+sudo update-alternatives --install "/usr/bin/schemagen" "schemagen" "/usr/lib/jvm/jdk1.7.0_60/bin/schemagen" 2014;
+sudo update-alternatives --install "/usr/bin/serialver" "serialver" "/usr/lib/jvm/jdk1.7.0_60/bin/serialver" 2014;
+sudo update-alternatives --install "/usr/bin/wsgen" "wsgen" "/usr/lib/jvm/jdk1.7.0_60/bin/wsgen" 2014;
+```
 
 ## Advanced (Cont.) Now to set the oracle version as the default for all of these.
 
