@@ -69,6 +69,7 @@ If your window manager or applications do not require Alt+Click for any other pu
 
 https://gist.github.com/ubershmekel/6626111
 
-### A `volume` script
+### `volume` scripts
 
-https://gist.github.com/ubershmekel/6626065
+* ALSA - https://gist.github.com/ubershmekel/6626065
+* PulseAudio - https://gist.github.com/jsvennevid/8540344
