@@ -64,7 +64,7 @@ $ make oldconfig
 If you enabled a module it can be that when running "make oldconfig" you will be asked to set additional config options needed for the module.  
 Most of the time it will be good to just leave them at the default. Which means just pressing enter at the input field.
 
-Now you are all set to build the kernel and kernel modules. This is done by just typing make in the directory of your kernel source.
+Now you are all set to build the kernel and kernel modules. This is done by just typing make in the directory of your kernel source.  
 **Note:** Go get some coffee, this will take some time.
 
 ```
