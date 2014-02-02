@@ -79,7 +79,7 @@ $ find ./ -name *.ko|grep binfmt
 
 ## Unmount /lib/modules on enter chroot
 
-**Note:** This step is only needed when you want to install the modules in /lib/modules. If not then you can skip this and go to the next.  
+**Note:** This step is only needed when you want to install the modules in /lib/modules. If not then you can skip this and go to [Enable loading of kernel modules](https://github.com/dnschneid/crouton/wiki/Build-chrome-os-kernel-and-kernel-modules#wiki-enable-loading-of-kernel-modules).  
 We need to unmount /lib/modules which is bind mounted in enter-chroot.   
 This can be done in rc.local.
 
