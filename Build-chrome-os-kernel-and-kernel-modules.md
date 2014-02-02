@@ -5,7 +5,7 @@ When you build your own kernel modules, you also are able to build the kernel. I
 
 ## Getting the kernel source
 
-There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**\<version\>** where version is your kernel version.  
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-_**\<version\>**_ where version is your kernel version.  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
 
 To determine your kernel version you can use.
@@ -32,7 +32,7 @@ $ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel-next
 
 Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
-First I had to run with -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
+First I had to turn off -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
 ```
@@ -123,7 +123,7 @@ $ cat /proc/mounts | grep /lib/modules
 $ sudo make modules_install
 $ sudo depmod -a
 ```
-This will install all modules in INSTALL_MOD_PATH which is by default /lib/modules/\<kernel version\> in our case /lib/modules/3.8.11.  
+This will install all modules in INSTALL_MOD_PATH which is by default /lib/modules/_**\<kernel version\>**_ in our case /lib/modules/3.8.11.  
 When you want to install it in a different path, to copy it to another chroot then change the INSTALL_MOD_PATH variable as follows.  
 As an example we use "tmp" directory in our kernel source directory.
 ```
