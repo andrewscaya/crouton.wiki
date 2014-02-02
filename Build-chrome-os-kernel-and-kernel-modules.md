@@ -5,8 +5,14 @@ When you build your own kernel modules, you also are able to build the kernel. I
 
 ## Getting the kernel source
 
-There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**\<version\>** where version is your kernel version.  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
+
+To determine your kernel version you can use.
+
+```
+$ uname -r
+```
 
 **Note:** Older devices will use "kernel" instead of "kernel-next".  
 
