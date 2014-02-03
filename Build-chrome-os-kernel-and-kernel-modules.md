@@ -123,7 +123,7 @@ $ cat /proc/mounts | grep /lib/modules
 $ sudo make modules_install
 $ sudo depmod -a
 ```
-This will install all modules in INSTALL_MOD_PATH which is by default /lib/modules/_**\<kernel version\>**_ in our case /lib/modules/3.8.11.  
+This will install all modules in INSTALL_MOD_PATH which is by default / .  
 When you want to install it in a different path, to copy it to another chroot then change the INSTALL_MOD_PATH variable as follows.  
 As an example we use "tmp" directory in our kernel source directory.
 ```
