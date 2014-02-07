@@ -169,6 +169,8 @@ sudo update-alternatives --install "/usr/bin/rmic" "rmic" "/usr/lib/jvm/jdk1.7.0
 sudo update-alternatives --install "/usr/bin/schemagen" "schemagen" "/usr/lib/jvm/jdk1.7.0_60/bin/schemagen" 2014;
 sudo update-alternatives --install "/usr/bin/serialver" "serialver" "/usr/lib/jvm/jdk1.7.0_60/bin/serialver" 2014;
 sudo update-alternatives --install "/usr/bin/wsgen" "wsgen" "/usr/lib/jvm/jdk1.7.0_60/bin/wsgen" 2014;
+sudo update-alternatives --install "/usr/bin/wsimport" "wsimport" "/usr/lib/jvm/jdk1.7.0_60/bin/wsimport" 2014;
+sudo update-alternatives --install "/usr/bin/xjc" "xjc" "/usr/lib/jvm/jdk1.7.0_60/bin/xjc" 2014;
 ```
 
 ## Advanced (Cont.) Now to set the oracle version as the default for all of these.
