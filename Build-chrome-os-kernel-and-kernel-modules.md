@@ -61,6 +61,7 @@ More info on which flavor to choose see the kernel config info site mentioned ab
 $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
 ```
 
+***
 When you are cross compiling for arm, you will need some additional steps.  
 An example for setting a config for an arm chromebook device is.
 
@@ -77,6 +78,9 @@ $ export ARCH=arm
 $ export CROSS_COMPILE=arm-linux-gnueabi-
 ```
 **Note:** I didn't test the cross compiled modules, because I don't have an arm chromebook if someone can confirm modules cross compiled with "gcc-arm-linux-gnueabi" then please edit this wiki.
+
+***  
+
  
 ```
 $ make oldconfig
