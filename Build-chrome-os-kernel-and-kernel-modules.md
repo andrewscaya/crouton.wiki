@@ -59,6 +59,26 @@ More info on which flavor to choose see the kernel config info site mentioned ab
  
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
+```
+
+When you are cross compiling for arm, you will need some additional steps.  
+An example for setting a config for an arm chromebook device is.
+
+```
+$ ./chromeos/scripts/prepareconfig chromeos-exynos5
+```
+First you will need a cross compiler. On my ubuntu 11.10 64 bit notebook I used "gcc-arm-linux-gnueabi"  
+```
+sudo apt-get install gcc-arm-linux-gnueabi
+```
+Now you only need to tell you will be cross compiling with arm-linux-gnueabi. You can do that by entering the following commands.  
+```
+$ export ARCH=arm
+$ export CROSS_COMPILE=arm-linux-gnueabi-
+```
+Note: I didn't test the cross compiled modules, because I don't have an arm chromebook if someone can confirm modules cross compiled with "gcc-arm-linux-gnueabi" then please edit this wiki.
+ 
+```
 $ make oldconfig
 ```
 If you enabled a module it can be that when running "make oldconfig" you will be asked to set additional config options needed for the module.  
@@ -140,6 +160,10 @@ $ sudo chmod 0666 /sys/module/lsm/parameters/module_locking
 $ echo 0 > /sys/module/lsm/parameters/module_locking
 ```
 
+Now load your module for example binfmt_misc.ko in the source tree.
+```
+$ sudo insmod ./fs/binfmt_misc.ko
+```
 You can enable it again after you loaded the module. It is not needed to be disabled for unloading modules.
 
 ```
