@@ -76,7 +76,7 @@ Now you only need to tell you will be cross compiling with arm-linux-gnueabi. Yo
 $ export ARCH=arm
 $ export CROSS_COMPILE=arm-linux-gnueabi-
 ```
-Note: I didn't test the cross compiled modules, because I don't have an arm chromebook if someone can confirm modules cross compiled with "gcc-arm-linux-gnueabi" then please edit this wiki.
+**Note:** I didn't test the cross compiled modules, because I don't have an arm chromebook if someone can confirm modules cross compiled with "gcc-arm-linux-gnueabi" then please edit this wiki.
  
 ```
 $ make oldconfig
