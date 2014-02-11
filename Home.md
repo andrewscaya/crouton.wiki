@@ -41,7 +41,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
   3. Install awesome: `sudo apt-get install awesome`
   4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
   5. Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
-  6. Add `xmodmap -e "keycode 133 = Super_L"` to `~/.xinitrc` , then go go into `vi ~/.config/awesome/rc.lua` and change the `modkey` variable to `"Super_L"` this is the keyboard fix for mod4  
+  6. Add `xmodmap -e "keycode 133 = Super_L"` to `~/.xinitrc`, this is the keyboard fix for mod4  
   7. start as su `sudo su <username>`
   8. Start X11 to try it out: `xinit`
 
