@@ -37,7 +37,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 
 * awesome works fine in crouton:
   1. Install X11: `sudo sh -e ./crouton -t x11 `
-  2. Enter the chroot: `sudo enter-chroot <chrootname>`
+  2. Enter the chroot: `sudo enter-chroot <chrootname>`, name is perhaps `precise`
   3. Install awesome: `sudo apt-get install awesome`
   4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
   5. Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
