@@ -57,3 +57,9 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 * [SME Storage Made Easy - package installation for local access](https://github.com/dnschneid/crouton/wiki/SME-Storage-Made-Easy-package-installation-for-local-access)
 * [Build kernel headers and install Virtualbox (x86)](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-%28x86%29)
 * [Screencasting on a Chromebook](https://github.com/dnschneid/crouton/wiki/Screencasting-on-a-Chromebook)
+
+## Keyboard Shortcuts
+[Volume Shortcuts]
+* [Mute] amixer set Master toggle
+* [Vol+] amixer set Master 5%+
+* [Vol-] amixer set Master 5%+
