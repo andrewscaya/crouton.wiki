@@ -62,4 +62,4 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 [Volume Shortcuts]
 * [Mute] amixer set Master toggle
 * [Vol+] amixer set Master 5%+
-* [Vol-] amixer set Master 5%+
+* [Vol-] amixer set Master 5%-
