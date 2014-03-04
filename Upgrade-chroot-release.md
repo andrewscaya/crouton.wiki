@@ -10,7 +10,7 @@ See [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 ## Upgrade instructions
 
 To upgrade to a more recent version of Ubuntu, you can use [Ubuntu's update manager](http://www.ubuntu.com/download/desktop/upgrade), or follow these instructions in a crosh shell:
-* `enter-chroot -n <chroot_name>` (replace `<chroot_name>` by the name of your chroot, e.g. `raring`)
+* `sudo enter-chroot -n <chroot_name>` (replace `<chroot_name>` by the name of your chroot, e.g. `raring`)
 * `sudo apt-get install update-manager-core python-apt`
 * `do-release-upgrade`
 
@@ -18,7 +18,7 @@ After the upgrade, it is important to make sure that crouton is updated:
 * `sudo sh -e ~/Downloads/crouton -n <chroot_name> -u`
 
 By default, the name of a chroot is its release name (e.g. a `raring` chroot's name is `raring`). After an upgrade, you end up with a `saucy` chroot, whose name is `raring`. Confusing? You can easily rename it with:
-* `edit-chroot -m saucy raring`
+* `sudo edit-chroot -m saucy raring`
 
 ### Upgrade from LTS to non-LTS
 
