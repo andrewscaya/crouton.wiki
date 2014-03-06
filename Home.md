@@ -13,6 +13,13 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
  * [udev](https://github.com/dnschneid/crouton/wiki/udev%3A-manage-inserted-devices): manage inserted devices
  * [Power Management](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb): Keep System and/or Screen from Sleeping - Install 'Keep Awake' Plugin within ChromeOS and Activate when needed. 
 
+### Custom Keys (Example: F11-F12-Delete Key Bindings)
+   Settings>Keyboard>Application Shortcuts (Cominations also supported with +)
+
+    Commands: xdotool key F11
+    Commands: xdotool key F12
+    Commands: xdotool key Delete
+
 ## Installer
 
 ### Backups
