@@ -1,0 +1,55 @@
+This tutorial explains how to mount network shares on Chromebook using smbnetfs.
+I have tested this setup on my HP 14 Chromebook. It should work on other ChromeOS devices.
+Because fuse is included in ChromeOS (cf. cat /proc/filesystems), you can use userspace filesystem drivers like sshfs, smbnetfs … on your Chromebook.
+
+# Boot your Chromebook in developer mode
+# Download crouton from https#://github.com/dnschneid/crouton
+# Open a console tab ( Ctrl+Alt+T ) and start a developer shell using “shell” command
+# Install cli-extra chroot using crouton ( sudo sh -e ~/Downloads/crouton -t cli-extra )
+# Enter in chroot system ( sudo enter-chroot )
+# Update chroot system ( sudo apt-get update ; sudo apt-get upgrade )
+# Install smbnetfs ( sudo apt-get install smbnetfs )
+# Create smbnetfs configuration file ( touch ~/.smb/smbnetfs.conf )
+# Add hosts and authentications data in smbnetfs configuration file	
+#:auth "user" "password"
+#:host host1 visible=true
+#:host host2 visible=true
+# Create a mount point in your Downloads folder ( mkdir ~/Downloads/Network )
+# Mount smbnetfs tree ( smbnetfs ~/Downloads/Network )
+# Check smbnetfs functionality ( cd ~/Downloads/Network/host1 ; ls –la )
+# Quit chroot (exit )
+# Link smbnetfs files from chroot to host system
+#:sudo mkdir /usr/local/bin
+#:cd /usr/local/bin
+#:sudo ln -s /usr/local/chroots/precise/usr/bin/smbnetfs
+#:sudo mkdir /usr/local/lib64
+#:cd /usr/local/lib64
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libasn1.so.8
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libgnome-keyring.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libgnutls.so.26
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libgssapi.so.3
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libhcrypto.so.4
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libheimbase.so.1
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libheimntlm.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libhx509.so.5
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libk5crypto.so.3
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libkrb5.so.26
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libkrb5.so.3
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libkrb5support.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/liblber-2.4.so.2
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libldap_r-2.4.so.2
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libp11-kit.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libroken.so.18
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libsasl2.so.2
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libsmbclient.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libtalloc.so.2
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libtasn1.so.3
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libtdb.so.1
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libwbclient.so.0
+#:sudo ln -s /usr/local/chroots/precise/usr/lib/x86_64-linux-gnu/libwind.so.0…
+# Create a mount point in your Downloads folder ( mkdir ~/Downloads/Network )
+# Mount smbnetfs tree ( smbnetfs ~/Downloads/Network )
+# Browse your Network shares with chrome file browser
+ 
+After Chromebook reboot, only step 16 is required.
