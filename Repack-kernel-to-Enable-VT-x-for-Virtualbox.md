@@ -1,3 +1,5 @@
+Thanks to juancferrer.
+
 1.Open a shell on your Chrome OS
 
 **2.Disable verified boot :**
