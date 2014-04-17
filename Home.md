@@ -50,15 +50,14 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 
 ### awesome
 
-* awesome works fine in crouton:
-  1. Install X11: `sudo sh -e ./crouton -t x11 `
-  2. Enter the chroot: `sudo enter-chroot <chrootname>`, name is perhaps `precise`
-  3. Install awesome: `sudo apt-get install awesome`
-  4. Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
-  5. Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
-  6. Add `xmodmap -e "keycode 133 = Super_L"` to `~/.xinitrc`, this is the keyboard fix for mod4  
-  7. start as su `sudo su <username>`
-  8. Start X11 to try it out: `xinit`
+* awesome works fine in crouton (TODO: add a bashs cript for this):
+* *   Install X11: `sudo sh -e ./crouton -t x11 `
+* *   Enter the chroot: `sudo enter-chroot <chrootname>`, name is perhaps `precise`
+* *   Install awesome: `sudo apt-get install awesome`
+* *   Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
+* *   Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
+* *   start as su `sudo su <username>`
+* *   Start X11 to try it out: `xinit`
 
 * Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
 * On Chromebooks, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of the box!
