@@ -2,8 +2,10 @@
 
 ## End of Life releases
 
- - `raring` (13.04) reached EOL on 27 January 2014. Support in crouton was dropped on XX March 2014.
- - `quantal` (12.10) will reach EOL in April 2014.
+crouton nominally doesn't support EOL releases of distros, but feel free to file a bug and we'll try to fix things that break.
+
+ - `quantal` (12.10) reached EOL on 18 April 2014.
+ - `raring` (13.04) reached EOL on 27 January 2014.
 
 See [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 
