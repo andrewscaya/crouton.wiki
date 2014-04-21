@@ -38,6 +38,15 @@ You can figure out keycodes for all keys by looking at the output of `xev`. But 
 
 `xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
 
+#### Remove the keyboard model
+
+If you install the keyboard target, but then realise a standard keyboard layout is preferable for your use case, you can remove the target by removing its entry from `/etc/crouton/targets`, then running:
+
+```
+sudo apt-mark unhold xkb-data
+sudo apt-get -y install --reinstall xkb-data
+```
+
 ## Extra key bindings
 
 xbindkeys is loaded in the chroot X server, to allow commands to be executed when certain key combination is pressed (e.g. Ctrl+Alt+Back/Forward to switch between Chromium OS and the chroot display). `.xbindkeysrc.scm` in the user home directory is also loaded, if it exists, allowing to add custom bindings.
