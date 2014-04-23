@@ -45,6 +45,8 @@ Given a valid `~/vpn/myvpn.conf`, this will create a VPN tunnel that is shared b
 
 ### Update DNS
 
+> **Note:** You can skip this section if you're using vpnc 0.5.3r512-2 under Debian Jessie because that _automatically_ updates your DNS as you would expect.  See [issue #796](https://github.com/dnschneid/crouton/issues/796) for more information.
+
 The VPNC options for automatically updating DNS don't seem to work, so until someone finds an automatic solution for re-configuring DNS you'll have to do it manually. This can be accomplished by overwriting `/var/host/shill/resolv.conf` with a hard-coded version configured for your VPN. This can be automated by writing a simple shell script around the vpnc connect/disconnect. To preserve continuity of connectivity across VPN connects/disconnects, I recommend stashing away a copy of `resolv.conf` before overwriting during connect, and then restoring the stashed copy during disconnect.
 
 As with the VPN connection itself, `/var/host/shill/resolv.conf` is shared between the chroot and Chromium OS, so your DNS changes will take effect in both environments.
