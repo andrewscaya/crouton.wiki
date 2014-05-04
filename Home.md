@@ -71,5 +71,5 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 * [[Full Blown Audio Video Workstation using KDE chroot and KXStudio]] 
 * [SME Storage Made Easy - package installation for local access](https://github.com/dnschneid/crouton/wiki/SME-Storage-Made-Easy-package-installation-for-local-access)
 * [Build kernel headers and install Virtualbox (x86)](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-%28x86%29)
-* [Repack kernel to enable VT-x for Virtualbox](https://github.com/dnschneid/crouton/wiki/Repack-kernel-to-Enable-VT-x-for-Virtualbox)
+* [Repack kernel to enable VT-x for Virtualbox](https://github.com/dnschneid/crouton/wiki/Repack-kernel-to-Enable-VT_x-for-Virtualbox)
 * [Screencasting on a Chromebook](https://github.com/dnschneid/crouton/wiki/Screencasting-on-a-Chromebook)
