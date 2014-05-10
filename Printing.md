@@ -23,14 +23,14 @@ _This has been tested on a shared network printer.  It also works for directly c
 
 Samsung ARM Chromebook and HP printers requiring proprietary plugin, e.g. HP p1102w
 
-The proprietary plugin from HP for certain printers is a binary file downloaded as part of the hplip installation process. The source code is not available and the binary will not run on ARM processors. This is a known limitation and is documented at [https://bugs.launchpad.net/hplip/+bug/1152219](https://bugs.launchpad.net/hplip/+bug/1152219)
+The proprietary plugin from HP for certain printers is a binary file downloaded as part of the hplip installation process. The source code is not available and the binary will not run on ARM processors. This is a known limitation and is well documented at [https://bugs.launchpad.net/hplip/+bug/1152219](https://bugs.launchpad.net/hplip/+bug/1152219)
 
 An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http://foo2zjs.rkkda.com/)
 * If hplip is installed, uninstall using `$ hp-uninstall`
 * Follow the installation instructions on the foo2zjs d/l page
-* I also installed '$ sudo make install install-hotplug cups' which may not be necessary
-* After installation, run '$ sudo system-config-printer' to add a printer, in my case, click Network Printer - Find Network Printer and enter host IP, click Find. Accepted recommended default settings, printed test page, and that was it!
+* I also installed `$ sudo make install install-hotplug cups` which may not be necessary
+* After installation, run `$ sudo system-config-printer` to add a printer, in my case, click Network Printer - Find Network Printer and enter host IP, click Find. Accepted recommended default settings, printed test page, and that was it!
 
 FWIW, HP p1102w with the latest firmware works well with Google Cloud Print from ChromeOS and Nexus devices. 
 
-Tested on Samsung Chromebook, Crouton, Ubuntu 12.04.4, xfce4, HP p1102w
+_Tested on Samsung Chromebook, Crouton, Ubuntu 12.04.4, xfce4, HP p1102w_
