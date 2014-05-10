@@ -4,7 +4,7 @@ If you plan to run a server within crouton, you'll need the following:
 2. Add a line to `/etc/rc.local` to launch the service you want (for example: `/etc/init.d/ssh start`) ;
 3. Add a line to `/etc/rc.local` to open the firewall, for example:
     1. `/sbin/iptables -P INPUT ACCEPT` to accept all inbound traffic. Or,
-    2. `/sbin/iptables -I INPUT -p tcp --dport 8080 -j ACCEPT` to accept a specific port, `8080` in this example.
+    2. `/sbin/iptables -I INPUT -p tcp --dport 22 -j ACCEPT` to accept a specific port, `22` in this example where we want to accept `ssh`.
 
 # OpenSSH Server
 Add the following to /etc/rc.local to enable ssh into your chroot. Tested in Ubuntu 13.10. Previously /etc/init.d/ssh start was all that was needed. Works well with [Secure Shell](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo) Chrome app.
