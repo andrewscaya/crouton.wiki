@@ -27,7 +27,7 @@ The proprietary plugin from HP for certain printers is a binary file downloaded 
 
 An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http://foo2zjs.rkkda.com/)
 * If hplip is installed, uninstall using `$ hp-uninstall`
-* Follow the installation instructions on the foo2zjs d/l page
+* Follow the installation instructions at [http://foo2zjs.rkkda.com/INSTALL](http://foo2zjs.rkkda.com/INSTALL)
 * I also installed `$ sudo make install install-hotplug cups` which may not be necessary
 * After installation, run `$ sudo system-config-printer` to add a printer, in my case, click Network Printer - Find Network Printer and enter host IP, click Find. Accepted recommended default settings, printed test page, and that was it!
 
