@@ -48,7 +48,7 @@ The following alternatives must be changed at minimum:
 sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 1
 sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java"
 sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 1
-sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"
+sudo update-alternatives --set "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"
 ```
 
 This is all that's required for simple compiling.
