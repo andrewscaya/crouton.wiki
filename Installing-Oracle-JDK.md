@@ -45,10 +45,10 @@ Note: These are the manual commands for updating the java and javac alternatives
 
 The following alternatives must be changed at minimum:
 ```
-sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 1
-sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java"
-sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 1
-sudo update-alternatives --set "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac"
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java" 1;
+sudo update-alternatives --set "java" "/usr/lib/jvm/jdk1.7.0_60/jre/bin/java";
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac" 1;
+sudo update-alternatives --set "javac" "/usr/lib/jvm/jdk1.7.0_60/bin/javac";
 ```
 
 This is all that's required for simple compiling.
@@ -62,9 +62,9 @@ Install the package default-jre-headless:
 Update default java and update-java-alternatives to point to jdk1.7.0_60 (default is openjdk7)
 
 ```
-cd /usr/lib/jvm
-sudo rm default-java
-sudo ln -s jdk1.7.0_60 default-java
+cd /usr/lib/jvm;
+sudo rm default-java;
+sudo ln -s jdk1.7.0_60 default-java;
 ```
 
 The next step depends on if jinfo files exist from openjdk installations.
