@@ -67,6 +67,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 ## Applications
 * [[Printing]]
 * [[VPNC]] - connect to VPNs not supported by Chromium OS
+* [[Using Cisco AnyConnect VPN with openconnect]]
 * [Running servers](https://github.com/dnschneid/crouton/wiki/Running-servers-in-crouton) 
 * [[Full Blown Audio Video Workstation using KDE chroot and KXStudio]] 
 * [SME Storage Made Easy - package installation for local access](https://github.com/dnschneid/crouton/wiki/SME-Storage-Made-Easy-package-installation-for-local-access)
