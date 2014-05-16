@@ -2,7 +2,7 @@
 
 The required programs to use OpenConnect are 
 * `openvpn` to create a a persistent tunnel,
-* `ifconfig` to bring the tunnels up/down,
+* `ifconfig` to bring the tunnel up/down,
 * `vpnc`,
 * and `openconnect`
 
