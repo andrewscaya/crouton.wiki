@@ -36,9 +36,19 @@ xmodmap -e "keycode 64 = Super_L"
 ```
 You can figure out keycodes for all keys by looking at the output of `xev`. But DO NOT remap keycode 134 (normally mapped to `Super_R`) to `Overlay1_Enable`: it won't work (see issue [#362](https://github.com/dnschneid/crouton/issues/362)).
 
+#### Swap Left Control and Search key
+
+Swapping left control with the Search key requires an extra step, as the modifier table also needs to be modified:
+```
+xmodmap -e "keycode 133 = Control_L"
+xmodmap -e "keycode 37 = Overlay1_Enable"
+xmodmap -e "add control = Control_L"
+xmodmap -e "remove control = Overlay1_Enable"
+````
+
 `xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
 
-#### Remove the keyboard model
+### Remove the keyboard model
 
 If you install the keyboard target, but then realise a standard keyboard layout is preferable for your use case, you can remove the target by removing its entry from `/etc/crouton/targets`, then running:
 
@@ -46,6 +56,16 @@ If you install the keyboard target, but then realise a standard keyboard layout 
 sudo apt-mark unhold xkb-data
 sudo apt-get -y install --reinstall xkb-data
 ```
+
+### Outstanding issues
+
+The keyboard layout works well in most situations, but there are a few outstanding issues, that do not have a simple solution:
+
+ - There is no good way to bind shortcuts to "Search+letter" combos. (There is an ugly hack in #267, but we do want to ship that by default)
+ - We are able to swap Search key with another key (see this page), but NOT Super_R, for some unknown reason. (#362)
+ - Currently, Search+Alt toggles Caps lock. This is the reverse of Chromium OS, which uses Alt+Search. (this is easy to fix, actually)
+ - It would be nice to make it possible to configure if F1/F12 or function keys are the default (#665)
+ - Search key alone does not do anything (#665)
 
 ## Extra key bindings
 
