@@ -36,7 +36,7 @@ xmodmap -e "keycode 64 = Super_L"
 ```
 You can figure out keycodes for all keys by looking at the output of `xev`. But DO NOT remap keycode 134 (normally mapped to `Super_R`) to `Overlay1_Enable`: it won't work (see issue [#362](https://github.com/dnschneid/crouton/issues/362)).
 
-`xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
+`xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup. The easiest is to put these commands in a custom shell script, and add the script to the auto-start list of your DE (e.g., instructions for [XFCE](https://wiki.archlinux.org/index.php/xfce#Custom_Startup_Applications))
 
 #### Swap Left Control and Search key
 
