@@ -36,6 +36,8 @@ xmodmap -e "keycode 64 = Super_L"
 ```
 You can figure out keycodes for all keys by looking at the output of `xev`. But DO NOT remap keycode 134 (normally mapped to `Super_R`) to `Overlay1_Enable`: it won't work (see issue [#362](https://github.com/dnschneid/crouton/issues/362)).
 
+`xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
+
 #### Swap Left Control and Search key
 
 Swapping left control with the Search key requires an extra step, as the modifier table also needs to be modified:
@@ -46,7 +48,7 @@ xmodmap -e "add control = Control_L"
 xmodmap -e "remove control = Overlay1_Enable"
 ````
 
-`xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup.
+This may apply to other keys as well, have a look at the output of `xmodmap` before and after swapping the keys, to see if you need to apply a similar trick in your case.
 
 ### Remove the keyboard model
 
