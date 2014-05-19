@@ -61,11 +61,11 @@ sudo apt-get -y install --reinstall xkb-data
 
 The keyboard layout works well in most situations, but there are a few outstanding issues, that do not have a simple solution:
 
- - There is no good way to bind shortcuts to "Search+letter" combos. (There is an ugly hack in #267, but we do not want to ship that by default)
- - We are able to swap Search key with another key (see this page), but NOT Super_R, for some unknown reason. (#362)
+ - There is no good way to bind shortcuts to "Search+letter" combos. (There is an ugly hack in [#267](https://github.com/dnschneid/crouton/issues/267), but we do not want to ship that by default)
+ - We are able to swap Search key with another key (see this page), but NOT Super_R, for some unknown reason. ([#362](https://github.com/dnschneid/crouton/issues/362))
  - Currently, Search+Alt toggles Caps lock. This is the reverse of Chromium OS, which uses Alt+Search. (this is easy to fix, actually)
- - It would be nice to make it possible to configure if F1/F12 or function keys are the default (#665)
- - Search key alone does not do anything (#665)
+ - It would be nice to make it possible to configure if F1/F12 or function keys are the default ([#665](https://github.com/dnschneid/crouton/issues/665))
+ - Search key alone does not do anything ([#665](https://github.com/dnschneid/crouton/issues/665))
 
 ## Extra key bindings
 
