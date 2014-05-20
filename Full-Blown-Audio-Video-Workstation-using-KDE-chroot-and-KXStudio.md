@@ -16,9 +16,23 @@ cras stop/waiting
 
 --------------------------------------------------------------------------------------------
 
-__Note: Not all of the following will work with a Samsung ARM processor! But JACK audio seems to work if you turn off the Chrome Audio System (cras) with `sudo initctl stop cras` as described above.__
+**If you have a samsung ARM processor, follow these instructions! kxstudio will not work for you as the repositories are all for x86 and x64 architectures.**
 
-**We cannot make KXStudio work as-is on an ARM based Chromebook, like a Samsung - you'll have to install your own QJacktl and other audio utilities as KXStudio's PPA's are written for x86/64 machines... but to use JACK you'll need to _definitely_ shut off cras to avoid a bad restart-causing crash coming about from trying to run the two sound systems at the same time.**
+* start with just a basic trusty install with audio target included.
+  1. Hit *CTRL-ALT-T* to enter crosh and type in `shell` and hit enter to get to the command line.
+  2. type `sudo sh -e ~/Downloads/crouton -t chrome,xfce,audio -r trusty`
+  3. after its installed (will take a while) then type `sudo startxfce4`
+* in the chmod run `sudo apt-get install qjackctl alsaplayer-jack
+* Then run `sudo chmod a+rw /dev/snd/seq` to get midi working. 
+* Then change the hardware interface to CRAS.
+* Setup -> Change Interface to cras (you have to type it in: it does not appear in the list)
+* Start qjackctl and you should be good to go.
+
+
+**We cannot make KXStudio work as-is on an ARM based Chromebook, like a Samsung - you'll have to install your own QJacktl and other audio utilities as KXStudio's PPA's are written for x86/64 machines...
+
+--------------------------------------------------------------------------------------------
+
 
 I have a fully working installation of KDE KXStudio running on a 3-pound, $199 Chromebook! 
 
