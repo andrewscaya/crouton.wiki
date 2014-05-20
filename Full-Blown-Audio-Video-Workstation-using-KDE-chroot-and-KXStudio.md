@@ -26,6 +26,7 @@ cras stop/waiting
 * Then run `sudo chmod a+rw /dev/snd/seq` to get midi working. 
 * Then change the hardware interface to CRAS.
 * Setup -> Change Interface to cras (you have to type it in: it does not appear in the list)
+* should look like [this](http://imgur.com/nrzpJce)
 * Start qjackctl and you should be good to go.
 
 
