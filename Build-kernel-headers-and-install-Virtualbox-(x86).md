@@ -5,10 +5,8 @@ For installing virtualbox we need a kernel headers package to compile the virtua
 
 ## Getting the kernel source
 
-There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
+There's [a git repo](https://chromium.googlesource.com/chromiumos/third_party/kernel/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch.
-
-**Note:** Older devices will use "kernel" instead of "kernel-next".  
 
 First we need some tools installed in our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
@@ -21,7 +19,7 @@ Cloning the kernel branch chromeos-3.8 to our home folder.
 
 ```
 $ cd ~
-$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel-next -b chromeos-3.8
+$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b chromeos-3.8
 ```
 
 Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
@@ -30,7 +28,7 @@ First I had to run with -Werror, because I got one small problem when building s
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
 ```
-$ cd kernel-next
+$ cd kernel
 $ vi chromeos/config/base.config
 ```
 
