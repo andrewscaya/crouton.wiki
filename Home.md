@@ -38,6 +38,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 ## Devices
 
 ### [[Chromebook Pixel]]
+### [[Acer C710 (all models)]]
 ### [[Acer C720/C720P]]
 
 ## Distributions
