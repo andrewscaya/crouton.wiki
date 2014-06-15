@@ -2,6 +2,9 @@ This page collects the most relevant tips and tricks for using crouton on an Ace
 
 This page is based off the [C720 page](https://github.com/dnschneid/crouton/wiki/Acer-C720-C720P) and will be slowly updated and corrected over the summer of 2014.
 
+### Hardware acceleration in Chromium
+Open chrome://flags and enable "Override software rendering list." You can check the status of hardware acceleration in chrome://gpu
+
 ### UNEDITED CONTENT BELOW. BRING EDITED CONTENT ABOVE THIS SECTION
 
 ### Touchpad
@@ -11,9 +14,6 @@ http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310
 ### External mouse
 Using the ChromeOS touchpad driver results in losing your ability to use an external mouse.  This can be fixed.
 http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310_on_the_acer_c720/cg0wian
-
-### Hardware acceleration in Chromium
-Open chrome://flags and enable "Override software rendering list." You can check the status of hardware acceleration in chrome://gpu
 
 ### Power button
 By default, hitting the Power button will result in the laptop shutting down without warning.  This fix will ensure that you get a popup that offers you the standard shutdown/suspend/logout options.
