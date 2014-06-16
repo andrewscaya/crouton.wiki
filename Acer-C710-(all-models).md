@@ -5,6 +5,8 @@ This page is based off the [C720 page](https://github.com/dnschneid/crouton/wiki
 ### Hardware acceleration in Chromium
 Open chrome://flags and enable "Override software rendering list." You can check the status of hardware acceleration in chrome://gpu
 
+It is significant to note that the C710 models use the PARROT firmware, which relies on the 3.4 Linux kernel. This means that you will not be able to enable hardware acceleration on later releases of Ubuntu, specifically Trusty (14.04). Please see [issue #704](https://github.com/dnschneid/crouton/issues/704) regarding downgrading your mesa drivers if you experience slowness in tasks like loading the Unity Dash, or running 3D applications. 
+
 ### UNEDITED CONTENT BELOW. BRING EDITED CONTENT ABOVE THIS SECTION
 
 ### Touchpad
