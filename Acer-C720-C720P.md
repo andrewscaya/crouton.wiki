@@ -12,7 +12,7 @@ http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310
 Open chrome://flags and enable "Override software rendering list." You can check the status of hardware acceleration in chrome://gpu
 
 ### Power button
-By default, hitting the Power button will result in the laptop shutting down without warning.  This fix will ensure that you get a popup that offers you the standard shutdown/suspend/logout options. Simply edit /etc/systemd/logind.conf to make HandlePowerKey=ignore and you should be set! [Source](http://askubuntu.com/questions/363399/xubuntu-13-10-shuts-down-without-asking-when-power-button-pressed)
+By default, hitting the Power button will result in the laptop shutting down without warning.  This fix will ensure that you get a popup that offers you the standard shutdown/suspend/logout options. Simply edit `/etc/systemd/logind.conf` to make `HandlePowerKey=ignore` and you should be set! [Source](http://askubuntu.com/questions/363399/xubuntu-13-10-shuts-down-without-asking-when-power-button-pressed)
 
 ### Other hardware keys
 Most tips on this show you how to make the hardware keys work like the symbols on them.  The only downside to that is that you can't get the underlying functions... F1 for help, for example.  I elected to make the hardware buttons work along with the Search button.  If you prefer it the other way, it should be clear from this setup how to remove the modifier key.
