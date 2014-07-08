@@ -6,7 +6,7 @@ All Chromebooks provide some 3D hardware acceleration in Chrome OS. However, exp
 Haswell/Bay Trail-based Chromebooks require updated drivers to support 3D acceleration.
 
 Working releases:
-* Ubuntu 12.04 (`precise`): crouton automatically install backported drivers
+* Ubuntu 12.04 (`precise`): crouton automatically install backported drivers (#890).
 * Ubuntu >=13.10 onwards (`saucy`/`trusty`).
 * Debian `jessie`/`sid`
 
@@ -21,7 +21,7 @@ OpenGL mesa libraries version >=9 require kernel >=3.6 to work on i965-based har
 
 Working releases:
 * Ubuntu 12.04 (`precise`), and `kali`
-* Ubuntu >=13.10 onwards (`saucy`/`trusty`): crouton automatically downgrades mesa libraries.
+* Ubuntu >=13.10 onwards (`saucy`/`trusty`): crouton automatically downgrades mesa libraries (#913).
 * Debian `wheezy`
 
 Releases that do not work:
