@@ -15,7 +15,7 @@ Releases that do not work:
 * Debian `wheezy`: There is no backported drivers provided by Debian, so this will probably never be supported.
 
 ### Intel-based Chromebooks on kernel 3.4
-(e.g. Acer C710 `parrot`)
+(e.g. Acer C710 `parrot`; Cr-48 `x86-mario` is an exception, it works accross the board, as it uses a much older chip: `i915` driver)
 
 OpenGL mesa libraries version >=9 require kernel >=3.6 to work on i965-based hardware (e.g. Sandy/Ivy Bridge). crouton includes a fix to use old mesa libraries on recent Ubuntu releases.
 
@@ -26,8 +26,6 @@ Working releases:
 
 Releases that do not work:
 * Debian `jessie`/`sid`. See [this comment in issue 704](https://github.com/dnschneid/crouton/issues/704#issuecomment-39042864) for a workaround.
-
-Cr-48 `x86-mario` is an exception, it works accross the board, as it uses a much older chip (`i915` driver).
 
 ### Chromebook Pixel
 
