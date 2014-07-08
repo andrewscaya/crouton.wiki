@@ -3,7 +3,7 @@ All Chromebooks provide some 3D hardware acceleration in Chrome OS. However, exp
 ### Haswell/Bay Trail-based Chromebooks
 (e.g. Acer C720 `peppy`, ASUS Chromebook C200 `squawks`)
 
-Haswell/Bay Trail-based Chromebook require updated drivers to support 3D acceleration.
+Haswell/Bay Trail-based Chromebooks require updated drivers to support 3D acceleration.
 
 Working releases:
 * Ubuntu 12.04 (`precise`): crouton automatically install backported drivers
@@ -12,7 +12,7 @@ Working releases:
 
 Releases that do not work:
 * `kali`: Based on Ubuntu 12.04. No fix yet. It might be doable to backport drivers though.
-* Debian `wheezy`: There is no backported drivers provided by Debian, so this will probably never be supported.
+* Debian `wheezy`: There are no backported drivers provided by Debian, so this will probably never be supported.
 
 ### Intel-based Chromebooks on kernel 3.4
 (e.g. Acer C710 `parrot`; Cr-48 `x86-mario` is an exception, it works accross the board, as it uses a much older chip: `i915` driver)
