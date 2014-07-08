@@ -45,6 +45,6 @@ cat /sys/class/graphics/fb0/device/device
 
 Check if hardware acceleration works:
 
- - `glxinfo`: `OpenGL vendor string` should be `Intel` on Intel hawdware (not `VMWare`/`llvmpipe`)
+ - `glxinfo`: `OpenGL vendor string` should be `Intel` on Intel hardware (not `VMWare`/`llvmpipe`)
  - `xdriinfo`: No error
  - `glxgears -info`: Gears are displayed and running
