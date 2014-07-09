@@ -1,4 +1,4 @@
-# awesome works fine in crouton (added a bash script for this: [[get-crouton-awesome.sh]]):
+## awesome works fine in crouton (added a bash script for this: [[get-crouton-awesome.sh]]):
 * Install X11: `sudo sh -e ./crouton -t x11 `
 * Enter the chroot: `sudo enter-chroot -n chrootname` (name is perhaps `precise`)
 * Install awesome: `sudo apt-get install awesome`
