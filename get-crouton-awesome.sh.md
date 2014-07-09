@@ -5,4 +5,7 @@
     echo "exec awesome" > ~/.xinitrc
     mkdir -p ~/.config/awesome
     cp -r /etc/xdg/awesome/* ~/.config/awesome/
+    echo "alias startawesome='sudo enter-chroot xinit'" >> ~/.bashrc
+
+
 
