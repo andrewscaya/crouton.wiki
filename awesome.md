@@ -5,9 +5,6 @@
 * Add `exec awesome` to ~/.xinitrc: `echo "exec awesome" > ~/.xinitrc`
 * Create configuration directory `mkdir ~/.config/awesome`
 * Copy default configuration from /etc/xdg/awesome: `cp /etc/xdg/awesome/* ~/.config/awesome/`
-* start as su `sudo su <username>`
-* Start X11 to try it out: `xinit`
-
 * Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
   (for convenience, add an alias: alias startawesome='sudo enter-chroot xinit' in the ~/.bashrc)
 
