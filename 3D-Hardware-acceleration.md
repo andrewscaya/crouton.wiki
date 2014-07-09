@@ -35,7 +35,7 @@ Should work fine on all releases (it does not use kernel 3.4, nor is Haswell-bas
 
 No support at all. Also, the hardware only supports OpenGL ES.
 
-### Tools to check
+### Tools to check hardware acceleration support
 
 Figure out the PCI id of the video device (see [PCI id database](http://pci-ids.ucw.cz/read/PC/)):
 ```
@@ -48,3 +48,5 @@ Check if hardware acceleration works:
  - `glxinfo`: `OpenGL vendor string` should be `Intel` on Intel hardware (not `VMWare`/`llvmpipe`)
  - `xdriinfo`: No error
  - `glxgears -info`: Gears are displayed and running
+
+[Output on test machines](http://drinkcat.github.io/chroagh/2014-07-09_00-37-27_drinkcat_chroagh_x11test.tmp_35.html).
