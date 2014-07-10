@@ -11,8 +11,8 @@ Working releases:
 * Debian `jessie`/`sid`
 
 Releases that do not work:
-* `kali`: Based on Ubuntu 12.04. No fix yet. It might be doable to backport drivers though.
 * Debian `wheezy`: There are no backported drivers provided by Debian, so this will probably never be supported.
+* `kali`: Based on `wheezy`, so no easy fix is available.
 
 ### Intel-based Chromebooks on kernel 3.4
 (e.g. Acer C710 `parrot`; Cr-48 `x86-mario` is an exception, it works accross the board, as it uses a much older chip: `i915` driver)
@@ -20,9 +20,9 @@ Releases that do not work:
 OpenGL mesa libraries version >=9 require kernel >=3.6 to work on i965-based hardware (e.g. Sandy/Ivy Bridge). crouton includes a fix to use old mesa libraries on recent Ubuntu releases.
 
 Working releases:
-* Ubuntu 12.04 (`precise`), and `kali`
+* Ubuntu 12.04 (`precise`)
 * Ubuntu >=13.10 onwards (`saucy`/`trusty`): crouton automatically downgrades mesa libraries ([#913](https://github.com/dnschneid/crouton/pull/913)).
-* Debian `wheezy`
+* Debian `wheezy`, and `kali`
 
 Releases that do not work:
 * Debian `jessie`/`sid`. See [this comment in issue 704](https://github.com/dnschneid/crouton/issues/704#issuecomment-39042864) for a workaround.
