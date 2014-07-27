@@ -8,6 +8,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 
 # Usage Tips & Tricks
 
+ * [[Security]]: A bit about crouton security and why you should enable encryption.
  * [[Keyboard]]: How to install Chromebook keyboard layout, add custom key bindings, etc.
  * [[Languages]]: How to change your language
  * [udev](https://github.com/dnschneid/crouton/wiki/udev%3A-manage-inserted-devices): manage inserted devices
