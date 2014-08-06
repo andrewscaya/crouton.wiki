@@ -50,6 +50,17 @@ xmodmap -e "remove control = Overlay1_Enable"
 
 This may apply to other keys as well, have a look at the output of `xmodmap` before and after swapping the keys, to see if you need to apply a similar trick in your case.
 
+### Unity/Gnome resets xmodmap customization and keyboard layout
+
+For some reason, Unity (and possibly Gnome) resets the keyboard layout everytime the user switches to Chromium OS and back ([#953](https://github.com/dnschneid/crouton/issues/953)).
+
+As a workaround, you can disable keyboard layout management in Gnome with:
+```
+gsettings set org.gnome.settings-daemon.plugins.keyboard active false
+```
+
+However, this will break the layout switching widget.
+
 ### Remove the keyboard model
 
 If you install the keyboard target, but then realise a standard keyboard layout is preferable for your use case, you can remove the target by removing its entry from `/etc/crouton/targets`, then running:
@@ -68,6 +79,7 @@ The keyboard layout works well in most situations, but there are a few outstandi
  - Currently, Search+Alt toggles Caps lock. This is the reverse of Chromium OS, which uses Alt+Search. (this is easy to fix, actually)
  - It would be nice to make it possible to configure if F1/F12 or function keys are the default ([#665](https://github.com/dnschneid/crouton/issues/665))
  - Search key alone does not do anything ([#665](https://github.com/dnschneid/crouton/issues/665))
+ - Unity (and possibly Gnome) resets the keyboard layout everytime the user switches to Chromium OS and back ([#953](https://github.com/dnschneid/crouton/issues/953)).
 
 ## Extra key bindings
 
