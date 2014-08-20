@@ -6,7 +6,7 @@ For installing virtualbox we need a kernel headers package to compile the virtua
 ## Getting the kernel source
 
 There are two git repos [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) and [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
-**NOTE:** For 3.10 and up use [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/)
+**NOTE:** For 3.10 and up use [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/)  
 On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch in the [kernel repo](https://chromium.googlesource.com/chromiumos/third_party/kernel/).
 
 First we need some tools installed in our chroot. I did this on a precise with xfce chroot, but it should also work on others.
