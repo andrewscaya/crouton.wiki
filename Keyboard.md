@@ -107,6 +107,29 @@ If your window manager or applications do not require Alt+Click for any other pu
 ; Map on Release so that it does not appear both buttons are pressed
 (xbindkey '(release alt "b:1") "xdotool click --clearmodifiers 2")
 ```
+### Put middle button in bottom left corner of pad
+
+"synclient" shows the current trackpad settings. At the bottom will be something like:
+
+```
+    RightButtonAreaLeft     = 1603
+    RightButtonAreaRight    = 0
+    RightButtonAreaTop      = 1508
+    RightButtonAreaBottom   = 0
+    MiddleButtonAreaLeft    = 0
+    MiddleButtonAreaRight   = 0
+    MiddleButtonAreaTop     = 0
+    MiddleButtonAreaBottom  = 0
+```
+That is set, at least for xfce4, by /usr/share/X11/xorg.conf.d/50-synaptics.conf, by a line in Section "InputClass," which presents those same values in order:
+```
+Option "SoftButtonAreas" "50% 0 82% 0 0 0 0 0"
+```
+In this case it's setting the right half of the bottom strip of the pad to be the right button. To add the middle button to the far left front corner, this can work:
+```
+Option "SoftButtonAreas" "50% 0 82% 0 0 200 1508 0"
+```
+Percentages or numbers can be used. The full measure of the pad can be got from the top of the synclient output. In the example here, the "1508" is taken from synclient's report of RightButtonAreaTop, the "200" is an arbitrarily small area of the left front corner. Restart the chroot and this will be in effect. To make it fully permanent across system upgrades see the recommendation at the top of the 50-synaptics.conf file on copying to /etc/X11/xorg.conf.d/.
 
 ### A python script for adding brightness hotkeys
 
