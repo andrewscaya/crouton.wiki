@@ -3,7 +3,7 @@
 This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has an Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
 For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that.   
 
-**NOTE:** If you have 3.8.11 kernel with x86_64 Architecture you can jump to [Installing kernel headers/image](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)#Installing-x86_64 3.8.11-kernel-headers-from-github). There you can install prebuild kernel-headers.
+**NOTE:** If you have 3.8.11 kernel with x86_64 Architecture you can jump to [Installing kernel headers/image](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)#installing-x86_64-3811-kernel-headers-from-github). There you can install prebuild kernel-headers.
 
 ## Getting the kernel source
 
