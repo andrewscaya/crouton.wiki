@@ -1,7 +1,9 @@
 ## General info
 
 This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has an Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
-For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that. 
+For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that.   
+
+**NOTE:** If you have 3.8.11 kernel with x86_64 Architecture you can jump to [Installing kernel headers/image](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)#Installing-x86_64 3.8.11-kernel-headers-from-github). There you can install prebuild kernel-headers.
 
 ## Getting the kernel source
 
@@ -51,13 +53,46 @@ Now we can start building kernel_headers and kernel_image. Note that this will t
 $ make-kpkg --rootcmd fakeroot kernel_image kernel_headers
 ```
 
-After it is finished without errors you should now see two *.deb files in the directory above kernel-next. If you followed this guide to the letter it should be your home dir.
+After it is finished without errors you should now see two *.deb files in the directory above kernel. If you followed this guide to the letter it should be your home dir.
 
 ```
 $ ls -al ~ | grep .deb
 -rw-r--r--  1 root    root    8340026 Dec 27 18:08 linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 -rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
+**Skip below and jump to** [Installing kernel headers/image](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)#installing-kernel-headersimage)
+
+## Installing x86_64 3.8.11 kernel headers from github
+
+First you will need to have support for https, it isn't installed by default when creating a chroot with crouton. So install the following package.
+
+```
+sudo apt-get install apt-transport-https
+```
+
+Now you need to add my public key because I signed the packages. Do that with the following command.
+
+```
+wget -O - "https://raw.github.com/divx118/crouton-packages/master/mauricevankruchten@gmail.com.gpg.key" | sudo apt-key add -
+```
+
+Adding the apt repo to your sources.list
+
+```
+sudo vi /etc/apt/sources.list
+```
+Add the following line in the file.
+```
+deb https://raw.github.com/divx118/crouton-packages/master/ saucy main
+```
+```
+sudo apt-get update
+sudo umount /lib/modules/3.8.11
+sudo apt-get install linux-headers-3.8.11
+sudo apt-get install linux-image-3.8.11
+```
+
+Now continue reading below, because we are not ready yet.  
 
 ## Installing kernel headers/image
 
@@ -121,6 +156,7 @@ You can check this with the following.
 $ cat /proc/mounts | grep /lib/modules
 ```
 
+Only if you build the kernel headers yourself install them by running dpkg
 ```
 sudo dpkg -i linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
@@ -128,7 +164,7 @@ sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 
 Now you can [download virtualbox](https://www.virtualbox.org/wiki/Linux_Downloads) and install it.
 After installing, logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it by looking at lsmod or cat /proc/modules.
-
+**Note:** If you don't download virtualbox from the site, but install it from ubuntu repo with apt, then you will be missing the /etc/init.d/vboxdrv script. So rc.local will fail, adjust rc.local then through your needs.
 **Note:** The vboxdrv will stay loaded when you log out of your chroot.  
 You can unload it before logging out with
 
