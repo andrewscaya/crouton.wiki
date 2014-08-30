@@ -36,7 +36,7 @@ First I had to turn off -Werror, because I got one small problem when building s
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
 ```
-$ cd kernel-next
+$ cd kernel
 $ vi chromeos/config/base.config
 ```
 
@@ -68,7 +68,7 @@ An example for setting a config for an arm chromebook device is.
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-exynos5
 ```
-First you will need a cross compiler. On my ubuntu 11.10 64 bit notebook I used "gcc-arm-linux-gnueabi"  
+First you will need a cross compiler. On my ubuntu 14.04 64 bit notebook I used "gcc-arm-linux-gnueabi"  
 ```
 sudo apt-get install gcc-arm-linux-gnueabi
 ```
@@ -77,7 +77,6 @@ Now you only need to tell you will be cross compiling with arm-linux-gnueabi. Yo
 $ export ARCH=arm
 $ export CROSS_COMPILE=arm-linux-gnueabi-
 ```
-**Note:** I didn't test the cross compiled modules, because I don't have an arm chromebook if someone can confirm modules cross compiled with "gcc-arm-linux-gnueabi" then please edit this wiki.
 
 ***  
 
