@@ -88,7 +88,7 @@ If you enabled a module it can be that when running "make oldconfig" you will be
 Most of the time it will be good to just leave them at the default. Which means just pressing enter at the input field.
 
 Now you are all set to build the kernel and kernel modules. This is done by just typing make in the directory of your kernel source.  
-**Note:** Go get some coffee, this will take some time.
+**Note:** Go get some coffee, this will take some time. You can speed up the build by using -j <job numbers>. On my i7 12Gb ram I use "-j 16" with no issues. However there can sometimes be some problems with parallel jobs, so if you get errors then try first without -j.
 
 ```
 $ make
