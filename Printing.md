@@ -34,3 +34,37 @@ An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http
 FWIW, HP p1102w with the latest firmware works well with Google Cloud Print from ChromeOS and Nexus devices. 
 
 _Tested on Samsung Chromebook, Crouton, Ubuntu 12.04.4, xfce4, HP p1102w_
+
+***
+Updated for XFCR, ARM, Ubuntu 14.04
+
+* Follow the installation instructions at [http://foo2zjs.rkkda.com/INSTALL](http://foo2zjs.rkkda.com/INSTALL)
+
+* install cups avahi-daemon system-config-printer-common system-config-printer-gnome
+* start manually
+
+	sudo /etc/init.d/avahi-daemon start
+
+	sudo /etc/init.d/cups start
+
+* or add services, applications - settings - sessions and startup - add
+
+	/etc/init.d/avahi-daemon
+
+       /etc/init.d/cups
+
+* once services are started, you can verify by running,
+
+ $ ps -ae | grep avahi-daemon
+
+   19238 ?        00:00:00 avahi-daemon
+
+   19239 ?        00:00:00 avahi-daemon
+
+ $ ps -ae | grep cups
+
+   19435 ?        00:00:00 cupsd
+
+* because the printer gui run from applications - system - printers doesn’t run with the correct permissions, run $ sudo system-config-printer. I’m sure this could be corrected by updated the permissions on some config file, but running sudo works
+
+Note: The services weren't running on restart, however, I needed to start cups only to configure the printer. Please update this doc as needed.
