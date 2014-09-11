@@ -1,4 +1,4 @@
-Most issues can be fixed by downloading a fresh installer, and updating your chroot.
+Most issues can be fixed by downloading a fresh installer, and updating your chroot:
 
  - Remove any existing installer from your `Downloads` folder.
  - Fetch a fresh installer: [http://goo.gl/fd3zc](http://goo.gl/fd3zc)
