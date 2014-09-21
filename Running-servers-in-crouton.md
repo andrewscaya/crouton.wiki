@@ -7,8 +7,10 @@ If you plan to run a server within crouton, you'll need the following:
     2. `/sbin/iptables -I INPUT -p tcp --dport 22 -j ACCEPT` to accept a specific port, e.g. `22` for the SSH example.
 
 This will start the server when the chroot is started, not when ChromeOS is booting. To auto-start the chroot on ChromeOS boot, you need to:
+
 1. allow changes to the rootfs (see https://gist.github.com/DennisLfromGA/6690677); but careful:
 > I've read that this supposedly 'breaks' updates but I've been doing this literally for years and I still get each and every update.
+
 2. add to the rootfs an initscript that starts the chroot (see https://gist.github.com/DennisLfromGA/6443733 and comments).
 
 # OpenSSH Server
