@@ -90,23 +90,26 @@ for m in `cat /proc/mounts | /usr/bin/cut -d ' ' -f2 | grep /lib/modules| grep -
 done
 
 # disable module locking and try to load vboxdrv
-if [ -f /etc/init.d/vboxdrv ]; then
-	chmod 0666 /sys/module/lsm/parameters/module_locking
-	echo 0 > /sys/module/lsm/parameters/module_locking
+if [ `find /lib/modules -name vboxdrv.ko` ]; then
+    chmod 0666 /sys/module/lsm/parameters/module_locking
+    echo 0 > /sys/module/lsm/parameters/module_locking
 
-	/etc/init.d/vboxdrv start
+    modprobe vboxdrv
+    modprobe vboxpci
+    modprobe vboxnetadp
+    modprobe vboxnetflt
 
-	i="0"
-	while [ $i -lt 5 ]; do
-		loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
-		if [ "$loaded" = "vboxdrv" ]; then
-			break
-		fi	
-		sleep 1
-		i=$((i+1))
-	done
-	echo 1 > /sys/module/lsm/parameters/module_locking
-	chmod 0400 /sys/module/lsm/parameters/module_locking
+    i="0"
+    while [ $i -lt 5 ]; do
+        loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
+        if [ "$loaded" = "vboxdrv" ]; then
+            break
+        fi
+        sleep 1
+        i=$((i+1))
+    done
+    echo 1 > /sys/module/lsm/parameters/module_locking
+    chmod 0400 /sys/module/lsm/parameters/module_locking
 fi
 
 exit 0
@@ -132,7 +135,7 @@ sudo dpkg -i linux-headers-3.8.11_3.8.11-10.00.Custom_amd64.deb
 
 Now you can [download virtualbox](https://www.virtualbox.org/wiki/Linux_Downloads) and install it.
 After installing, logout of your chroot and log back in. Virtualbox drivers should now be loaded. You can check it by looking at lsmod or cat /proc/modules.
-**Note:** If you don't download virtualbox from the site, but install it from ubuntu repo with apt, then you will be missing the /etc/init.d/vboxdrv script. So rc.local will fail, adjust rc.local then through your needs.
+**Note:** If you don't download virtualbox from the site, but install it from ubuntu repo with apt, then you will be missing the /etc/init.d/vboxdrv script.  
 **Note:** The vboxdrv will stay loaded when you log out of your chroot.  
 You can unload it before logging out with
 
@@ -147,7 +150,6 @@ $ sudo /sbin/rmmod vboxnetadp
 $ sudo /sbin/rmmod vboxnetflt
 $ sudo /sbin/rmmod vboxdrv
 ```
-
 
 
 
