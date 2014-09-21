@@ -53,3 +53,5 @@ Because fuse is included in ChromeOS (cf. cat /proc/filesystems), you can use us
 # Browse your Network shares with chrome file browser
  
 After Chromebook reboot, only step 16 is required.
+
+'''Note:''' Another way to mount smb shares on your chromebook can be found [https://github.com/divx118/cifs/blob/master/README.md]. This method uses cifs kernel module and doesn't need to have a chroot setup.
