@@ -41,7 +41,7 @@ $ vi chromeos/config/base.config
 ```
 
 Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
-
+  
 If you want to build extra modules that are in the kernel source, now is the time to enable them.
 For example say we want to build binfmt_misc.ko
 Search for  "CONFIG_BINFMT_MISC" in chromeos/config/base.config. It should say
@@ -93,8 +93,13 @@ Now you are all set to build the kernel and kernel modules. This is done by just
 ```
 $ make
 ```
-
+**Note:** If you encounter an error like
+```
+ error: unrecognized command line option ‘-fstack-protector-strong’
+```
+Then edit `arch/<your architecture>/Makefile` and search for -fstack-protector-strong then change it to -fstack-protector-all. I had this problem when building 3.4 kernel i386 and arm architecture. GCC below version 4.9 don't support -fstack-protector-strong.  
 When it is finished without errors, you can list the build modules (in our case binfmt_misc.ko) with.
+
 ```
 $ find ./ -name *.ko|grep binfmt
 ./fs/binfmt_misc.ko
