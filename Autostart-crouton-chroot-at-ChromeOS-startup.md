@@ -1,0 +1,53 @@
+#### Method and scripts to invoke a crouton chroot session at ChromeOS startup.
+
+----------
+
+In order to do this, please note that -
+
+1. You first need to **REMOVE** rootfs verification to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
+ - *I've read that this supposedly 'breaks' updates but I've been doing this literally for years <br>
+   and I still get each and every update.*
+
+2. Then, you have to place one or possibly two custom config scripts in the ```/etc/init folder```. <br>
+The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
+The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/11072037)', is only needed if you are using @drinkcat's 'separate-partition branch' to mount ```/var/crouton```.
+
+3. Lastly, you can optionally place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ~/Downloads folder or the chroot parent folder for external control.
+
+----------
+
+The '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)' file, installed in ```/etc/init```, allows you to start a crouton chroot session at one of four different points in the boot/startup process as shown below:
+```
+#start on starting ui          # 1st - starts when the user interface begins <br>
+#start on started ui           # 2nd - starts when the user interface appears <br>
+#start on login-prompt-visible # 3rd - starts when the login screen appears <br>
+ start on start-user-session   # 4th - starts when the user logs in - DEFAULT <br>
+                               #     + ensures user ~/Downloads is available
+```
+- *You'll note that the last or 4th option is the default since it will start after you're logged in so that you can use your ~/Downloads folder in both your chroot and in ChromeOS like you normally would in crouton.*
+
+If you want to start your crouton chroot earlier in the boot/startup process, just remove the remark character '#' in the first column, make sure the remark character '#' is in the first column of the options you're *not* using.
+
+There are four parameters that are set by default but can be edited or changed by the external control file 'crouton.init'. These parameters are:
+```
+ 1) DELAY=10  
+ 2) CHROOT=precise  
+ 3) START_DE=startxfce4  
+ 4) RUN_STATE=y 
+```
+----------
+
+The optional '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' file, placed either in the ~/Downloads folder or the chroot's parent folder, allows you to adjust the same four variables without changing the above mentioned config file each time. The parameters are:
+```
+ 1) DELAY - in seconds, default is '30'
+ 2) CHROOT - installed chroot name, default is 'trusty'
+ 3) START_DE - crouton start* script, default is 'startkde'
+ 4) RUN_STATE - use 'n' for No, default is 'y' for Yes
+```
+- Note that these values are slightly different than those found in the 'crouton.conf' file, I've adjusted them for my use but they can be edited to suit your needs.
+
+Please make sure you adhere to the format currently used in the 'crouton.init' file, comments are okay but the variables have to start in the first column.
+
+----------
+
+**One caveat to this approach is that each time you get a new ChromeOS update, you have to again remove rootfs verification and place a copy of the 'crouton.init' file in ```/etc/init```.**
