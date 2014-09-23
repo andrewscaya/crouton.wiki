@@ -5,8 +5,7 @@
 In order to do this, please note that -
 
 1. You first need to **REMOVE** rootfs verification to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
- - *I've read that this supposedly 'breaks' updates but I've been doing this literally for years <br>
-   and I still get each and every update.*
+ - *I've read that this supposedly 'breaks' updates but I've been doing this literally for years and I still get each and every update.*
 
 2. Then, you have to place one or possibly two custom config scripts in the ```/etc/init folder```. <br>
 The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
