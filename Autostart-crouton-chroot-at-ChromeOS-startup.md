@@ -2,7 +2,7 @@
 
 ----------
 
-In order to do this, please note that -
+*In order to do this, please note that* -
 
 1. You first need to **REMOVE** rootfs verification to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
  - *I've read that this supposedly 'breaks' updates but I've been doing this literally for years and I still get each and every update.*
@@ -49,4 +49,6 @@ Please make sure you adhere to the format currently used in the 'crouton.init' f
 
 ----------
 
-**One caveat to this approach is that each time you get a new ChromeOS update, you have to again remove rootfs verification and place a copy of the 'crouton.init' file in ```/etc/init```.**
+**Caveats to this approach: <br>
+1. Each time you get a new ChromeOS update, you have to again remove rootfs verification and place a copy of the 'crouton.init' file in ```/etc/init```. <br>
+2. This will *not* work on encrypted chroots since they require a password to be entered.**
