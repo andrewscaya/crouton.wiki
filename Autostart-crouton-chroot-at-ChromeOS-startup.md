@@ -11,7 +11,7 @@ In order to do this, please note that -
 The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
 The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/11072037)', is only needed if you are using @drinkcat's 'separate-partition branch' to mount the CROUTON partition at ```/var/crouton```.
 
-3. Lastly, you can optionally place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ~/Downloads folder or the chroot parent folder for external control.
+3. Lastly, you can optionally place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ```~/Downloads``` folder or the chroot parent folder for external control.
 
 ----------
 
@@ -23,7 +23,7 @@ The '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)' file, instal
  start on start-user-session   # 4th - starts when the user logs in - DEFAULT 
                                #     + ensures user ~/Downloads is available
 ```
-- *You'll note that the last or 4th option is the default since it will start after you're logged in so that you can use your ~/Downloads folder in both your chroot and in ChromeOS like you normally would in crouton.*
+- *You'll note that the last or 4th option is the default since it will start after you're logged in so that you can use your ```~/Downloads``` folder in both your chroot and in ChromeOS like you normally would in crouton.*
 
 If you want to start your crouton chroot earlier in the boot/startup process, just remove the remark character '#' in the first column, make sure the remark character '#' is in the first column of the options you're *not* using.
 
@@ -36,7 +36,7 @@ There are four parameters that are set by default but can be edited or changed b
 ```
 ----------
 
-The optional '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' file, placed either in the ~/Downloads folder or the chroot's parent folder, allows you to adjust the same four variables without changing the above mentioned config file each time. The parameters are:
+The optional '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' file, placed either in the ```~/Downloads``` folder or the chroot's parent folder, allows you to adjust the same four variables without changing the above mentioned config file each time. The parameters are:
 ```
  1) DELAY - in seconds, default is '30'
  2) CHROOT - installed chroot name, default is 'trusty'
