@@ -17,10 +17,10 @@ The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/110
 
 The '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)' file, installed in ```/etc/init```, allows you to start a crouton chroot session at one of four different points in the boot/startup process as shown below:
 ```
-#start on starting ui          # 1st - starts when the user interface begins <br>
-#start on started ui           # 2nd - starts when the user interface appears <br>
-#start on login-prompt-visible # 3rd - starts when the login screen appears <br>
- start on start-user-session   # 4th - starts when the user logs in - DEFAULT <br>
+#start on starting ui          # 1st - starts when the user interface begins 
+#start on started ui           # 2nd - starts when the user interface appears 
+#start on login-prompt-visible # 3rd - starts when the login screen appears 
+ start on start-user-session   # 4th - starts when the user logs in - DEFAULT 
                                #     + ensures user ~/Downloads is available
 ```
 - *You'll note that the last or 4th option is the default since it will start after you're logged in so that you can use your ~/Downloads folder in both your chroot and in ChromeOS like you normally would in crouton.*
