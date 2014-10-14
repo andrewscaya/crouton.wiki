@@ -11,9 +11,11 @@ The link is here -
 
 ![SME Cloud Dashboard Pro App](smes-images/6.png)
 
-If you're looking for a quick & easy guide, it's already been done at the _**'Ubuntu in The Wild'**_ site here -
+~~If you're looking for a quick & easy guide, it's already been done at the _**'Ubuntu in The Wild'**_ site here -~~
 
-  **'[Merge cloud storage on Ubuntu using SME](http://ubuntuinthewild.blogspot.com/2012/05/merge-cloud-storage-on-ubuntu-using-sme.html)'**
+  ~~**'[Merge cloud storage on Ubuntu using SME](http://ubuntuinthewild.blogspot.com/2012/05/merge-cloud-storage-on-ubuntu-using-sme.html)'**~~
+
+**Sorry, the '*Ubuntu in The Wild*' aritcle/site has been taken down apparently.**
 
 If you'd like a little more guidance, just read on...
 
@@ -56,6 +58,6 @@ _Part 2 - In the Shell_
 
 ![Ubuntu Software Center](smes-images/5.png)
 
-* You can also 'mount' or 'unmount' your SMEStorage folders and access them from a shell command line or a file browser via the script 'sme.mount' available _[here](https://gist.github.com/DennisLfromGA/6576568#file-sme-mount)_. If you want to use the script, either edit it to put in your own credentials and SMEStorage folder location or enter them on the command line - _``'sme.mount Folder_Location Username Password'`` - enter ``'sme.mount -h'``_ for usage. You can copy the 'sme.mount' script to your Downloads folder and use it in both the chroot and Cros shell, respectively -
+* You can also 'mount' or 'unmount' your SMEStorage folders and access them from a shell command line or a file browser via the script 'sme.mount' available _[here](https://gist.github.com/DennisLfromGA/8105549#file-sme-mount)_. If you want to use the script, either edit it to put in your own credentials and SMEStorage folder location or enter them on the command line - _``'sme.mount Folder_Location Username Password'`` - enter ``'sme.mount -h'``_ for usage. You can copy the 'sme.mount' script to your Downloads folder and use it in both the chroot and Cros shell, respectively -
 
   _``sh -e ~/Downloads/sme.mount [SMES_Folder_Loc] [SMES_Username] [SMES_Password]``_
