@@ -139,3 +139,8 @@ https://gist.github.com/ubershmekel/6626111
 
 * ALSA - https://gist.github.com/ubershmekel/6626065
 * PulseAudio - https://gist.github.com/jsvennevid/8540344
+
+### Make Modifier Keys act as alternative keys when pressed on their own.
+
+[xcape](https://github.com/alols/xcape) is a way to remap modifier keys so that they can be used as separate keys on their own, meaning you can press Search on it's own and get Escape (useful in Vim).
+You might remap the Alt keys to work as PageUp and PageDown on their own, for example. 
