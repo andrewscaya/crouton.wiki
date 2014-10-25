@@ -1,4 +1,4 @@
-Kali is a distro for information security folks, so you should be able to figure it out.  Here is some help to get started.
+[Kali](http://www.kali.org/) is a distro for information security folks, so you should be able to figure it out.  Here is some help to get started.
 
 To install, download crouton and open a shell:
 
