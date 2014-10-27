@@ -1,7 +1,7 @@
 Don't try this on ARM
 ===
 
-After getting Dropbox to compile and run, it complains that it's missing the proprietary daemon, which is impossible to download anywhere for the ARM (new Samsung $249 chromebook). Vote at https://www.dropbox.com/votebox/358/linux-arm-support
+After getting Dropbox to compile and run, it complains that it's missing the proprietary daemon, which is impossible to download anywhere for the ARM (new Samsung $249 chromebook). Monitor the feature request [here](https://forums.dropbox.com/topic.php?id=105304).
 
 For x86 and in case the daemon is released
 ===
