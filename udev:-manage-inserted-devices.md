@@ -18,6 +18,7 @@ udev is already running in Chromium OS, and we can use it.  To do so,
 
         mkdir -p /run/udev/rules.d
         cp /etc/udev/rules.d/*.rules /run/udev/rules.d
+        udevadm control reload
 
 (`/run/udev` is bind-mounted to the appropriate Chromium OS directory.)
 
