@@ -14,6 +14,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
  * [udev](https://github.com/dnschneid/crouton/wiki/udev%3A-manage-inserted-devices): manage inserted devices
  * [Power Management](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb): Keep System and/or Screen from Sleeping - Install 'Keep Awake' Plugin within ChromeOS and Activate when needed. 
  * [Autostart Chroot](https://github.com/dnschneid/crouton/wiki/Autostart-crouton-chroot-at-ChromeOS-startup): Start a crouton chroot automagically when ChromeOS starts.
+ * [[Audio]]: Some notes about audio in crouton, and how it (litterally) plays with Chromium OS.
 
 ### Custom Keys Bindings via commands
    Settings>Keyboard>Application Shortcuts (Cominations also supported with +)
