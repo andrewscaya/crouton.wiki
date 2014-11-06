@@ -22,7 +22,7 @@ The default rules used by Chromium OS can be found in `/lib/udev/rules.d` (outsi
 
 ##### Security key devices
 
-Security keys can be used in the chroot, with Chrome/Chromium release >= 38.
+[Security keys](http://googleonlinesecurity.blogspot.com/2014/10/strengthening-2-step-verification-with.html) can be used in the chroot, with Chrome/Chromium release >= 38.
 
 First, figure out your USB vendor/product id from the output of `dmesg`, right after plugging in the device (`lsusb` can also provide this information):
 
