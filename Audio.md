@@ -1,10 +1,11 @@
-Audio in crouton should work out of the box, with sound control synchronized between Chrome OS and crouton, if it doesn't, try [upgrading your chroot](https://github.com/dnschneid/crouton/wiki/Common-issues-and-reporting).
-
+Audio in crouton should work out of the box, with sound control synchronized between Chrome OS and crouton.
 By default, audio is forwarded to Chromium OS Audio Server (CRAS), and you will be able to play audio from both Chromium OS and crouton at the same time, without problem.
+
+If sound doesn't work, [upgrading your chroot](https://github.com/dnschneid/crouton/wiki/Common-issues-and-reporting) is very likely to fix your issue.
 
 ## Pulseaudio
 
-Some applications may not be able to talk with the CRAS plugin directly. In that case, installing `pulseaudio` may fix some issues.
+Some applications may not be able to talk with the CRAS plugin directly. In that case, installing `pulseaudio` may help (most DE/WM start it automatically, but you can also start it manually with `pulseaudio --start`).
 
 FIXME: Civ V workaround?
 
