@@ -48,6 +48,10 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 ### [[Acer C710 (all models)]]
 ### [[Acer C720/C720P]]
 
+#### For a list of all or most Chromebook models, features and comparisons, see:  
+- '[Chromebook Models](http://en.wikipedia.org/wiki/Chromebook#Chromebook_models)' from the en.wikipedia.org wiki
+- '[The Google Chromebook Comparison Chart](http://prodct.info/chromebooks/#f&)' from product.info
+
 ## Distributions
 
 ### [[Ubuntu]]
