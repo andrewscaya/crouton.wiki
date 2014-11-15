@@ -32,6 +32,8 @@ $ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b c
 
 Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
+**Note:** You can obtain the current config of the chromeos by ```modprobe configs; zless /proc/config.gz```, which should be more convenient and accurate.
+
 First I had to turn off -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
 Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
 
