@@ -13,7 +13,9 @@ You want to print from your crouton?
 4. If you want to connect to remote CUPS servers, install `cups-browsed`, put your configuration into `/etc/cups/cups-browsed.conf`, and in `/etc/rc.local` add:
 `/usr/sbin/cups-browsed &`
 
-5. Finally, log out of your crouton and back in.  You should now be able use Printer Settings to configure your printer.
+5. Log out of your crouton and back in. 
+
+6. Add or configure printers using either system-config-printer-gnome, or using the CUPS web interface -- open a browser window and type http://localhost:631.
 
 _This has been tested on a shared network printer.  It also works for directly connected printers, including an ML-1740._
 
