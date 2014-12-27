@@ -12,7 +12,10 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
  * [[Keyboard]]: How to install Chromebook keyboard layout, add custom key bindings, etc.
  * [[Languages]]: How to change your language
  * [udev](https://github.com/dnschneid/crouton/wiki/udev%3A-manage-inserted-devices): manage inserted devices
- * [Power Management](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb): Keep System and/or Screen from Sleeping - Install 'Keep Awake' Plugin within ChromeOS and Activate when needed. 
+ * Power Management: Keep the system and/or screen from sleeping:
+    * Disable the screen saver (usually xscreensaver) in Linux
+    * Turn off screenblanking [using the `xset` command](http://www.linuxquestions.org/questions/linux-general-1/how-to-disable-screen-blanking-in-x-175011/).
+    * Install ['Keep Awake' plugin](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb) within ChromeOS and activate when needed.
  * [Autostart Chroot](https://github.com/dnschneid/crouton/wiki/Autostart-crouton-chroot-at-ChromeOS-startup): Start a crouton chroot automagically when ChromeOS starts.
  * [[Audio]]: Some notes about audio in crouton, and how it (literally) plays with Chromium OS.
 
