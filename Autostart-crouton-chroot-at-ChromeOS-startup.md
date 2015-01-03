@@ -13,7 +13,7 @@ The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/110
 
 **3.** Next, you can optionally place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ```~/Downloads``` folder or the chroot parent folder for external control.
 
-**4.** Reboot to implement the changes and your good to go...
+**4.** Reboot to implement the changes and you're good to go...
 
 ----------
 
