@@ -1,20 +1,3 @@
-## Table of Contents
-
-    * [Sysrq](#sysrq)
-    * [Chromebook keyboard model](#chromebook-keyboard-model)
-      * [non-US layout](#non-us-layout)
-      * [<code>Super_L</code> key](#super_l-key)
-        * [Swap Left Control and Search key](#swap-left-control-and-search-key)
-      * [Unity/Gnome resets xmodmap customization and keyboard layout](#unitygnome-resets-xmodmap-customization-and-keyboard-layout)
-      * [Remove the keyboard model](#remove-the-keyboard-model)
-      * [Outstanding issues](#outstanding-issues)
-    * [Extra key bindings](#extra-key-bindings)
-      * [Map Alt+Click to middle button](#map-altclick-to-middle-button)
-      * [Put middle button in bottom left corner of pad](#put-middle-button-in-bottom-left-corner-of-pad)
-      * [A python script for adding brightness hotkeys](#a-python-script-for-adding-brightness-hotkeys)
-      * [<code>volume</code> scripts](#volume-scripts)
-      * [Make Modifier Keys act as alternative keys when pressed on their own.](#make-modifier-keys-act-as-alternative-keys-when-pressed-on-their-own)
-
 ## Sysrq
 
 Chrome/Chromium OS enables sysrq functionality on the F10/Volume Up key when the system is put in developer mode.  This behavior is reflected in crouton chroot environments and the Alt+F10/Volume Up key combination will be intercepted and interpreted as Alt+sysrq.
