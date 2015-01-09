@@ -1,5 +1,4 @@
-Table of Contents
-=================
+## Table of Contents
 
     * [Sysrq](#sysrq)
     * [Chromebook keyboard model](#chromebook-keyboard-model)
