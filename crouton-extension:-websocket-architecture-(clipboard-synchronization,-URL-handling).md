@@ -22,7 +22,7 @@ Most commands are initiated from the chroot (via FIFO). crouton-websocket only d
  - `X<:display>`: Ask the extension to open a Kiwi window. Reply: `XOK`.
  - `N<payload>`: Raise a notification in Chromium OS. Reply: `NOK`.
 
-Commands initiated from the extension. Those commands are handled directly in crouton-websocket, and not passed down to the FIFO. These commands can be interleaved with respect to chroot-initiated commands:
+Commands initiated from the extension. Those commands are handled directly in crouton-websocket, and not passed down to the FIFO. These commands can be interleaved with respect to chroot-initiated commands, and must not have a length greater than 4095 bytes (including command character).
 
  - `Cl`: Executes a `croutoncycle l` command. crouton-websocket replies with `C<command output>`
  - `C<cmd>`: Executes a `croutoncycle <cmd>` command. crouton-websocket replies with `C`.
