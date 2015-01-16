@@ -9,14 +9,14 @@ crouton's clipboard synchronization architecture consists of the following compo
 
 ### Websocket/FIFO protocol
 
-Commands from extension:
- - Version check: Extension sends `V`, crouton-websocket replies with `V0`.
+Connection initialization:
+ - Version check: crouton-websocket sends `V2`, extension replies with `VOK`, or error (`E...`).
 
-Commands from FIFO in pipe (crouton-websocket only does forwarding in this case):
- - Write (or paste to Chromium): croutonclip sends `W<payload>`, extension replies with `WOK`.
- - Read (or copy from Chromium): croutonclip sends `R`, extension replies with `R<payload>`
- - Ping: croutonclip sends `P<payload>`, extension replies with `P<payload>`
- - crouton-websocket replies `E<error message>` in case of error (extension not connected, etc.).
+Most commands are initiated from the chroot (via FIFO). crouton-websocket only does forwarding in this case). Commands are in the form `?<payload>`, and replies must either be `?<reply>`, in case of success, or `E...` in case of error (any other first character is used for extension-initiated commands).
+ - `E`: Errors, can be sent directly from crouton-websocket (i.e., extension not connected), or from the extension itself.
+ - `W`: Write (or paste to Chromium): croutonclip sends `W<payload>`, extension replies with `WOK`.
+ - `R`: Read (or copy from Chromium): croutonclip sends `R`, extension replies with `R<payload>`
+ - `P`: Ping, croutonclip sends `P<payload>`, extension replies with `P<payload>`
 
 The websocket protocol is frame-based, so the payload is guaranteed to be transmitted atomically: no incomplete reads/writes. There is no maximum frame length (up to 2**63 bytes...).
 
