@@ -12,11 +12,20 @@ crouton's clipboard synchronization architecture consists of the following compo
 Connection initialization:
  - Version check: crouton-websocket sends `V2`, extension replies with `VOK`, or error (`E...`).
 
-Most commands are initiated from the chroot (via FIFO). crouton-websocket only does forwarding in this case). Commands are in the form `?<payload>`, and replies must either be `?<reply>`, in case of success, or `E...` in case of error (any other first character is used for extension-initiated commands).
- - `E`: Errors, can be sent directly from crouton-websocket (i.e., extension not connected), or from the extension itself.
- - `W`: Write (or paste to Chromium): croutonclip sends `W<payload>`, extension replies with `WOK`.
- - `R`: Read (or copy from Chromium): croutonclip sends `R`, extension replies with `R<payload>`
- - `P`: Ping, croutonclip sends `P<payload>`, extension replies with `P<payload>`
+Most commands are initiated from the chroot (via FIFO). crouton-websocket only does forwarding in this case). Commands are in the form `?<payload>`, and replies must either be `?<reply>`, in case of success, or `E...` in case of error. Only replies in these formats are written back to the FIFO (crouton-websocket blocks until such a reply is receied).
+
+ - `E<message>`: Errors, can be sent directly from crouton-websocket (i.e., extension not connected), or from the extension itself.
+ - `W<payload>`: Write (or paste to Chromium). Reply: `WOK`.
+ - `R`: Read (or copy from Chromium). Reply: `R<payload>`.
+ - `P<payload>`: Ping. Reply: `P<payload>`.
+ - `U<url>`: Open URL in Chromium. Reply: `UOK`.
+ - `X<:display>`: Ask the extension to open a Kiwi window. Reply: `XOK`.
+ - `N<payload>`: Raise a notification in Chromium OS. Reply: `NOK`.
+
+Commands initiated from the extension. Those commands are handled directly in crouton-websocket, and not passed down to the FIFO. These commands can be interleaved with respect to chroot-initiated commands:
+
+ - `Cl`: Executes a `croutoncycle l` command. crouton-websocket replies with `C<command output>`
+ - `C<cmd>`: Executes a `croutoncycle <cmd>` command. crouton-websocket replies with `C`.
 
 The websocket protocol is frame-based, so the payload is guaranteed to be transmitted atomically: no incomplete reads/writes. There is no maximum frame length (up to 2**63 bytes...).
 
@@ -29,13 +38,3 @@ To circumvent this problem, croutonclip must behave as follows:
 We also need to make sure that only one process communicates with the server at a time: this can be done by `flock`ing a lock, but it is currently unnecessary as there is only one instance of croutonclip.
 
 On the server side, the FIFO input pipe is in blocking mode: `read` only returns 0 upon EOF (croutonclip is done writing). Ack/data is then written to the output pipe. To prevent from blocking forever if croutonclip does not read the pipe, the server only tries to write the data for 3 seconds. croutonclip should also probably timeout.
-
-### Other notes
- - We could use TCP sockets instead of FIFOs to communicate between the server and croutonclip, but sockets are less shell-friendly, and netcat is inconsistent (there are 2 versions that behave significantly differently).
- - crouton-websocket could synchronize Chromium's clipboard with the X clipboard running on Chromium OS X server (display :0), and then let `croutonclip` consider `:0` as a normal display. However the code to do so is not simple (have a look at [`xclip` source code](http://sourceforge.net/p/xclip/code/84/tree/trunk/xclib.c)): better to rely on `xclip`. Also, having a pipe allows for other commands such as opening a new tab in Chromium OS, etc.
- - There is no "pollution" of crouton with GPL'ed code. libwebsockets (LGPL to start with) explicitely allows for static linking of the library, even with proprietary software.
- - We do not rely on `ratpoison` event handler: I do not think it guarantees that we do not miss any display during fast switching (and we need another way for `METHOD=x11` anyway).
-
-### TODO
- - Implement URL handling.
- - Do not override buffer if data is the same (to preserve formatting if rich text is being pasted). DONE, but still a bug if clipboard appears empty (like if you copy a selection in GIMP)
