@@ -18,6 +18,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
     * Install ['Keep Awake' plugin](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb) within ChromeOS and activate when needed.
  * [Autostart Chroot](https://github.com/dnschneid/crouton/wiki/Autostart-crouton-chroot-at-ChromeOS-startup): Start a crouton chroot automagically when ChromeOS starts.
  * [[Audio]]: Some notes about audio in crouton, and how it (literally) plays with Chromium OS.
+ * [[Sharing-files-and-folders]]: Edit `/etc/crouton/shares` to share things with ChromeOS.
 
 ### Custom Keys Bindings via commands
    Settings>Keyboard>Application Shortcuts (Cominations also supported with +)
