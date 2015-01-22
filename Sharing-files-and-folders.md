@@ -1,4 +1,4 @@
-# Sharing files and folders
+# Sharing files and folders between ChromeOS and your chroot
 
 The `/etc/crouton/shares` file in your chroot defines directories to map into the chroot from the host.<br>
 Order is important: be sure to mount directories before you mount subdirectories of those mounts.
