@@ -52,5 +52,6 @@ Please make sure you adhere to the format currently used in the 'crouton.init' f
 ----------
 
 **Caveats to this approach: <br>
-1. Each time you get a new ChromeOS update, you have to again remove rootfs verification and place a copy of the 'crouton.conf' and, optionally, the 'mnt-crouton.conf' file in ```/etc/init```. <br>
-2. This will *not* work on encrypted chroots since they require a password to be entered.**
+1. These changes need to be done *outside* your chroot in Crosh. <br>
+2. Each time you get a new ChromeOS update, you have to again remove rootfs verification and place a copy of the 'crouton.conf' and, optionally, the 'mnt-crouton.conf' file in ```/etc/init```. <br>
+3. This will *not* work on encrypted chroots since they require a password to be entered.**
