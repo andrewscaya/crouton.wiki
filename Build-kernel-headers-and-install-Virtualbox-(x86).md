@@ -3,7 +3,7 @@
 This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has an Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
 For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that.   
 
-**NOTE:** If you are just interested in installing kernel headers and virtualbox you can go and read this [README.md](https://github.com/divx118/crouton-packages/blob/master/README.md) It is a ppa with most of the kernel versions and architectures for chromebooks. You can post any problems by creating a [new issue on the git](https://github.com/divx118/crouton-packages/issues/new)
+**NOTE:** If you are just interested in installing kernel headers and virtualbox you can go and read this [README.md](https://github.com/divx118/crouton-packages/blob/master/README.md) It is a ppa with most of the kernel versions and architectures for chromebooks. **You can post any problems by creating a** [new issue on divx118/crouton-packages git](https://github.com/divx118/crouton-packages/issues/new)
 
 
 ## Getting the kernel source
