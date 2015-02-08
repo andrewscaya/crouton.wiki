@@ -66,7 +66,7 @@ Section "Screen"
   DefaultDepth 24
   SubSection "Display"
     Depth 24
-    Modes "1920x1280_60" "1280x960"
+    Modes "1920x1280_60.00" "1280x960"
   EndSubSection
 EndSection
 ```
