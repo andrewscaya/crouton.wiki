@@ -7,6 +7,9 @@
 **1.** You first need to **REMOVE** rootfs verification and **reboot** to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
  - *PLEASE USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK, 'make_dev_ssd.sh'   
 HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROMEBOXES !*
+ - To obtain the file `rw-rootfs`, do this in a cros shell (crosh):
+   `curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs`
+   Then do: `sudo sh ~/Downloads/rw-rootfs`
 
 **2.** Then, you have to place one or possibly two custom config scripts in the ```/etc/init``` folder. <br>
 The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
@@ -44,12 +47,13 @@ You'll note that the last or 4th option is the default since it will start after
 *If you want to start your crouton chroot earlier in the boot/startup process, just remove the remark character '#' in the first column.*  
 *NOTE: use only one startup point, prepend the others with the remark character: #*
 
-There are four parameters that are set by default but can be edited or changed by the external control file 'crouton.init'. These parameters are:
+There are five parameters that are set by default but can be edited or changed by the external control file 'crouton.init'. These parameters are:
 ```
  1) DELAY=10  
  2) CHROOT=precise  
- 3) START_DE=startxfce4  
- 4) RUN_STATE=y 
+ 3) START_DE=startxfce4 
+ 4) XMETHOD=default  
+ 5) RUN_STATE=y 
 ```
 ----------
 
@@ -57,7 +61,8 @@ The optional '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3
 ```
  1) DELAY - in seconds, default is '30'
  2) CHROOT - installed chroot name, default is 'trusty'
- 3) START_DE - crouton start* script, default is 'startkde'
+ 3) START_DE - crouton start* script, default is 'startkde' 
+ 4) XMETHOD - Override the default XMETHOD, default is 'xiwi'
  4) RUN_STATE - use 'n' for No, default is 'y' for Yes
 ```
 Note that these values are slightly different than those found in the 'crouton.conf' file, I've adjusted them for my use but they can be edited to suit your needs.
