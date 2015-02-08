@@ -7,16 +7,29 @@
 **1.** You first need to **REMOVE** rootfs verification and **reboot** to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
  - *PLEASE USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK, 'make_dev_ssd.sh'   
 HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROMEBOXES !*
- - To obtain the file `rw-rootfs`, do this in a cros shell (crosh):
-   `curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs`
+ - To obtain the file `rw-rootfs`, in a cros shell (crosh) do: 
+```
+curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs
+```
    Then do: `sudo sh ~/Downloads/rw-rootfs`
 
 **2.** Then, you have to place one or possibly two custom config scripts in the ```/etc/init``` folder. <br>
 The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
 The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/11072037)', is only needed if you are using @drinkcat's 'separate-partition branch' to mount the CROUTON partition at ```/var/crouton```.
-
+ - To obtain the file `crouton.conf`, in a cros shell (crosh) do:
+```
+curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6443733/download" | tar -xzO > ~/Downloads/crouton.conf
+```
+ - To obtain the file `mnt-crouton.conf`, in a cros shell (crosh) do:
+```
+curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/11072037/download" | tar -xzO > ~/Downloads/mnt-crouton.conf
+```
 **3.** Next, you can optionally place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ```~/Downloads``` folder or the chroot parent folder for external control.  
 If you choose *not* to use the external control file '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)', then you may need to edit the CHROOT and START_DE variables in `/etc/init/crouton.conf`.
+ - To obtain the file `crouton.init`, in a cros shell (crosh) do:
+```
+curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84/download" | tar -xzO > ~/Downloads/crouton.init
+```
 
 **4.** Finally, **reboot** to implement the changes and you're good to go...
 
