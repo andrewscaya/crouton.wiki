@@ -1,3 +1,36 @@
+To change the boot command line there is no need to pack/repack the kernel to change the boot command line like described below.  
+It can be done with `make_dev_ssd.sh`  
+First we save the config of kernel A which is on partition 2
+```
+sudo /usr/share/vboot/bin/make_dev_ssd.sh --save_config /tmp/x --partitions 2
+```
+This will give you the following output
+```
+Saving Kernel A config to /tmp/x.2
+(Kernels have not been resigned.)
+```
+You see it will create the file /tmp/x.2 you can edit this file and add `disablevmx=off` to enable VT_x, if you also want to disable module_locking so you are able to load modules outside the rootfs you need to also add `lsm.module_locking=0`.  
+After saving the file you need to set the new config with
+```
+sudo /usr/share/vboot/bin/make_dev_ssd.sh --set_config /tmp/x --partitions 2
+```
+You should get the following output
+```
+Kernel A: Replaced config from /tmp/x.2
+Backup of Kernel A is stored in: /mnt/stateful_partition/backups/kernel_A_20150208_223837.bin
+Kernel A: Re-signed with developer keys successfully.
+Successfully re-signed 1 of 1 kernel(s)  on device /dev/sda.
+```
+Now be sure to disable verified boot, if you don't it will try to boot kernel B which is on partition 4. When that is also not signed you will need to reinstall chromeos, or if you were lucky as me and had usb boot enabled you could dd back the backup kernel to /dev/sda2 or mmcblk0p2.  
+Disabling verified boot
+```
+sudo crossystem dev_boot_signed_only=0
+```
+
+
+***
+
+
 Thanks to juancferrer.
 
 1.Open a shell on your Chrome OS
