@@ -1,4 +1,4 @@
-To change the boot command line there is no need to pack/repack the kernel to change the boot command line like described below.  
+To change the boot command line there is no need to pack/repack the kernel to change the boot command line like described below the 2 horizontal rules.  
 It can be done with `make_dev_ssd.sh`  
 First we save the config of kernel A which is on partition 2
 ```
@@ -28,6 +28,8 @@ sudo crossystem dev_boot_signed_only=0
 ```
 
 
+***
+I leave the below here for now, could be handy to know how to pack/repack the kernel.
 ***
 
 
