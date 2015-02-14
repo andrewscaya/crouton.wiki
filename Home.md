@@ -68,6 +68,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 
 ### [[awesome]]
 ### [[i3]]
+### [[ChromeOS Integration]]
 
 ## Applications
 * [[Printing]]
