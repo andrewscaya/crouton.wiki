@@ -10,3 +10,6 @@ https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq
 
 * Extension to make this possible
 https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom
+
+* How to revert back to the regular X:
+    sudo sh -e crouton -u -t x11 
