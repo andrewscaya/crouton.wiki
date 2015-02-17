@@ -8,4 +8,4 @@ So edit `/etc/rc.local` and add the following line **before** `exit 0`:
 
     exec cron
 
-This will start the `cron` process as **root** for the system. Being the case, any cron jobs added at the user level *will not work* (ie anything added using the command `crontab -e`). For this reason you will have to add crons to the `/etc/crontab`. So just add your wanted cron jobs to this file and all should work.
+This will start the `cron` process as **root** for the system. Being the case, any cron jobs added at the user level *will not work* (ie anything added using the command `crontab -e`). For this reason you will have to add crons to the `/etc/crontab` file. So just add your wanted cron jobs to this file and all should work.
