@@ -12,7 +12,7 @@ From your download directory:
 
 ```
 tar -xvzf jdk-7u60.tar.gz
-sudo mv jdk1.7.0_60 /usr/lib/jvm
+sudo mv jdk1.7.0_60 /usr/lib/jvm/jdk1.7.0_60
 ```
 
 ## Updating System Settings
