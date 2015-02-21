@@ -53,6 +53,18 @@ As with the VPN connection itself, `/var/host/shill/resolv.conf` is shared betwe
 
 [Here is an example bash script to connect to a cisco vpn, including backing up and overwriting dns on connect, and restoring dns on disconnect.](https://github.com/RaymiiOrg/df/blob/master/vpnc.sh)
 
+Alternatively, in /etc/rc.local:
+
+```
+mkdir -p /run/resolvconf/interface
+cp /etc/resolv.conf /run/resolvconf/resolv.conf
+mv /etc/resolv.conf /run/resolvconf/interface/mlan0
+ln -s /run/resolvconf/resolv.conf /etc/resolv.conf
+resolvconf --enable-updates
+```
+
+and then vpnc can update /etc/resolv.conf as the vpn goes up and down.
+
 
 ### Disconnect from the VPN
 
