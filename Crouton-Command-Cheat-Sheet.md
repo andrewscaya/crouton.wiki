@@ -3,7 +3,7 @@
 * List **targets** (``-t``): ``sh ~/Downloads/crouton -t help``  
 * List supported Linux **releases** (``-r``): ``sh ~/Downloads/crouton -r list``  
 * List of all installed **chroot names** (``-a``): ``sudo edit-chroot -a``  
-* List of all installed **chroot names with details** (``-al``): ``sudo edit-chroot -al``  
+* List of all installed **chroot names with croutonversion** (``-al``): ``sudo edit-chroot -al``  
 * Check the crouton **version** (must run *within* a chroot): ``croutonversion -u -c`` (run ``croutonversion -h`` for more info)  
 * **Update** a chroot: ``sudo sh ~/Downloads/crouton -u -n chrootname``. Note: this will update crouton and all installed targets. 
 * **Update** a chroot while adding new target(s): ``sudo sh ~/Downloads/crouton -u -n chrootname -t targets_you_want_to_install_separated_by_commas``   
