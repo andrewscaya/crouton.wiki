@@ -1,0 +1,24 @@
+### Learn to talk to Crouton
+
+* List **targets** (``-t``): ``sh ~/Downloads/crouton -t help``  
+* List supported Linux **releases** (``-r``): ``sh ~/Downloads/crouton -r list``  
+* Check the crouton **version** (must run *within* a chroot): ``croutonversion -u -d -c`` (run ``croutonversion -h`` for more info)  
+* **Update** a chroot: ``sudo sh ~/Downloads/crouton -u -n chrootname``. Note: this will update crouton and all installed targets. 
+* Install additional targets and update: ``sudo sh ~/Downloads/crouton -u -n chrootname -t targets_you_want_to_install_separated_by_commas``   
+* **Backup** a chroot to an SD Card: ``sudo edit-chroot -f /media/removable/SD\ Card/ -b chrootname`` (assumes the name of your SD Card is "SD Card")
+* **Backup** a chroot to a USB drive: ``sudo edit-chroot -f /media/removable/your_path_on_drive -b chrootname`` 
+* **Restore** from a backup: ``sudo edit-chroot -f /media/removable/your_path_on_drive -r chrootname``
+* Learn more about edit-chroot (i.e., man page): ``edit-chroot``
+* **Delete** a chroot: ``sudo delete-chroot name_of_evilchroot``
+* **Rename** a chroot: ``sudo edit-chroot source -m destination`` 
+* **Switch** between xorg and xiwi if both installed: ``sudo enter-chroot exec -n chrootname env XMETHOD=xiwi startxfce4`` or ``sudo enter-chroot -n chrootname exec env XMETHOD=xorg startxfce4`` (replace ``startxfce4`` with your interface shortcut from the setup). 
+* **Mount** a chroot: ``enter-chroot -n chrootname``
+
+_Notes_
+* Think of some notations as variables in an equation. For example, substitute the name of your chroot for ``chrootname`` or ``name_of_evilchroot``. 
+* Similarly, ``source`` is the name of the source chroot that you want to change, and ``destination`` is the new name of a chroot. 
+* Use the ``-f`` switch to define the path. The user download directory is ``~/Downloads`` and an external drive begins ``/media/removable/``. To check your path, use ``cd`` and ``ls`` from within the shell. For example, enter ``cd /media/removable/`` and then ``ls`` to check. 
+* To run a chroot in a window you need the [browser integration extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) and you must install ``-t xiwi,extension``. To run the old fashion way, you need  ``-t xorg``. To switch between the two, see above. 
+* Once you mount a chroot (see above) you can update and install packages. Stay away from the Ubuntu software manager, and use the command line. See Ubuntu's [AptGet/Howto](https://help.ubuntu.com/community/AptGet/Howto). 
+ 
+Remember that you can copy and paste in the shell with Ctrl+Shift+C and Ctrl+Shift+V. For a bonus, try the up arrow key, the next time you're in the shell. 
