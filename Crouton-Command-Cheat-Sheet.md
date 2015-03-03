@@ -15,6 +15,7 @@
 * **Rename** a chroot: ``sudo edit-chroot source -m destination`` 
 * **Switch** between xorg and xiwi if both installed: ``sudo startxfce4 -X xiwi`` or ``sudo startxfce4 -X xorg`` (replace ``startxfce4`` with your interface shortcut from the setup). Samsung ARM users will need to use ``xephyr`` instead of ``xorg``.
 * **Mount** a chroot and enter the 'shell': ``sudo enter-chroot -n chrootname``
+* **Launch a single app** in a background, crouton window: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
 
 _Notes_
 * Think of some notations as variables in an equation. For example, substitute the name of your chroot for ``chrootname`` or ``name_of_evilchroot``. 
