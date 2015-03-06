@@ -15,7 +15,7 @@
 * **Rename** a chroot: ``sudo edit-chroot source -m destination`` 
 * **Switch** between xorg and xiwi if both installed: ``sudo startxfce4 -X xiwi`` or ``sudo startxfce4 -X xorg`` (replace ``startxfce4`` with your interface shortcut from the setup). Samsung ARM users will need to use ``xephyr`` instead of ``xorg``.
 * **Mount** a chroot and enter the 'shell': ``sudo enter-chroot -n chrootname``
-* **Launch a single app** in a background, crouton window: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
+* **Launch a single app** [1] in a background, crouton window: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
 
 _Notes_
 * Think of some notations as variables in an equation. For example, substitute the name of your chroot for ``chrootname`` or ``name_of_evilchroot``. 
@@ -23,5 +23,7 @@ _Notes_
 * Use the ``-f`` switch to define the path. The user download directory is ``~/Downloads`` and an external drive begins ``/media/removable/``. To check your path, use ``cd`` and ``ls`` from within the shell. For example, enter ``cd /media/removable/`` and then ``ls`` to check. 
 * To run a chroot in a window you need the [browser integration extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) and you must install ``-t xiwi``. To run the old fashioned way, you need  ``-t xorg`` (or ``xephyr`` on Samsung ARM). To switch between the two, see above. 
 * Once you mount a chroot (see above) you can update and install packages. Stay away from the Ubuntu Software manager, and use the command line. See Ubuntu's [AptGet/Howto](https://help.ubuntu.com/community/AptGet/Howto). 
+
+* [1]: When using the 'xiwi-app', the linux app that is being launched should be run in the foreground - it (currently) doesn't like background apps.
  
 Remember that you can copy and paste in the shell with Ctrl+Shift+C and Ctrl+Shift+V. For a bonus, try the up arrow key, the next time you're in the shell. 
