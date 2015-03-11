@@ -3,7 +3,7 @@
 The required programs to use OpenConnect are 
 * `openvpn` to create a a persistent tunnel,
 * `ifconfig` to bring the tunnel up/down,
-* `vpnc`,
+* [[VPNC]],
 * and `openconnect`
 
 The required calls to connect to a Cisco AnyConnect VPN are
