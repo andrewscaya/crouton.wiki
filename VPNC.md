@@ -96,3 +96,6 @@ Disable Chromium OS power management:<br>
 
 Enable Chromium OS power management (avoid killing the --daemon instance that was started by crouton):<br>
 `$ pkill -f croutonpowerd\ -i`
+
+##See also
+* [[Using Cisco AnyConnect VPN with openconnect]]
