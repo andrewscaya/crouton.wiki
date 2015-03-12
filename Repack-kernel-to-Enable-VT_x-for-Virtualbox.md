@@ -27,6 +27,10 @@ Disabling verified boot
 ```
 $ sudo crossystem dev_boot_signed_only=0
 ```
+ALSO SET THE BELOW ELSE CROUTON WILL SET dev_boot_signed_only to 1 again.
+```
+$ sudo crossystem dev_boot_usb=1 dev_boot_legacy=1
+```
 
 
 ***
