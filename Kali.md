@@ -24,4 +24,8 @@ No tools are installed by default to save space.  You can easily install anythin
 
 `sudo apt-get install nikto`
 
+Or if you have enough space, you can install the Kali metapackage:
+
+`sudo apt-get install kali-linux-full`
+
 If you are having issues, try harder, its the hacker way.  If that doesn't work, use ubuntu.  ;)
