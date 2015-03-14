@@ -66,7 +66,9 @@ $ ls -al ~ | grep .deb
 
 Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot.  
 We also need to disable module_locking for loading the vboxdrv kernel modules and actually load the modules.  
-This can be done in rc.local.
+Loading the modules can be done in rc.local. For disable module_locking we need to change the kernel flags. See [Repack-kernel-to-Enable-VT_x-for-Virtualbox](https://github.com/dnschneid/crouton/wiki/Repack-kernel-to-Enable-VT_x-for-Virtualbox).  
+I also created a script [change-kernel-flags](https://github.com/divx118/crouton-packages/blob/master/change-kernel-flags) to do this that can be found on [divx118/crouton-packages](https://github.com/divx118/crouton-packages/blob/master/README.md).
+ 
 
 Create the following /etc/rc.local or add this to your /etc/rc.local if you already have one. 
 
@@ -88,32 +90,19 @@ Create the following /etc/rc.local or add this to your /etc/rc.local if you alre
 for m in `cat /proc/mounts | /usr/bin/cut -d ' ' -f2 | grep /lib/modules| grep -v "^/$" `; do
         umount "$m"
 done
-
-# disable module locking and try to load vboxdrv
-if [ `find /lib/modules -name vboxdrv.ko` ]; then
-    chmod 0666 /sys/module/lsm/parameters/module_locking
-    echo 0 > /sys/module/lsm/parameters/module_locking
-
+# try to load vboxdrv modules
+if [ `find /lib/modules/"\`uname -r\`" -name vboxdrv.ko` ]; then
+    # check if module_locking is disabled
+    if ! grep -q "module_locking=0" /proc/cmdline; then
+        exit 2
+    fi
     modprobe vboxdrv
     modprobe vboxpci
     modprobe vboxnetadp
     modprobe vboxnetflt
-
-    i="0"
-    while [ $i -lt 5 ]; do
-        loaded=$( cat /proc/modules|grep -o vboxdrv ) || loaded="empty"
-        if [ "$loaded" = "vboxdrv" ]; then
-            break
-        fi
-        sleep 1
-        i=$((i+1))
-    done
-    echo 1 > /sys/module/lsm/parameters/module_locking
-    chmod 0400 /sys/module/lsm/parameters/module_locking
 fi
 
 exit 0
-
 ```
 Also be sure to change the execution bit 
 ```
@@ -150,7 +139,6 @@ $ sudo /sbin/rmmod vboxnetadp
 $ sudo /sbin/rmmod vboxnetflt
 $ sudo /sbin/rmmod vboxdrv
 ```
-
 
 
 
