@@ -163,19 +163,11 @@ $ make modules_install
 
 ## Enable loading of kernel modules.
 
-To be able to load modules we need to disable module_locking. This can be done by writing to the sysfs path.
-
-```
-$ sudo chmod 0666 /sys/module/lsm/parameters/module_locking
-$ echo 0 > /sys/module/lsm/parameters/module_locking
-```
+To be able to load modules we need to disable module_locking.  
+For disable module_locking we need to change the kernel flags. See [Repack-kernel-to-Enable-VT_x-for-Virtualbox](https://github.com/dnschneid/crouton/wiki/Repack-kernel-to-Enable-VT_x-for-Virtualbox).  
+I also created a script [change-kernel-flags](https://github.com/divx118/crouton-packages/blob/master/change-kernel-flags) to do this that can be found on [divx118/crouton-packages](https://github.com/divx118/crouton-packages/blob/master/README.md).
 
 Now load your module for example binfmt_misc.ko in the source tree.
 ```
 $ sudo insmod ./fs/binfmt_misc.ko
 ```
-You can enable it again after you loaded the module. It is not needed to be disabled for unloading modules.
-
-```
-$ echo 1 > /sys/module/lsm/parameters/module_locking
-$ sudo chmod 0400 /sys/module/lsm/parameters/module_locking 
