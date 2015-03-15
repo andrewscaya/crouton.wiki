@@ -21,7 +21,29 @@ Then from outside the chroot (chrome OS shell)
     $ sudo chmod 755 /lib/udev/VBoxCreateUSBNode.sh
     $ sudo chown root:root /lib/udev/VBoxCreateUSBNode.sh
 
+The second issue is that the group vboxusers does not exist outside the crouton, so we must set the group ownership based on GID, not group name.
+
+First, find the group ID of vboxusers
+
+    $ cat /etc/group | grep vboxusers
+    vboxusers:x:126:
+
+The 3-digit number is the GID. Mine was 126. Now edit `/lib/udev/40-virtualbox.rules`
+
+    $ sudo nano /lib/udev/40-virtualbox.rules
+
+Replace `vboxusers` at the end of the first two lines with the GID (ex: 126). When done, my rules file looked like this:
+
+    SUBSYSTEM=="usb_device", ACTION=="add", RUN+="VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass} 126"
+    SUBSYSTEM=="usb", ACTION=="add", ENV{DEVTYPE}=="usb_device", RUN+="VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass} 126"
+    SUBSYSTEM=="usb_device", ACTION=="remove", RUN+="VBoxCreateUSBNode.sh --remove $major $minor"
+    SUBSYSTEM=="usb", ACTION=="remove", ENV{DEVTYPE}=="usb_device", RUN+="VBoxCreateUSBNode.sh --remove $major $minor"
+
 Now we have to load the udev rule to activate the script. Just copy the Rule from `/lib/udev/` to `/etc/udev`.  
 in crouton:
  
     $ sudo cp /lib/udev/rules.d/40-virtualbox.rules /etc/udev/rules.d/
+
+Finally, add youself to the `vboxusers` group.
+
+    $ sudo adduser `whoami` vboxusers
