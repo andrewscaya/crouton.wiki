@@ -1,6 +1,11 @@
 ## General info
 
-This guide is tested on an [HP chromebook 14](http://www.google.nl/intl/en/chrome/devices/hp-14-chromebook.html#specs) which has an Intel Celeron 2955U CPU. However it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.   
+This guide is tested on:  
+HP chromebook 14 (Celeron 2955U)  
+Acer c720 (i3-4005U)  
+
+However, it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.
+
 For installing virtualbox we need a kernel headers package to compile the virtualbox modules. However there are no kernel headers available to install that work with the kernel of your chromebook. That is why we need to build our own. In the section below we explain how you can do that.   
 
 **NOTE:** If you are just interested in installing kernel headers and virtualbox you can go and read this [README.md](https://github.com/divx118/crouton-packages/blob/master/README.md) It is a ppa with most of the kernel versions and architectures for chromebooks. **You can post any problems by creating a** [new issue on divx118/crouton-packages git](https://github.com/divx118/crouton-packages/issues/new)
@@ -29,7 +34,7 @@ $ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b c
 Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
 First I had to run with -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
-Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
+Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel dir.
 
 ```
 $ cd kernel
