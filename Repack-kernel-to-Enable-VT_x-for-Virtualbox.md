@@ -8,9 +8,10 @@ $ sudo cgpt show /dev/sda -qn|grep "FE3A2A5D-4F32-41A7-B725-ACCC3285A309"
 ```
 The third number row is the partition nummber. Now we can show which priority it has with:
 ```
-sudo cgpt show /dev/sda -i 2 -P
+$ sudo cgpt show /dev/sda -i 2 -P
 ``` 
 The "2" in the example is the partition number. The output is a number between 0 and 15. 0 the kernel is not bootable, then the higher the number the higher the priority. The kernel with the highest priority will be booted first.  
+For more info about chromeos partitions see [chromiumos-design-docs/disk-format](http://www.chromium.org/chromium-os/chromiumos-design-docs/disk-format)  
 Let's say our kernel with the highest priority will be kernel A partition 2. If yours is different then replace the "2" in the example commands with your kernel partition number.  
 
 First we save the config of kernel A which is on partition 2
