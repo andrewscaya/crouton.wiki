@@ -2,11 +2,13 @@ This page collects the most relevant tips and tricks for using crouton on an Ace
 
 ### Touchpad
 Install the ChromeOS driver.  Since you're keeping ChromeOS by using crouton, it makes sense that the touchpad should perform the same in both environments.  You could spend a lot of time playing with the synaptic driver, but I don't see the benefit, personally.
-http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310_on_the_acer_c720/cf82pk4
+https://github.com/hugegreenbug/xf86-input-cmt
+https://launchpad.net/~hugegreenbug/+archive/cmt
 
 ### External mouse
 Using the ChromeOS touchpad driver results in losing your ability to use an external mouse.  This can be fixed.
 http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310_on_the_acer_c720/cg0wian
+**Note**: This is now fixed
 
 ### Hardware acceleration in Chromium
 Open chrome://flags and enable "Override software rendering list." You can check the status of hardware acceleration in chrome://gpu
