@@ -1,6 +1,9 @@
 To change the boot command line there is no need to pack/repack the kernel to change the boot command line like described below the 2 horizontal rules.  
 It can be done with `make_dev_ssd.sh`  
+ 
 **Note:** Commands need to be executed in a crosh shell.  
+**Note:** After a chromeos update you will need to do this again.  
+  
 We need to know which kernel partition will be used on a reboot.  
 First we will list all the kernel partitions with:
 ```
