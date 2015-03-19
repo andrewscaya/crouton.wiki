@@ -5,11 +5,14 @@ This is a collection of various information on how to integrate Crouton with Chr
 
 
 * An ongoing discussion of how to make it work:
-https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq
+
+  [[https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq]]
 
 
 * Extension to make this possible
-https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom
+
+  [[https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom]]
 
 * How to revert back to the regular X:
-    sudo sh -e ~/Downloads/crouton -u -t x11 
+
+    `sudo sh -e ~/Downloads/crouton -u -t x11`
