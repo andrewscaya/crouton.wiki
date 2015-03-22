@@ -7,6 +7,7 @@
 **1.** You first need to **REMOVE** rootfs verification and **reboot** to make the rootfs read-writable. <br>Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
  - *PLEASE USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK, 'make_dev_ssd.sh'   
 HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROMEBOXES !*
+ - *NOTE*: This script will now **unset** 'dev_boot_signed_only' if it is set to ensure booting an unverified rootfs.
  - To obtain the file `rw-rootfs`, in a cros shell (crosh) do: 
 ```
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs
