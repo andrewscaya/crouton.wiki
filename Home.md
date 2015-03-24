@@ -21,7 +21,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
  * [[Sharing-files-and-folders]]: Edit `/etc/crouton/shares` to share things with ChromeOS.
 
 ### Custom Keys Bindings via commands
-   Settings>Keyboard>Application Shortcuts (Cominations also supported with +)
+   Settings>Keyboard>Application Shortcuts (Combinations also supported with +)
 
     xdotool key F11
     xdotool key F12
