@@ -7,10 +7,7 @@ Be aware that until your favorite window manager supports high-DPI displays, res
 #### Option #1 - Use X11's `-dpi` flag:
 
  1. `sudo enter-chroot`
- 2. Add `-dpi 239` to `/etc/X11/xinit/xserverrc`, like so:
-        
-        #!/bin/sh
-        exec /usr/bin/X -nolisten tcp "$@" -dpi 239
+ 2. Copy /etc/crouton/xserverrc-local.example to /etc/crouton/xserverrc-local, uncomment the XARGS line and modify the DPI value.
 
 
 #### Option #2 change dpi settings in Xfce:
