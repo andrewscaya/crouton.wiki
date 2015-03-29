@@ -1,4 +1,4 @@
-This page is the result of [Is there a crouton forum? #1552](https://github.com/dnschneid/crouton/issues/1552)
+This page is the result of [#1552](https://github.com/dnschneid/crouton/issues/1552)
 
 You can Hang out in the #crouton IRC channel on freenode.net! (Here's a nice [IRC Client as a Chrome Extension](https://chrome.google.com/webstore/detail/circ/bebigdkelppomhhjaaianniiifjbgocn?hl=en))
 You can Hang out in the #crouton IRC channel on freenode.net! - [http://www.reddit.com/r/Crouton](http://www.reddit.com/r/Crouton)
