@@ -3,4 +3,4 @@
 * You can Hang out in the #crouton IRC channel on freenode.net! (Here's a nice [IRC Client as a Chrome Extension](https://chrome.google.com/webstore/detail/circ/bebigdkelppomhhjaaianniiifjbgocn?hl=en))
 * If you're a Reddit fan try this - [http://www.reddit.com/r/Crouton](http://www.reddit.com/r/Crouton)
 * Join the Google+ Community - [https://plus.google.com/communities/109120069102230291151](https://plus.google.com/communities/109120069102230291151)
-* There's this also, [http://stackoverflow.com/questions/tagged/crouton-os](http://stackoverflow.com/questions/tagged/crouton-os)
+* There's also, [http://stackoverflow.com/questions/tagged/crouton-os](http://stackoverflow.com/questions/tagged/crouton-os)
