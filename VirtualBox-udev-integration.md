@@ -1,3 +1,5 @@
+**NOTE! I installed VirtualBox through the Ubuntu Repository, so if you did not you will need to change a few things.**
+
 Once you have Virtual Box installed, you may notice that you are unable to access USB devices. This is because udev is running outside the crouton, and VBox is inside. Before this, you should get udev working based on [this wiki page](https://github.com/dnschneid/crouton/wiki/udev:-manage-inserted-devices).
 
 For those who don't know, Virtual Box handles USB access like so:  
