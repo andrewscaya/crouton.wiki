@@ -1,18 +1,50 @@
-This is a collection of various information on how to integrate Crouton with ChromeOS more seamlessly.
+# Basic concepts
+`xiwi` (X11 in a Window) works by creating a window in Chrome and channeling a virtual X11 framebuffer over to it.  While crouton transfers the framebuffer relatively efficiently, there's no GPU acceleration and a fair bit of overhead, so don't expect games or graphics-heavy desktop environments to perform well.  For basic productivity use it works great, though.
 
-* Short Instructions for setup:
-(this part needs edit, as when I am trying to get awesome working on precise with xiwi, extension installed, but I still start in full screen mode, instead of ability to resize/using my windows manager within a chrome window/tab ... guess maybe trusty is needed for this. Please share your working steps here! thanks)
+Regardless of how you intend to use xiwi (full desktop environment vs. single-app), you need to add it to your chroot.
 
+1. Install the `xiwi` target into your chroot, either via update (`-u -t xiwi`) or via initial install (`-t xiwi,xfce`).  If you only intend to use the single-app mode, you can avoid installing a desktop environment entirely (`-t xiwi`).
+2. Ensure you have the [Chromium OS extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) installed.
 
-* An ongoing discussion of how to make it work:
+If you want to temporarily launch using native Xorg, add the -X parameter to your enter- or start* command (e.g.: `sudo startxfce4 -X xorg`).
 
-  [[https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq]]
+You can set the default method back to xorg by updating with the `xorg` target explicitly, after which you can still use xiwi via -X (e.g.: `sudo startxfce4 -X xiwi`).
 
+Hit the full screen (above the 5 key) or switch window (above the 6 key) to get out of full-screen crouton.
 
-* Extension to make this possible
+If you close the window, xiwi is still running.  You can get back to your windows via the extension dropdown.
 
-  [[https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom]]
+Ctrl+Alt+Shift+Back/Forward still works to cycle chroots, although it makes less sense here since Chromium OS's window management works fine too.
 
-* How to revert back to the regular X:
+You can have xiwi chroots and xorg choots running simultaneously.  Usually it's not a good idea to run two instances of a desktop environment in the same chroot at the same time, but in most cases it's fine to run multiple xiwi single-application instances even alongside a desktop environment inside the same chroot.
 
-    `sudo sh -e ~/Downloads/crouton -u -t x11`
+# Running full desktops in a window
+Once you have xiwi set up, launching your desktop is the same as if you were using xorg (i.e., `sudo startxfce4`).  An ongoing discussion is [here](https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq).
+
+# Running individual applications in windows
+With xiwi installed, you do not need a desktop environment.  You can launch apps on an individual basis in a Chromium OS window.
+
+1. Enter your chroot to get a command line: `sudo enter-chroot`
+2. Launch your app via the `xiwi` command: `xiwi gimp`
+3. You can combine those into a single command `sudo enter-chroot xiwi gimp`.
+4. You can silence output and run the command in the background via `sudo enter-chroot -b xiwi gimp`.
+
+If your application forks and quits, xiwi may get confused and quit as well (you'll get an error/quit when the window launches).  Search your application's documentation for a parameter that prevents forking (oftentimes it's `-f`).  xiwi will eventually have a workaround mode in place #1538, but it's always better to use the appropriate options on the application's side of things if possible.
+
+You can pass parameters to your application like normal, but remember that if you use the combined form (e.g., `sudo enter-chroot xiwi gimp`), your current directory is ignored.  So even if you're in your Downloads folder and want to edit img.jpg, `sudo enter-chroot -b xiwi gimp ~/Downloads/img.jpg` is necessary.
+
+Single-window applications work better than multi-window applications, but if you end up with multiple windows, you can switch between them via either the tabs at the top, or via the Ctrl+Alt+Tab and Ctrl+Alt+Shift+Tab keyboard shortcuts.  Ctrl+Alt+Shift+Escape acts the same as the close button on most windows.  If a pop-up window appears in a weird place, you can either drag-move it, or Alt+drag to resize it.
+
+If you launch applications via aliases, the xiwi command will not know about them.  You can add the following snippet to your .bashrc/.zshrc to handle basic aliases:
+
+```
+# Wrap xiwi so that aliases work
+xiwi() {
+    local cmd="`alias "$1" 2>/dev/null || echo -n "='$1'"`"
+    eval "cmd=${cmd#*=}"
+    for param in "$@"; do
+        cmd="$cmd '`echo -n "$param" | sed "s/'/'\\\\\\''/g"`'"
+    done
+    eval "/usr/local/bin/xiwi env $cmd"
+}
+```
