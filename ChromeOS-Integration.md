@@ -42,6 +42,7 @@ If you launch applications via aliases, the xiwi command will not know about the
 xiwi() {
     local cmd="`alias "$1" 2>/dev/null || echo -n "='$1'"`"
     eval "cmd=${cmd#*=}"
+    shift
     for param in "$@"; do
         cmd="$cmd '`echo -n "$param" | sed "s/'/'\\\\\\''/g"`'"
     done
