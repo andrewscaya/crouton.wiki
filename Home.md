@@ -68,7 +68,7 @@ In the event that you want to restore a backup to a stock chromebook (with devel
 
 ### [[awesome]]
 ### [[i3]]
-### [[ChromeOS Integration]]
+### [[crouton-in-a-Chromium-OS-window-(xiwi)]]
 
 ## Applications
 * [[Printing]]
