@@ -29,7 +29,7 @@ With xiwi installed, you do not need a desktop environment.  You can launch apps
 3. You can combine those into a single command `sudo enter-chroot xiwi gimp`.
 4. You can silence output and run the command in the background via `sudo enter-chroot -b xiwi gimp`.
 
-If your application forks and quits, xiwi may get confused and quit as well (you'll get an error/quit when the window launches).  Search your application's documentation for a parameter that prevents forking (oftentimes it's `-f`).  xiwi will eventually have a workaround mode in place #1538, but it's always better to use the appropriate options on the application's side of things if possible.
+If your application forks and quits, xiwi may get confused and quit as well (you'll get an error/quit when the window launches).  Search your application's documentation for a parameter that prevents forking (oftentimes it's `-f`).  If you can't find one, you can pass `-f` to xiwi itself (e.g., `xiwi -f gvim`), and xiwi will not close unless there are no applications visible and you close the Chromium OS window. It's always better to use the appropriate options on the application's side of things if possible, though (`xiwi gvim -f` in this example).
 
 You can pass parameters to your application like normal, but remember that if you use the combined form (e.g., `sudo enter-chroot xiwi gimp`), your current directory is ignored.  So even if you're in your Downloads folder and want to edit img.jpg, `sudo enter-chroot -b xiwi gimp ~/Downloads/img.jpg` is necessary.
 
