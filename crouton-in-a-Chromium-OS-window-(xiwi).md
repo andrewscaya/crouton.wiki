@@ -40,7 +40,11 @@ If you launch applications via aliases, the xiwi command will not know about the
 ```
 # Wrap xiwi so that aliases work
 xiwi() {
-    local cmd="`alias "$1" 2>/dev/null || echo -n "='$1'"`"
+    local cmd="`alias "$1" 2>/dev/null`"
+    if [ -z "$cmd" ]; then
+        /usr/local/bin/xiwi "$@"
+        return
+    fi
     eval "cmd=${cmd#*=}"
     shift
     for param in "$@"; do
