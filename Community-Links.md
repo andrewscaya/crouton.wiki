@@ -4,3 +4,5 @@
 * If you're a Reddit fan try this - [http://www.reddit.com/r/Crouton](http://www.reddit.com/r/Crouton)
 * Join the Google+ Community - [https://plus.google.com/communities/109120069102230291151](https://plus.google.com/communities/109120069102230291151)
 * There's also, [http://stackoverflow.com/questions/tagged/crouton-os](http://stackoverflow.com/questions/tagged/crouton-os)
+* And now there's a *brand new* **[Crouton Central](https://groups.google.com/forum/#!forum/crouton-central)** Google group for all of those questions, comments, suggestions, experiences, etc.! 
+So, by all means, please join in...
