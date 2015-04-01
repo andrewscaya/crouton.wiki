@@ -24,6 +24,6 @@ _Notes_
 * To run a chroot in a window you need the [browser integration extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) and you must install ``-t xiwi``. To run the old fashioned way, you need  ``-t xorg`` (or ``xephyr`` on Samsung ARM). To switch between the two, see above. 
 * Once you mount a chroot (see above) you can update and install packages. Stay away from the Ubuntu Software manager, and use the command line. See Ubuntu's [AptGet/Howto](https://help.ubuntu.com/community/AptGet/Howto). 
 
-* [1]: When using the 'xiwi-app', the linux app that is being launched should be run in the foreground - it (currently) doesn't like background apps.
+* [1]: When using the 'xiwi-app', if the linux app that is being launched forks (to the background) - use the 'xiwi' -f option to keep xiwi running until all windows are closed.
  
 Remember that you can copy and paste in the shell with Ctrl+Shift+C and Ctrl+Shift+V. For a bonus, try the up arrow key, the next time you're in the shell. 
