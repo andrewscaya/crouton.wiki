@@ -58,14 +58,19 @@ You can figure out keycodes for all keys by looking at the output of `xev`. But 
 #### Swap Left Control and Search key
 
 Swapping left control with the Search key requires an extra step, as the modifier table also needs to be modified:
-```
-xmodmap -e "keycode 133 = Control_L"
-xmodmap -e "keycode 37 = Overlay1_Enable"
-xmodmap -e "add control = Control_L"
-xmodmap -e "remove control = Overlay1_Enable"
+```bash
+if type croutonversion &>/dev/null; then
+  #If this is a crouton chroot, then swap left ctrl and search keys
+  xmodmap -e "keycode 133 = Control_L"
+  xmodmap -e "keycode 37 = Overlay1_Enable"
+  xmodmap -e "add control = Control_L"
+  xmodmap -e "remove control = Overlay1_Enable"
+fi
 ````
 
 This may apply to other keys as well, have a look at the output of `xmodmap` before and after swapping the keys, to see if you need to apply a similar trick in your case.
+
+If you are using XFCE, write a script to swap the left control key and search key using the snippet above and then add this script to XFCE's autostart. See https://wiki.archlinux.org/index.php/xfce#Custom_Startup_Applications
 
 ### Unity/Gnome resets xmodmap customization and keyboard layout
 
