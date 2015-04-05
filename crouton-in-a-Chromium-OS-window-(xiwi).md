@@ -21,13 +21,14 @@ You can have xiwi chroots and xorg choots running simultaneously.  Usually it's 
 # Running full desktops in a window
 Once you have xiwi set up, launching your desktop is the same as if you were using xorg (i.e., `sudo startxfce4`).  An ongoing discussion is [here](https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq).
 
-# Running individual applications in windows
-With xiwi installed, you do not need a desktop environment.  You can launch apps on an individual basis in a Chromium OS window.
+# Running individual applications in windows and tabs
+With xiwi installed, you do not need a desktop environment.  You can launch apps on an individual basis in a Chromium OS window or tab.
 
 1. Enter your chroot to get a command line: `sudo enter-chroot`
 2. Launch your app via the `xiwi` command: `xiwi gimp`
-3. You can combine those into a single command `sudo enter-chroot xiwi gimp`.
-4. You can silence output and run the command in the background via `sudo enter-chroot -b xiwi gimp`.
+3. Use `xiwi -T gimp` to launch in a tab, or `xiwi -F gimp` to launch full-screen.
+4. You can combine those into a single command `sudo enter-chroot xiwi -T gimp`.
+5. You can silence output and run the command in the background via `sudo enter-chroot -b xiwi -T gimp`.
 
 If your application forks and quits, xiwi may get confused and quit as well (you'll get an error/quit when the window launches).  Search your application's documentation for a parameter that prevents forking (oftentimes it's `-f`).  If you can't find one, you can pass `-f` to xiwi itself (e.g., `xiwi -f gvim`), and xiwi will not close unless there are no applications visible and you close the Chromium OS window. It's always better to use the appropriate options on the application's side of things if possible, though (`xiwi gvim -f` in this example).
 
