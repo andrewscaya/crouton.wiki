@@ -25,6 +25,8 @@ Installing crouton's keyboard target provides an xkb overlay that provides simil
 
 `sudo sh -e ~/Downloads/crouton -t keyboard -u`
 
+In order to make the bindings active you will need to edit `/etc/default/keyboard`.  Change the line that starts with `XKBMODEL` to `XKBMODEL="chromebook"`. Your version of OS may require the keyboard model to be set in a different manner.
+
 Chromium OS key bindings can be inspected by typing Ctrl+Alt+/ (or whatever key is directly next to the right Shift key):
  * All Search+key bindings are supported, with the difference that the top row (function keys) maps to F1->F10 by default. Search+function keys map to actual functions (navigation, brightness, volume, etc.).
  * The other bindings (Ctrl+key, Alt+key, ...) are not supported, and will probably never be, as they may interfere with useful key combinations in some Linux applications.
