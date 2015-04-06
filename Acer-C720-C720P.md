@@ -5,6 +5,8 @@ Install the ChromeOS driver.  Since you're keeping ChromeOS by using crouton, it
 https://github.com/hugegreenbug/xf86-input-cmt
 https://launchpad.net/~hugegreenbug/+archive/cmt
 
+An example script to build and install hugegreenbug's xf86-input-cmt driver for the Acer C720P on a Debian (Jessie) chroot is here: https://gist.github.com/darcyparker/3d89e7851fc10992000e
+
 ### External mouse
 Using the ChromeOS touchpad driver results in losing your ability to use an external mouse.  This can be fixed.
 http://www.reddit.com/r/chrubuntu/comments/1rsxkd/list_of_fixes_for_xubuntu_1310_on_the_acer_c720/cg0wian
