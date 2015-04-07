@@ -15,7 +15,8 @@
 * **Rename** a chroot: ``sudo edit-chroot source -m destination`` 
 * **Switch** between xorg and xiwi if both installed: ``sudo startxfce4 -X xiwi`` or ``sudo startxfce4 -X xorg`` (replace ``startxfce4`` with your interface shortcut from the setup). Samsung ARM users will need to use ``xephyr`` instead of ``xorg``.
 * **Mount** a chroot and enter the 'shell': ``sudo enter-chroot -n chrootname`` (run ``mount-chroot`` for more info)
-* **Launch a single app** [1] in a background, crouton window: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
+* **Launch a single app in a Window** in the background<sup>[1](#myfootnote1)</sup>: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
+* **Launch a single app in a Tab**: ``sudo enter-chroot -n chrootname xiwi -T app_name`` (e.g., ``xiwi -T xterm``) 
 
 _Notes_
 * Think of some notations as variables in an equation. For example, substitute the name of your chroot for ``chrootname`` or ``name_of_evilchroot``. 
@@ -24,6 +25,6 @@ _Notes_
 * To run a chroot in a window you need the [browser integration extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) and you must install ``-t xiwi``. To run the old fashioned way, you need  ``-t xorg`` (or ``xephyr`` on Samsung ARM). To switch between the two, see above. 
 * Once you mount a chroot (see above) you can update and install packages. Stay away from the Ubuntu Software manager, and use the command line. See Ubuntu's [AptGet/Howto](https://help.ubuntu.com/community/AptGet/Howto). 
 
-* [1]: When using the 'xiwi-app', if the linux app that is being launched forks (to the background) - use the 'xiwi' -f option to keep xiwi running until all windows are closed.
+<a name="myfootnote1">1</a>: When using the 'xiwi-app', if the linux app that is being launched forks (to the background) - use the 'xiwi' ``-f`` option to keep xiwi running until all windows are closed. For more info, please see [this page](https://github.com/dnschneid/crouton/wiki/crouton-in-a-Chromium-OS-window-%28xiwi%29) in the Wiki.
  
 Remember that you can copy and paste in the shell with Ctrl+Shift+C and Ctrl+Shift+V. For a bonus, try the up arrow key, the next time you're in the shell. 
