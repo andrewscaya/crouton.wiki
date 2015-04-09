@@ -48,14 +48,12 @@ xiwi() {
     done
     local cmd="`alias "$1" 2>/dev/null`"
     if [ -z "$cmd" ]; then
-        /usr/local/bin/xiwi $xiwiargs "$@"
-        return
+        cmd="$1"
+    else
+        eval "cmd=${cmd#*=}"
+        cmd="env $cmd"
     fi
-    eval "cmd=${cmd#*=}"
     shift
-    for param in "$@"; do
-        cmd="$cmd '`echo -n "$param" | sed "s/'/'\\\\\\''/g"`'"
-    done
-    eval "/usr/local/bin/xiwi $xiwiargs env $cmd"
+    eval "/usr/local/bin/xiwi $xiwiargs $cmd \"\$@\""
 }
 ```
