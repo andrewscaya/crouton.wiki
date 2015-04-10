@@ -16,8 +16,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
     * Disable the screen saver (usually xscreensaver) in Linux
     * Turn off screenblanking [using the `xset` command](http://www.linuxquestions.org/questions/linux-general-1/how-to-disable-screen-blanking-in-x-175011/).
     * Install ['Keep Awake' plugin](https://chrome.google.com/webstore/detail/keep-awake/bijihlabcfdnabacffofojgmehjdielb) within ChromeOS and activate when needed.
-    * Create the file `/var/lib/power_manager/disable_idle_suspend` with contents of `1` to disable idle suspend (`restart powerd` or reboot needed to take effect)
-    * Create the file `/var/lib/power_manager/use_lid` with the contents of `0` to disable suspend on lid close  (`restart powerd` or reboot needed to take effect)
+    * Disable idle or lid close suspend with [power manager overrides](https://github.com/dnschneid/crouton/wiki/Power-manager-overrides)
  * [Autostart Chroot](https://github.com/dnschneid/crouton/wiki/Autostart-crouton-chroot-at-ChromeOS-startup): Start a crouton chroot automagically when ChromeOS starts.
  * [[Audio]]: Some notes about audio in crouton, and how it (literally) plays with Chromium OS.
  * [[Sharing-files-and-folders]]: Edit `/etc/crouton/shares` to share things with ChromeOS.
