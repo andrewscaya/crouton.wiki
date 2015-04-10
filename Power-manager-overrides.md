@@ -4,6 +4,7 @@
 
 **how it works:** powerd's default preferences are stored on the _read-only_ partition in `/usr/share/power_manager`. These preferences _can be overridden_ by identically-named files on the stateful partition in `/var/lib/power_manager`. In most cases, preference changes won't take effect until the powerd process is restarted.
 
+A script to shorten the screen timeout is already pre installed at `/usr/bin/set_short_powerd_timeouts`. Open it up to see how it's done, or see it in action by executing it with `sudo set_short_powerd_timeouts`. (add `--reset` to undo)
 
 Example to change the 'lid close action' to do nothing, open a crosh shell and follow these commands:
 ```
