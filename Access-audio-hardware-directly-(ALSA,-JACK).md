@@ -1,11 +1,9 @@
-# Access audio hardware directly (ALSA, JACK)
-
 For most use cases, audio is better set up with CRAS; `ALSA to CRAS` is supported out of the box by crouton, and `JACK to CRAS` can be set up via [these steps](https://github.com/dnschneid/crouton/issues/826#issuecomment-43496827).
 
 However, direct access to hardware may be desired for more latency-sensitive audio applications, like DAWs or Supercollider. The following is a guide on setting up ALSA and JACK access to hardware on a crouton chroot.
 
 ### Note:
-Tested on Chromebook Pixel 2015 with trusty. Your setup may be different, so modify the following steps appropriately.
+Tested on Chromebook Pixel 2015 with an Ubuntu Trusty chroot. Your setup may be different, so modify the following steps appropriately.
 
 ---
 
@@ -26,8 +24,6 @@ slee2 hwaudio video sudo plugdev audio input
 ### Stop CRAS
 
 Make sure you've stopped CRAS, or else it will hold on to your audio device. In either ChromeOS or your chroot, run `sudo stop cras`. 
-
-Test via `ps -aux | grep '/usr/bin/cras'`
 
 ### Configure ALSA
 
@@ -73,7 +69,7 @@ I found jack2 to be quite finicky with DBUS issues, so the following instruction
 
 #### Install JACK
 ```
-sudo apt-get install jackd1`
+sudo apt-get install jackd1
 ```
 You may need to remove jackd2.
 
@@ -103,7 +99,7 @@ You may also do this manually, appending the following lines to the bottom of yo
 
 [Source](https://wiki.archlinux.org/index.php/Realtime_process_management#Tips_and_tricks)
 
-Crouton uses `su` for login, which by default in Ubuntu has PAM disabled. We need to enable it.
+Crouton uses `su` for login, which by default in Ubuntu has PAM user limits disabled. We need to enable it.
 
 Uncomment the following line in `/etc/pam.d/su`
 
@@ -139,11 +135,11 @@ Another example `~/.jackdrc`:
 /usr/bin/jackd -dalsa -dhw:Audio -r48000 -p1024 -n2 -P
 ```
 
-Note the `-P`, which is the flag for playback only. For this particular USB audio device (which has no capture functionality), JACK threw errors and refused to run duplex mode. Your audio device may behave similarly and require fiddling with.
+Note the `-P`, which is the flag for playback only. For this particular USB audio device, JACK threw errors and refused to run duplex mode. Your audio device may behave similarly and require fiddling with.
 
 
 ### Test
-Once you have JACK running error free, test it with `mplayer -ao song.mp3`. Change your volume settings via `alsamixer`. If it all works, congrats! You now have realtime audio superpowers on your Chromebook!
+Once you have JACK running error free, test it with `mplayer -ao song.mp3`. Change your volume settings via `alsamixer`. If it all works, congrats! Now you have realtime audio superpowers on your Chromebook!
 
 
 
