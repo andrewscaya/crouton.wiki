@@ -3,7 +3,7 @@ For most use cases, audio works just fine with CRAS; `ALSA to CRAS` is supported
 However, direct access to hardware may be desired for more latency-sensitive audio applications, like DAWs or Supercollider. The following is a guide on setting up ALSA and JACK access to hardware on a crouton chroot.
 
 ### Note:
-Tested on Chromebook Pixel 2015 with an Ubuntu Trusty chroot. Your setup may be different, so modify the following steps appropriately.
+Tested on a Chromebook Pixel 2015 with an Ubuntu Trusty chroot. Your setup may be different, so modify the following steps appropriately.
 
 ---
 
