@@ -41,7 +41,7 @@ Override your chroot's audio settings (which by default routes to CRAS) by creat
 ```
 # ~/.asoundrc
 # overrides default alsa settings
-# To revert back to CRAS, change "card bdwrt5677" with "card cras"
+# To revert back to CRAS, change "type hw" with "type cras". You do not have to change "card".
 
 pcm.!default { 
     type hw
@@ -57,7 +57,7 @@ ctl.!default {
 #### Test
 Test ALSA controls with `alsamixer`. If you see the controls for your desired hardware device and not CRAS, congrats!
 
-To go back to running audio on ChromeOS CRAS, run 'sudo start cras'. To go back to running audio through CRAS on your chroot, change `card bdwrt5677` to `card cras` in your `~/.asoundrc`
+To go back to running audio on ChromeOS CRAS, run 'sudo start cras'. To go back to running audio through CRAS on your chroot, change `type hw` to `type cras` in your `~/.asoundrc`
 
 ---
 ## JACK to hardware
