@@ -1,4 +1,4 @@
-For most use cases, audio is better set up with CRAS; `ALSA to CRAS` is supported out of the box by crouton, and `JACK to CRAS` can be set up via [these steps](https://github.com/dnschneid/crouton/issues/826#issuecomment-43496827).
+For most use cases, audio works just fine with CRAS; `ALSA to CRAS` is supported out of the box by crouton, and `JACK to CRAS` can be set up via [these steps](https://github.com/dnschneid/crouton/issues/826#issuecomment-43496827).
 
 However, direct access to hardware may be desired for more latency-sensitive audio applications, like DAWs or Supercollider. The following is a guide on setting up ALSA and JACK access to hardware on a crouton chroot.
 
