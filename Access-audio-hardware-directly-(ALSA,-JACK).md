@@ -2,9 +2,6 @@ For most use cases, audio works just fine with CRAS; `ALSA to CRAS` is supported
 
 However, direct access to hardware may be desired for more latency-sensitive audio applications, like DAWs or Supercollider. The following is a guide on setting up ALSA and JACK access to hardware on a crouton chroot.
 
-### Note:
-Tested on a Chromebook Pixel 2015 with an Ubuntu Trusty chroot. Your setup may be different, so modify the following steps appropriately.
-
 ---
 
 ## ALSA to hardware
@@ -23,11 +20,11 @@ slee2 hwaudio video sudo plugdev audio input
 ```
 ### Stop CRAS
 
-Make sure you've stopped CRAS, or else it will hold on to your audio device. In either ChromeOS or your chroot, run `sudo stop cras`. 
+Make sure you've stopped CRAS, or else it will hold on to your audio device. In either ChromeOS or your chroot, run `sudo stop cras`
 
 ### Configure ALSA
 
-On your chroot, run `cat /proc/asound/cards`. 
+On your chroot, run `cat /proc/asound/cards` to see the names of your audio devices.
 
 You should see something like this:
 ```
@@ -37,7 +34,7 @@ You should see something like this:
                       bdw-rt5677
 ```
 
-For the purposes of this tutorial, we want to talk directly to `bdwrt5677`, the internal audio device on the Pixel 2015. Your setup may be different, so replace `bdwrt5677` in the following steps as appropriate.
+For the purposes of this tutorial, we will be wanting to talk directly to `bdwrt5677`, the internal audio device on the Pixel 2015. Your setup may be different, so replace `bdwrt5677` with your device in the following steps as appropriate.
 
 Override your chroot's audio settings (which by default routes to CRAS) by creating the file `~/.asoundrc` with the following contents:
 
