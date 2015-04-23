@@ -27,12 +27,11 @@ Samsung ARM Chromebook and HP printers requiring proprietary plugin, e.g. HP p11
 
 The proprietary plugin from HP for certain printers is a binary file downloaded as part of the hplip installation process. The source code is not available and the binary will not run on ARM processors. This is a known limitation and is well documented at [https://bugs.launchpad.net/hplip/+bug/1152219](https://bugs.launchpad.net/hplip/+bug/1152219)
 
-Plugin files for ARM are now supported in hplip 3.15.4
+** UPDATE ** Plugin files for ARM are now supported in hplip 3.15.4
 
 ** Changed in: hplip
        Status: In Progress => Fix Released
 
---
 You received this bug notification because you are subscribed to the bug
 report.
 [https://bugs.launchpad.net/bugs/1152219](https://bugs.launchpad.net/bugs/1152219)
