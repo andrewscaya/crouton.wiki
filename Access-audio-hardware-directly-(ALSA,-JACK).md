@@ -61,10 +61,19 @@ To go back to running audio on ChromeOS CRAS, run 'sudo start cras'. To go back 
 
 ---
 ## JACK to hardware
+### Install JACK
+JACK1 and JACK2 are almost completely compatible and both are actively maintained. That being said, you can only choose one...
+#### jackd2
+```
+sudo apt-get install jackd2
+```
+I found jack2 to be quite finicky with DBUS issues, so make sure you uncheck `Enable DBUS Interface` in `Qjackctrl -> Setup -> Misc`
+#### jackd1
+```
+sudo apt-get install jackd1
+```
 
-I found jack2 to be quite finicky with DBUS issues, so the following instructions are for jack1:
-
-#### Install JACK
+####
 ```
 sudo apt-get install jackd1
 ```
