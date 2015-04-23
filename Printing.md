@@ -34,6 +34,5 @@ The proprietary plugin from HP for certain printers is a binary file downloaded 
 
 You received this bug notification because you are subscribed to the bug
 report.
-[https://bugs.launchpad.net/bugs/1152219](https://bugs.launchpad.net/bugs/1152219)
 
 An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http://foo2zjs.rkkda.com/)
