@@ -51,6 +51,22 @@ $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
 $ make oldconfig
 ```
 
+> To build the kernel on a Chromebook Pixel 2 with a 3.14 Kernel gcc 4.9 was required.  If you get this error trying to build, this may be the cause:
+
+```
+ gcc: error: unrecognized command line option ‘-fstack-protector-strong’
+```
+
+For an Ubuntu Trusty chroot, the following will upgrade to gcc 4.9:
+
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install g++-4.9
+```
+
+(And you will also have to update the link __/usr/bin/gcc__ to point to __/usr/bin/gcc-4.9__)
+
 ## Building kernel headers and kernel image
 
 Now we can start building kernel_headers and kernel_image. Note that this will take some time.
@@ -58,6 +74,14 @@ Now we can start building kernel_headers and kernel_image. Note that this will t
 ```
 $ make-kpkg --rootcmd fakeroot kernel_image kernel_headers
 ```
+
+> This failed with the following error when building 3.14 kernel:
+
+```
+cannot create /etc/apt/apt.conf.d//01autoremove-kernels.dpkg-new: Permission denied
+```
+
+Which was solved by running the make as __sudo__.
 
 After it is finished without errors you should now see two *.deb files in the directory above kernel. If you followed this guide to the letter it should be your home dir.
 
@@ -144,7 +168,6 @@ $ sudo /sbin/rmmod vboxnetadp
 $ sudo /sbin/rmmod vboxnetflt
 $ sudo /sbin/rmmod vboxdrv
 ```
-
 
 
 
