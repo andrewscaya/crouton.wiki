@@ -82,3 +82,26 @@ EndSection
 ```
 
 These numbers are actually taken from the Xorg log file in /var/log -- no clear to me why the correct numbers don't end up being used.  Not all apps handle this correctly
+
+#### Gnome and Unity Troubleshooting
+Sometimes when running in {gnome,unity}-xiwi, your session may get stuck with a dialog box complaining about the followings
+```
+   Could not apply the stored configuration for monitors
+   none of the selected modes were compatible with the possible modes:
+   Trying modes for CRTC 63
+   CRTC 63: trying mode 1024x768@85Hz with output at 2200x1508@60Hz (pass 0)
+   CRTC 63: trying mode 2048x1536@85Hz with output at 2200x1508@60Hz (pass 0)
+   CRTC 63: trying mode 2048x1536@75Hz with output at 2200x1508@60Hz (pass 0)
+   CRTC 63: trying mode 2048x1536@60Hz with output at 2200x1508@60Hz (pass 0)
+   CRTC 63: trying mode 1920x1440@85Hz with output at 2200x1508@60Hz (pass 0)
+   CRTC 63: trying mode 1920x1440@75Hz with output at 2200x1508@60Hz (pass 0)
+   ... 
+```
+The solution (found here http://ubuntuforums.org/showthread.php?t=1852813) is to simply remove your ~/.config/monitors.xml.
+
+```
+   sudo enter-chroot
+   mv .config/monitgors.xml .config/monitors.xml.bkp
+```
+
+Then restart your session.
