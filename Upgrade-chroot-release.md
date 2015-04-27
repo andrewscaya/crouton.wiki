@@ -15,7 +15,7 @@ See [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 To upgrade to a more recent version of Ubuntu, you can use [Ubuntu's update manager](http://www.ubuntu.com/download/desktop/upgrade), or follow these instructions in a crosh shell:
 * `sudo enter-chroot -n <chroot_name>` (replace `<chroot_name>` by the name of your chroot, e.g. `raring`)
 * `sudo apt-get install update-manager-core python-apt`
-* `do-release-upgrade`
+* `sudo do-release-upgrade`
 
 After the upgrade, it is important to make sure that crouton is updated:
 * `sudo sh -e ~/Downloads/crouton -n <chroot_name> -u`
