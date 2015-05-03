@@ -13,6 +13,7 @@ HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROMEBOXES !*
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs
 ```
  - Then do: `sudo sh ~/Downloads/rw-rootfs`
+ - Make sure you **reboot** to put the 'rootfs' in a read-write state. 
 
 **2.** Then, you have to place one or possibly two custom config scripts in the ```/etc/init``` folder. <br>
 The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
@@ -32,7 +33,7 @@ If you choose *not* to use the external control file '[crouton.init](https://gis
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84/download" | tar -xzO > ~/Downloads/crouton.init
 ```
 
-**4.** Finally, **reboot** to implement the changes and you're good to go...
+**4.** Finally, **reboot** once more to implement the changes and you're good to go...
 
 ----------
 #### ## Additional notes and information
