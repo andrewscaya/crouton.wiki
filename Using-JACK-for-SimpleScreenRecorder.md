@@ -39,6 +39,7 @@ pcm.jack {
     }
 }
 ```
+Now restart your chroot.
 ## Making Sound
 Do `sudo stop cras`
 
