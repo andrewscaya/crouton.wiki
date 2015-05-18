@@ -20,3 +20,7 @@ Then, restart your chroot.
 ## Direct access to the hardware
 
 In some very specific cases (e.g., running advanced audio software where individual outputs is required), you may want to get direct access to the audio hardware. You can do so by adding your chroot user to the `hwaudio` group.
+
+## Alsa device name
+
+To access the *cras* audio system from `amixer` and `alsamixer`, use the *cras* device with `-D cras` as a parameter.
