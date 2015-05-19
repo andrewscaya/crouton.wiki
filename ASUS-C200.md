@@ -5,3 +5,8 @@ The only problem I seemed to have when installing was the software center. I not
 In case it helps other rookies: after a powerwash, I got into developer's mode (15 minutes), then got the crouton extension and downloaded crouton. To install ubunutu, I used 
  sudo sh ~/Downloads/crouton -e -r trusty -t xfce,xfce-desktop,xiwi 
 I was unsure about using the commas for multiple targets, but it seemed to work.
+
+Getting skype to work was a chore; in software manager Edit/Software Sources/Other Software/Add
+deb http://archive.canonical.com/ubuntu trusty partner  
+After that I tried sudo-apt update  -- no sign of skype   and then  sudo-apt upgrade   -- still no sign of skype
+But then I tried to install the command line and it worked.   sudo apt-get install skype
