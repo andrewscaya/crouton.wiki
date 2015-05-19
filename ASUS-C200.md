@@ -19,4 +19,6 @@ then I did the update/add new target: sudo sh ~/Downloads/crouton -u -n trusty -
 
 that took a while (lots of messages saying it was already the latest version), but I did end up being able to do either  sudo startxfce4 -X xiwi or sudo startxfce4 -X xorg
 
+A final point for now: I just stumbled on the advice  "Stay away from the Ubuntu Software manager, and use the command line. See Ubuntu's AptGet/Howto."  I wonder if that means stay away from Ubuntu's Software Center? hmm ...
+
 
