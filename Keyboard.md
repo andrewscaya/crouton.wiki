@@ -33,7 +33,7 @@ Chromium OS key bindings can be inspected by typing Ctrl+Alt+/ (or whatever key 
 
 ### non-US layout
 
-Non-US layout can be setup by typing: `setxkbmap -layout de` (replace `de` by your layout). Some layouts also need to specify a variant, e.g. `setxkbmap -layout ch -variant fr`. This command needs to be run every time the chroot X server is started (you may want to put it in your window manager startup script).
+Non-US layout can be setup by typing: `setxkbmap -layout de` (replace `de` by your layout). Some layouts also need to specify a variant, e.g. `setxkbmap -layout ch -variant fr`. This command needs to be run every time the chroot X server is started (you may want to put it in your window manager startup script or in an `~/.xiwirc` file).
 
 Non-US layouts are compatible with the Chromebook keyboard model, so you still get Search+key bindings.
 
