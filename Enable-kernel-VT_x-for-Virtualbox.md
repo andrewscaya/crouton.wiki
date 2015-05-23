@@ -45,15 +45,15 @@ Partition 6 has priority 0
 $
 ``` 
 
-Let's say our kernel with the highest priority will be kernel A on partition 4; if yours is different then replace the ``$P`` in the next example commands with your specific value.
+Let's say our kernel with the highest priority will be kernel B on partition 4; if yours is different then replace the ``$P`` in the next example commands with your specific value.
 ```
 export P=4 ## partition number of the highest priority kernel
 ```
 
-Save the config of kernel A which is on partition $P:
+Save the config of kernel B which is on partition $P:
 ```
 $ /usr/share/vboot/bin/make_dev_ssd.sh --save_config /tmp/kconfig --partitions $P
-Saving Kernel A config to /tmp/kconfig.4
+Saving Kernel B config to /tmp/kconfig.4
 (Kernels have not been resigned.)
 $
 ```
@@ -62,9 +62,9 @@ The file ``/tmp/kconfig.4`` can be edited to add `disablevmx=off` to enable VT_x
 Once your changes to the kernel config file are complete it can be set on the kernel partition with:
 ```
 $ /usr/share/vboot/bin/make_dev_ssd.sh --set_config /tmp/kconfig --partitions $P
-Kernel A: Replaced config from /tmp/kconfig.4
-Backup of Kernel A is stored in: /mnt/stateful_partition/backups/kernel_A_20150208_223837.bin
-Kernel A: Re-signed with developer keys successfully.
+Kernel B: Replaced config from /tmp/kconfig.4
+Backup of Kernel B is stored in: /mnt/stateful_partition/backups/kernel_A_20150208_223837.bin
+Kernel B: Re-signed with developer keys successfully.
 Successfully re-signed 1 of 1 kernel(s)  on device /dev/sda.
 ```
 
