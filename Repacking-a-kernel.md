@@ -17,7 +17,7 @@ This section provides full instructions about rebuilding a kernel, not just chan
 >vbutil_kernel --verify kernel2 --verbose | tail -1 > vmxoff-config2.txt<br>
 >vbutil_kernel --verify kernel4 --verbose | tail -1 > vmxoff-config4.txt
 
-6.At this point you change the configuration. For example to enable VT_x add 'disablevmx=off' to the config line:
+6.At this point you change the configuration. For example to enable VT_x (see also [[Enable kernel VT_x for Virtualbox]]) add 'disablevmx=off' to the config line:
 >sed -i -e 's/$/ disablevmx=off/' vmxoff-config2.txt<br>
 >sed -i -e 's/$/ disablevmx=off/' vmxoff-config4.txt
 
