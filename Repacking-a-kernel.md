@@ -1,5 +1,3 @@
-Pack/repack a kernel
-====================
 This section provides full instructions about rebuilding a kernel, not just changing the boot options. Thanks to juancferrer.
 
 1.Open a shell on your Chrome OS
