@@ -4,7 +4,7 @@
 2. after a ChromeOS update you will need to do this again
 3. instead of ``/dev/sda``, your Chromebook storage might instead be ``/dev/mmcblk0``, use this accordingly
 
-To fully repack a kernel, see [[Pack/repack a kernel]].
+To fully repack a kernel, see [[Repack a kernel]].
 
 Foreword on kernels
 ===================
