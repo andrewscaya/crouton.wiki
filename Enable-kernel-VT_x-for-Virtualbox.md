@@ -43,7 +43,9 @@ Partition 4 has priority 2
 Partition 2 has priority 1
 Partition 6 has priority 0
 $
-``` 
+```
+
+**NOTE:** if you get GPT_ERROR_INVALID_HEADERS errors then you need to reboot, this is probably your first boot
 
 Let's say our kernel with the highest priority will be kernel B on partition 4; if yours is different then replace the ``$P`` in the next example commands with your specific value.
 ```
