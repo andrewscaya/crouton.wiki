@@ -9,10 +9,11 @@ Some applications may not be able to talk with the CRAS plugin directly. In that
 
 Possible workaround for Civ 5, tested on a C720-3404 with Ubuntu Trusty and XFCE4.
 Modify /etc/pulse/daemon.conf by uncommenting/changing the following lines:
-    default-sample-rate = 48000
-    default-fragments = 5
-    default-fragment-size-msec = 2
-
+```
+default-sample-rate = 48000
+default-fragments = 5
+default-fragment-size-msec = 2
+```
 ## Midi
 
 Some applications (dosbox, musescore, a2jmidi, ...) require access to the sequencer (`/dev/snd/seq`). The simplest fix is to modify `/etc/rc.local` in the chroot, and add this statement:
