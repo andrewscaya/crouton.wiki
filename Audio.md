@@ -7,7 +7,11 @@ If sound doesn't work, [upgrading your chroot](https://github.com/dnschneid/crou
 
 Some applications may not be able to talk with the CRAS plugin directly. In that case, installing `pulseaudio` may help (most DE/WM start it automatically, but you can also start it manually with `pulseaudio --start`).
 
-FIXME: Civ V workaround?
+Possible workaround for Civ 5, tested on a C720-3404 with Ubuntu Trusty and XFCE4.
+Modify /etc/pulse/daemon.conf by uncommenting/changing the following lines:
+    default-sample-rate = 48000
+    default-fragments = 5
+    default-fragment-size-msec = 2
 
 ## Midi
 
