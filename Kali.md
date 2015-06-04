@@ -28,4 +28,4 @@ Or if you have enough space, you can install the Kali metapackage:
 
 `sudo apt-get install kali-linux-full`
 
-If you are having issues, try harder, its the hacker way.  If that doesn't work, use ubuntu.  ;)
+If you are having issues, try harder, it's the hacker way.  If that doesn't work, use ubuntu.  ;)
