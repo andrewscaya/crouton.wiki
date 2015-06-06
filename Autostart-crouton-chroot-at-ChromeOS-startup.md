@@ -62,13 +62,14 @@ You'll note that the last or 4th option is the default since it will start after
 *If you want to start your crouton chroot earlier in the boot/startup process, just remove the remark character '#' in the first column.*  
 *NOTE: use only one startup point, prepend the others with the remark character: #*
 
-There are five parameters that are set by default but can be edited or changed by the external control file 'crouton.init'. These parameters are:
+There are now six parameters that are set by default but can be edited or changed by the external control file 'crouton.init'. These parameters are:
 ```
  1) DELAY=10  
  2) CHROOT=precise  
  3) START_DE=startxfce4 
- 4) XMETHOD=default  
- 5) RUN_STATE=y 
+ 4) CHROOT_APP=none
+ 5) XMETHOD=default  
+ 6) RUN_STATE=y 
 ```
 ----------
 
@@ -77,8 +78,9 @@ The optional '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3
  1) DELAY - in seconds, default is '30'
  2) CHROOT - installed chroot name, default is 'trusty'
  3) START_DE - crouton start* script, default is 'startkde' 
- 4) XMETHOD - Override the default XMETHOD, default is 'xiwi'
- 4) RUN_STATE - use 'n' for No, default is 'y' for Yes
+ 4) CHROOT_APP - enter desired chroot application to run  
+ 5) XMETHOD - Override the default XMETHOD, default is 'xiwi'
+ 6) RUN_STATE - use 'n' for No, default is 'y' for Yes
 ```
 Note that these values are slightly different than those found in the 'crouton.conf' file, I've adjusted them for my use but they can be edited to suit your needs.
 
