@@ -45,7 +45,7 @@ sudo cp ~/Downloads/crouton.conf /etc/init/
 ####**Step 3.** 
 Next, you can place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ```~/Downloads``` folder or the chroot parent folder ( `/usr/local/` by default ) for external control.  
 If, for some reason, you choose *not* to use the external control file '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)', then you may need to edit the CHROOT, START_DE, and possibly other variables in `/etc/init/crouton.conf` but this method is for *powerusers* only ;) and is *not* recommended.
- - To obtain the file `crouton.init`, in a cros shell (crosh) do:
+ - You can roll your own or, for one with lots of examples, you can obtain the file `crouton.init`, in a cros shell (crosh) do:
 ```
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84/download" | tar -xzO > ~/Downloads/crouton.init
 ```
