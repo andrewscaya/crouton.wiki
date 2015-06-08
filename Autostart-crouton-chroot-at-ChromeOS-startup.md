@@ -4,22 +4,27 @@
 #### **Step 1.** 
 You first need to make the root file system read-writable by **REMOVING** 'rootfs verification' *and* **rebooting**. <br>
 Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
- - *PLEASE USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK,  
+ - *USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK,  
 IT USES 'make_dev_ssd.sh' WHICH HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROMEBOXES !*
- - *NOTE*: This script will now **unset** (=0) 'dev_boot_signed_only' **if** it is found to be set (=1) to ensure booting an unverified rootfs.  
-This is less secure in that unsigned boot code can now run, you can set it back once you know your system will boot with a read-writable rootfs. To do that, use: `sudo crossystem dev_boot_signed_only=1`
+ - *NOTE*: 'rw-rootfs' will now **unset** (=0) 'dev_boot_signed_only' **if** it is found to be set (=1) to ensure booting an unverified rootfs.  
+This is less secure in that unsigned boot code can now run, you can set it back once you know your system will boot with a read-writable rootfs.  
+To do that, use: `sudo crossystem dev_boot_signed_only=1`
  - To obtain the file `rw-rootfs`, in a cros shell (crosh) do: 
 ```
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/6690677/download" | tar -xzO > ~/Downloads/rw-rootfs
 ```
- - Then, to run it, in a cros shell (crosh) do: `sudo sh ~/Downloads/rw-rootfs`
+ - Then, to run it, in a cros shell (crosh) do:  
+```
+sudo sh ~/Downloads/rw-rootfs
+```
+and follow the prompts.
  - Now, make sure you **reboot** to put 'rootfs' in a read-write state. 
   
 [ If you prefer *not* to use `rw-rootfs`, you can run `/usr/share/vboot/bin/make_dev_ssd.sh` directly but this is recommended for *powerusers* ;) only ]
   
 ####**Step 2.** 
 Then, you have to place one or possibly two custom config scripts in the ```/etc/init``` folder. <br>
-The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup. <br>
+The first script, '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)', is the one that will kick-off a crouton chroot without having to open a shell manually at ChromeOS startup (ta-da!). <br>
 The second script, '[mnt-crouton.conf](https://gist.github.com/DennisLfromGA/11072037)', is only needed if you are using @drinkcat's 'separate-partition branch' to mount the CROUTON partition at ```/var/crouton```.
  - To obtain the file `crouton.conf`, in a cros shell (crosh) do:
 ```
@@ -39,7 +44,7 @@ sudo cp ~/Downloads/crouton.conf /etc/init/
   
 ####**Step 3.** 
 Next, you can place a file named '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' in your ```~/Downloads``` folder or the chroot parent folder ( `/usr/local/` by default ) for external control.  
-If, for some reason, you choose *not* to use the external control file '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)', then you may need to edit the CHROOT and START_DE variables in `/etc/init/crouton.conf` but this method is for *powerusers* only ;) and is *not* recommended.
+If, for some reason, you choose *not* to use the external control file '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)', then you may need to edit the CHROOT, START_DE, and possibly other variables in `/etc/init/crouton.conf` but this method is for *powerusers* only ;) and is *not* recommended.
  - To obtain the file `crouton.init`, in a cros shell (crosh) do:
 ```
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84/download" | tar -xzO > ~/Downloads/crouton.init
@@ -85,7 +90,8 @@ NOTE: *Use only one startup point, always prepend the others with the remark cha
 Modifying this file to start at one of the three startup points, other than the last/default startup point, is the only change that *may* need to be made to this file. The other options will be set in the `crouton.init` file.
   
 ####**Note 2.**
-There are now six parameters that are set by default ( in 'crouton.conf' ) but can be edited and changed by the external control file 'crouton.init'. These parameters are:
+There are now six parameters that are set by default ( in 'crouton.conf' ) but can be edited and changed by the external control file 'crouton.init'.  
+These parameters are:
 ```
  1) DELAY=10  
  2) CHROOT=precise  
@@ -95,7 +101,8 @@ There are now six parameters that are set by default ( in 'crouton.conf' ) but c
  6) RUN_STATE=y 
 ```
 
-The '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' file, placed either in the ```~/Downloads``` folder or the chroot's parent folder, allows you to adjust the same six variables without changing the above mentioned config file each time. The parameters are:
+The '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)' file, placed either in the ```~/Downloads``` folder or the chroot's parent folder, allows you to adjust the same six variables without changing the above mentioned config file each time.  
+The parameters are:
 ```
  1) DELAY - in seconds, default is '30'
  2) CHROOT - installed chroot name, default is 'trusty'
@@ -105,7 +112,7 @@ The '[crouton.init](https://gist.github.com/DennisLfromGA/aa1c92ebe77c3df4ca84)'
  6) RUN_STATE - use 'n' for No, default is 'y' for Yes
 ```
 Note that the above values in the downloaded 'crouton.init' file are different than those found in the 'crouton.conf' file, they are adjusted for one specific scenario but they can be edited to suit your needs.  
-Also, *please* note that the downloaded 'crouton.init' file contains many examples for many different scenarios but only the lines that are **not** prefixed by a # (comment) will be used/read.
+Also, *please* note that the downloaded 'crouton.init' file contains many examples for many different scenarios but only the lines that are **not** prefixed by a '#' (comment) will be used/read.
 
 Please make sure you adhere to the format currently used in the 'crouton.init' file, comments are okay but the variables have to start in the first column.
 
