@@ -82,7 +82,7 @@ The '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)' file, instal
                                #     + can use any XMETHOD: 'xiwi','xorg' or 'xephyr'
                                #     + ensures user ~/Downloads is available
 ```
-You'll note that the last or 4th option is not prefixed with a '#' and is the default since it will start after you're logged in so that you can use your ```~/Downloads``` folder in both your chroot and in ChromeOS like you normally would in crouton, it also allows you to use any XMETHOD: 'xiwi', 'xorg' or 'xephyr'.
+You'll note that the last or 4th option is not prefixed with a '#' and is the default since it will start after you're logged in so that you can use your ```~/Downloads``` folder in both your chroot and in ChromeOS like you normally would in crouton, it also allows you to use any *installed* XMETHOD: 'xiwi', 'xorg' or 'xephyr'.
 
  - If you want to start your crouton chroot earlier in the boot/startup/login process, just remove the remark character '#' in the first column of the option you want to use, then be sure to prepend it in the option you no longer want.    
 NOTE: *Use only one startup point, always prepend the others with the remark character: #*
