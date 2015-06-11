@@ -45,7 +45,7 @@ Once the backup of your chroot has completed, it is placed in your ~/Downloads f
 
 Keep in mind that in most cases, your ~/Downloads directory is accessible from your chroot's /home/username/Downloads directory, in addition and is also likely shared with Chromium OS's Downloads folder. So it is very likely while using your chroot, or Chromium OS, that you may have some important user content in this directory, and it is NOT backed up during a regular chroot backup. Don't forget to back this special shared directory separately.
 
-After backing up your chroot, save the compressted tar file of the chroot to a safe off-line USB device, network storage, or cloud storage, as well as the contents of your ~/Downloads folder. You may wish to make a USB restore image file as well, so if you need to revert to the exact system, chroot, and ~/Downloads data state of your backup, you will be able to in the future.
+After backing up your chroot, save the compressed tar file of the chroot to a safe off-line USB device, network storage, or cloud storage, as well as the contents of your ~/Downloads folder. You may wish to make a USB restore image file as well, so if you need to revert to the exact system, chroot, and ~/Downloads data state of your backup, you will be able to in the future.
 
 In the likely event that you run out of drive space on your Chromebook, you can change the source and destination tarball using -f. Use `sudo edit-chroot -f /path/to/folder -b nameofchroot` and then reconcile and restore your backed up ~/Downloads folder.
 
