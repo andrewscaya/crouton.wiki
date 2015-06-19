@@ -134,6 +134,9 @@ If your window manager or applications do not require Alt+Click for any other pu
 ; Map on Release so that it does not appear both buttons are pressed
 (xbindkey '(release alt "b:1") "xdotool click --clearmodifiers 2")
 ```
+
+Make sure `xdotool` is installed in your chroot (e.g. by running `sudo apt-get install xdotool`).
+
 ### Put middle button in bottom left corner of pad
 
 "synclient" shows the current trackpad settings. At the bottom will be something like:
