@@ -137,6 +137,8 @@ If your window manager or applications do not require Alt+Click for any other pu
 
 Make sure `xdotool` is installed in your chroot (e.g. by running `sudo apt-get install xdotool`).
 
+See [this post](http://lourot.com/articles/crouton-emacs-middle-click) to make it work in emacs.
+
 ### Put middle button in bottom left corner of pad
 
 "synclient" shows the current trackpad settings. At the bottom will be something like:
