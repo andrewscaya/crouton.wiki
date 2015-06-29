@@ -202,13 +202,13 @@ To do this, install the following:
 
 Then create a .xkeybinds file in your home dir and put this inside it:
 
-`#Delete`
-`"xvkbd -xsendevent -text '\[Delete]'"`
-    `m:0x40 + c:22`
-    `Mod4 + BackSpace `
-
-`#`
-`# End of xbindkeys configuration`
+    #Delete
+    "xvkbd -xsendevent -text '\[Delete]'"
+    m:0x40 + c:22
+    Mod4 + BackSpace
+    
+    #
+    # End of xbindkeys configuration
 
 This turns Search+Backspace into a delete key.
 
