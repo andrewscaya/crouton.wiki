@@ -37,9 +37,9 @@ Next configure rxvt (a new terminal app) - you do this by adding a .Xdefaults fi
 `URxvt*scrollBar: false`
 `URxvt.saveLines: 32767`
 `URxvt*termName: rxvt`
-
+`
 `!! drop in Solarized colorscheme for Xresources/Xdefaults`
-
+`
 `!!SOLARIZED HEX     16/8 TERMCOL  XTERM/HEX   L*A*B      RGB         HSB`
 `!!--------- ------- ---- -------  ----------- ---------- ----------- -----------`
 `!!base03    #002b36  8/4 brblack  234 #1c1c1c 15 -12 -12   0  43  54 193 100  21`
@@ -58,7 +58,7 @@ Next configure rxvt (a new terminal app) - you do this by adding a .Xdefaults fi
 `!!blue      #268bd2  4/4 blue      33 #0087ff 55 -10 -45  38 139 210 205  82  82`
 `!!cyan      #2aa198  6/6 cyan      37 #00afaf 60 -35 -05  42 161 152 175  74  63`
 `!!green     #859900  2/2 green     64 #5f8700 60 -20  65 133 153   0  68 100  60`
-
+`
 `#define S_base03        #002b36`
 `#define S_base02        #073642`
 `#define S_base01        #586e75`
@@ -75,41 +75,41 @@ Next configure rxvt (a new terminal app) - you do this by adding a .Xdefaults fi
 `#define S_blue          #268bd2`
 `#define S_cyan          #2aa198`
 `#define S_green         #859900`
-
+`
 `*background:            #002b36`
 `*foreground:            #657b83`
 `*cursorColor:           #93a1a1`
 `*pointerColorBackground:#586e75`
 `*pointerColorForeground:#93a1a1`
-
+`
 `!! black dark/light`
 `*color0:                #839496`
 `*color8:                #002b36`
-
+`
 `!! red dark/light`
 `*color1:                #dc71c4`
 `*color9:                #cb4b16`
-
+`
 `!! green dark/light`
 `*color2:                #859900`
 `*color10:               #586e75`
-
+`
 `!! yellow dark/light`
 `*color3:                #b58900`
 `*color11:               #657b83`
-
+`
 `!! blue dark/light`
 `*color4:                #268bd2`
 `*color12:               #839496`
-
+`
 `!! magenta dark/light`
 `*color5:                #d33682`
 `*color13:               #6c71c4`
-
+`
 `!! cyan dark/light`
 `*color6:                #2aa198`
 `*color14:               #93a1a1`
-
+`
 `!! white dark/light`
 `*color7:                #eee8d5`
 `*color15:               #fdf6e3`
