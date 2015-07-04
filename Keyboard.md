@@ -57,6 +57,8 @@ You can figure out keycodes for all keys by looking at the output of `xev`. But 
 
 `xmodmap` modifications are lost when you restart the X server, so you should put these in a script that is sourced at session startup. The easiest is to put these commands in a custom shell script, and add the script to the auto-start list of your DE (e.g., instructions for [XFCE](https://wiki.archlinux.org/index.php/xfce#Custom_Startup_Applications))
 
+Alternatively see [this post](http://lourot.com/articles/crouton-caps-lock) to simply make the Search key behave as a normal Caps Lock key.
+
 #### Swap Left Control and Search key
 
 Swapping left control with the Search key requires an extra step, as the modifier table also needs to be modified:
