@@ -101,7 +101,7 @@ The solution (found here http://ubuntuforums.org/showthread.php?t=1852813) is to
 
 ```
    sudo enter-chroot
-   mv .config/monitgors.xml .config/monitors.xml.bkp
+   mv .config/monitors.xml .config/monitors.xml.bkp
 ```
 
 Then restart your session.
