@@ -18,7 +18,7 @@ My first worry was that the drive was making the right kind of noises when plugg
 
 I knew, from another website, (thanks!) that I had to change the permissions from 660 to 664, and now I was able to play CDs with VLC and view the tracks, with the information from the CDDB database, in Asunder.
 
-*(At this stage, I think I would have been able to view DVDs using VLC as well.)*
+*(At this stage already, I think, I would have been able to view DVDs using VLC as well but I didn't try it.)*
 
 BUT nothing happened when I clicked on "Rip" in Asunder. After another LONG time I realised that I had to run Asunder as root: when I did, the program created the mp3 files in the folder that I had chosen /home/myname/Music.
 
@@ -39,4 +39,4 @@ and made this file executable. Then in the menu I edited the command to start As
 
     gksudo /path/to/asunder.sh
 
-So now, I just plug my CD/DVD reader/writer into two USB ports, load the CD I want to rip and select Asunder from the menu.
+*So now, I just plug my CD/DVD reader/writer into two USB ports, load the CD I want to rip and select Asunder from the menu. (Having changed the permissions of /dev/sr0 I can of course also watch DVDs.)*
