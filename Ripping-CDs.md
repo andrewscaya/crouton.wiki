@@ -23,7 +23,7 @@ I knew, from another website, (thanks!) that I had to change the permissions fro
 BUT nothing happened when I clicked on "Rip" in Asunder. After another LONG time I realised that I had to run Asunder as root: when I did, the program created the mp3 files in the folder that I had chosen /home/myname/Music.
 
 (I had had the same issue with simple-scan: the program starts up, but I have run it as root for the scanning to happen. So the command in the menu is now:
-  gksudo simple-scan-
+    gksudo simple-scan
 )
 
 BUT when I wanted to delete my trial files, I noticed that they had been created by the user root, so I had to change their permissions before being able to move or rename them.
