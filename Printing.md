@@ -89,7 +89,7 @@ To run the Google Cloud Connector again in the future, enter-chroot and run `con
 
 ### Python cloudprint
 
-Install cloudprint
+Install [cloudprint](https://github.com/armooo/cloudprint)
 
     sudo apt-get install python-pip python-dev
     sudo pip install cloudprint[daemon]
