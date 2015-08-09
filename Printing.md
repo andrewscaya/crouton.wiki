@@ -1,4 +1,4 @@
-# Printing from Crouton
+## Printing from Crouton
 
 You want to print from your crouton? 
 
@@ -43,7 +43,9 @@ An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http
 
 The instruction above allows you to print from your crouton. But what if you want to print from your Chrome OS? Chrome OS allows printing only through Google Cloud Print, which is fine if you have a Google Cloud Print compatible printers, or a Windows or Mac machine to host the classic (non Google Cloud compatible) printers. Chance are if you reach this page, you don't. 
 
-So here are two ways this can be done and you can select either one:
+If you have HP printers try installing [HP Print for Chrome](https://chrome.google.com/webstore/detail/hp-print-for-chrome/cjanmonomjogheabiocdamfpknlpdehm?hl=en-US) which should allows you to print to classic HP printers.  
+
+If you have some other brands or the above extension didn't work, here are two other ways you can print from Chrome to classic printers:
 
 1. Google CUPS connector. The official way provided by Google to link Google Cloud Print account to CUPS. That way, all your local printers listed in CUPS will be made available in your Google Cloud Print and you can select those printers when printing through Chrome. 
 2. Python cloudprint. Unofficial script that allows you get the same result, easier to setup, less advanced functionalities (e.g. can't automatically share the printers to other google accounts -- relevant in organizations).
