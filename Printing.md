@@ -1,3 +1,5 @@
+# Printing from Crouton
+
 You want to print from your crouton? 
 
 1. Install cups and related packages:
