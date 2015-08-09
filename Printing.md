@@ -36,3 +36,71 @@ You received this bug notification because you are subscribed to the bug
 report.
 
 An alternative printer driver is available from [http://foo2zjs.rkkda.com/](http://foo2zjs.rkkda.com/)
+
+## Printing from Chrome OS
+
+The instruction above allows you to print from your crouton. But what if you want to print from your Chrome OS? Chrome OS allows printing only through Google Cloud Print, which is fine if you have a Google Cloud Print compatible printers, or a Windows or Mac machine to host the classic (non Google Cloud compatible) printers. Chance are if you reach this page, you don't. 
+
+So here are two ways this can be done and you can select either one:
+
+1. Google CUPS connector. The official way provided by Google to link Google Cloud Print account to CUPS. That way, all your local printers listed in CUPS will be made available in your Google Cloud Print and you can select those printers when printing through Chrome. 
+2. Python cloudprint. Unofficial script that allows you get the same result, easier to setup, less advanced functionalities (e.g. can't automatically share the printers to other google accounts -- relevant in organizations).
+
+Note that both assumed that you already setup printer(s) at CUPS on previous instructions and can successfully do a print job, and set CUPS to run automatically in `/etc/rc.local`. If you haven't done this please go back to the beginning of this page and run them through. 
+
+### Google CUPS connector
+
+Follow the installation setup at https://github.com/google/cups-connector, or here is a tested instruction for ARM-based Chromebooks (tested in trusty) that you can follow quickly.
+
+Compile Go v1.4+. Google CUPS connector was written in Go and requires at least Go v1.4. Ubuntu repository only has binary up to v1.2, so you need to compile Go 1.4:
+
+    sudo apt-get install git curl binutils bison gcc make
+    bash < <(curl -s -S -L https://raw.githubusercontent.com/moovweb/gvm/master/binscripts/gvm-installer)
+    source /home/$USER/.gvm/scripts/gvm
+    gvm install go1.4
+    gvm use go1.4 --default
+
+Compile Google CUPS Connector codes
+
+    sudo apt-get install build-essential libcups2-dev libsnmp-dev
+    go get github.com/google/cups-connector/connector
+    go get github.com/google/cups-connector/connector-init
+    go get github.com/google/cups-connector/connector-monitor
+    go get github.com/google/cups-connector/connector-util
+    cd ~
+
+Generate configuration file
+    
+    connector-init -retain-user-oauth-token="false" -socket-filename="/tmp/cups-connector-monitor.sock" -proxy-name="Crouton-Proxy-1"
+
+Open the URL on chrome and press accept to give Google CUPS Connector access to your Google Cloud Print account. Copy the resulting code, paste to crouton shell, then press enter.
+
+Test the service
+
+    connector
+
+Open https://www.google.com/cloudprint#printers check that your CUPS printer(s) are listed. Done!
+
+To run the Google Cloud Connector again in the future, enter-chroot and run `connector` from your home directory.
+
+### Python cloudprint
+
+Install cloudprint
+
+    sudo apt-get install python-pip python-dev
+    sudo pip install cloudprint[daemon]
+
+If your Python is less than v2.7.9 (most likely), update the SSL library:
+
+    sudo apt-get install libffi-dev libssl-dev
+    sudo pip install pyopenssl ndg-httpsclient pyasn1
+
+Generate configuration file
+
+    cloudprint
+
+Open the short URL on Chrome and press Finish printer registration, click manage printer, check that your printer(s) are listed. Done!
+
+To run the cloudprint again in the future, enter-chroot and run `cloudprint -d` from your home directory.
+
+ 
