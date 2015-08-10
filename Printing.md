@@ -47,14 +47,14 @@ If you have HP printers try installing [HP Print for Chrome](https://chrome.goog
 
 If you have some other brands or the above extension didn't work, here are two other ways you can print from Chrome to classic printers:
 
-1. Google CUPS connector. The official way provided by Google to link Google Cloud Print account to CUPS. That way, all your local printers listed in CUPS will be made available in your Google Cloud Print and you can select those printers when printing through Chrome. 
-2. Python cloudprint. Unofficial script that allows you get the same result, easier to setup, less advanced functionalities (e.g. can't automatically share the printers to other google accounts -- relevant in organizations).
+1. [Google CUPS connector](https://github.com/google/cups-connector). The official way provided by Google to link Google Cloud Print account to CUPS. That way, all your local printers listed in CUPS will be made available in your Google Cloud Print and you can select those printers when printing through Chrome. 
+2. Python [cloudprint](https://github.com/armooo/cloudprint). Unofficial script that allows you get the same result, easier to setup, less advanced functionalities (e.g. can't automatically share the printers to other google accounts -- relevant in organizations).
 
-Note that both assumed that you already setup printer(s) at CUPS on previous instructions and can successfully do a print job, and set CUPS to run automatically in `/etc/rc.local`. If you haven't done this please go back to the beginning of this page and run them through. 
+Note that both assumed you already setup printer(s) in CUPS at localhost on previous instructions and can successfully do a print job, and set CUPS to run automatically in `/etc/rc.local`. If you haven't done this please go back to the beginning of this page and run them through. 
 
 ### Google CUPS connector
 
-Follow the installation setup at https://github.com/google/cups-connector, or here is a tested instruction for ARM-based Chromebooks (tested in trusty) that you can follow quickly.
+Follow the installation setup at https://github.com/google/cups-connector, or here is a tested instruction for ARM-based Chromebooks (tried in trusty) that you can follow fairly quickly.
 
 Compile Go v1.4+. Google CUPS connector was written in Go and requires at least Go v1.4. Ubuntu repository only has binary up to v1.2, so you need to compile Go 1.4:
 
@@ -71,10 +71,10 @@ Compile Google CUPS Connector codes
     go get github.com/google/cups-connector/connector-init
     go get github.com/google/cups-connector/connector-monitor
     go get github.com/google/cups-connector/connector-util
-    cd ~
 
 Generate configuration file
     
+    cd ~
     connector-init -retain-user-oauth-token="false" -socket-filename="/tmp/cups-connector-monitor.sock" -proxy-name="Crouton-Proxy-1"
 
 Open the URL on chrome and press accept to give Google CUPS Connector access to your Google Cloud Print account. Copy the resulting code, paste to crouton shell, then press enter.
