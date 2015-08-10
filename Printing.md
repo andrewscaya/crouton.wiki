@@ -4,7 +4,8 @@ You want to print from your crouton?
 
 1. Install cups and related packages:
 `sudo apt-get install cups system-config-printer-gnome`
-<br/>_To get a working `lpr` command, also install `cups-bsd`. You'll also want to install `hplip` if you're using an HP printer. Get the latest hplip package and make from [http://hplipopensource.com/](http://hplipopensource.com/). There maybe other packages necessary for other printers, please add them here._
+<br/>To get a working `lpr` command, also install `cups-bsd`. You'll also want to install `hplip` if you're using an HP printer. Get the latest hplip package and make from [http://hplipopensource.com/](http://hplipopensource.com/). There maybe other packages necessary for other printers, please add them here.
+<br/>If you want only browser-based cups admin, leave out `system-config-printer-gnome`.
 
 2. Add yourself to the lpadmin group:
 `sudo adduser <username> lpadmin`
@@ -17,7 +18,7 @@ You want to print from your crouton?
 
 5. Log out of your crouton and back in. 
 
-6. Add or configure printers using either system-config-printer-gnome, or using the CUPS web interface -- open a browser window and type http://localhost:631.
+6. Add or configure printers using either system-config-printer-gnome, or using the CUPS web interface -- open a browser window and type [http://localhost:631](http://localhost:631). When managing printer, if you can't get pass the authentication, check that you have add the user to lpadmin group as described previously, and check that only one /usr/sbin/cupsd is running at the same time.  
 
 _This has been tested on a shared network printer.  It also works for directly connected printers, including an ML-1740._
 
