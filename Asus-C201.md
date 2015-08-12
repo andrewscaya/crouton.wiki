@@ -5,12 +5,8 @@ Being an ARM-based machine, it is prone to significantly more hurdles than its I
 Additionally, this can be used as a jumping off point for improvements to the support coverage on ARM based machines.
 
 
-#x11 doesn't find any screens
-tested with Asus C201 - 4gb
-Some please edit and fix the description for me. I'm not good at writing.
-
-The only thing that has worked for me to fix the "No screens found" with x11 is to run the following command:
-
+#x11 Does not find any screens/fbdev not found
+If running C201 you must run the following commands before running 'enter-chroot'
 `sudo enter-chroot`
 
 `sudo rm /dev/dri/card0`
