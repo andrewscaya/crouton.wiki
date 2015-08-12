@@ -19,6 +19,6 @@ The only thing that has worked for me to fix the "No screens found" with x11 is 
 
 
 
-I now have debian jessie up and running. With no tabs open except crosh when Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
+I now have debian jessie up and running with no tabs open except crosh. When Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
 # Target compatibility
 todo
