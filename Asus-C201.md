@@ -6,6 +6,7 @@ Additionally, this can be used as a jumping off point for improvements to the su
 
 
 #x11 doesn't find any screens
+tested with Asus C201 - 4gb
 The only thing that has worked for me to fix the "No screens found" with x11 is to run the following command:
 
 `sudo enter-chroot`
