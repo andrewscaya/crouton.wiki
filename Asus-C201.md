@@ -6,7 +6,7 @@ Additionally, this can be used as a jumping off point for improvements to the su
 
 
 #x11 Does not find any screens/fbdev not found
-If running C201 you must run the following commands before running 'enter-chroot'<br>
+If running C201 you must run the following commands before running 'enter-chroot startxfce4'<br>
 `sudo enter-chroot`<br>
 `sudo rm /dev/dri/card0`<br>
 `sudo mv /dev/dri/card1 /dev/dri/card0`
