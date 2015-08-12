@@ -17,5 +17,8 @@ The only thing that has worked for me to fix the "No screens found" with x11 is 
 
 `sudo mv /dev/dri/card1 /dev/dri/card0`
 
+
+
+I now have debian jessie up and running. With no tabs open except crosh when Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
 # Target compatibility
 todo
