@@ -4,5 +4,11 @@ Being an ARM-based machine, it is prone to significantly more hurdles than its I
 
 Additionally, this can be used as a jumping off point for improvements to the support coverage on ARM based machines.
 
+
+#x11 doesn't find any screens
+The only thing that has worked for me to fix the "No screens found" with x11 is to run the following command:
+`sudo enter-chroot`
+`sudo rm /dev/dri/card0`
+`sudo mv /dev/dri/card1 /dev/dri/card0`
 # Target compatibility
 todo
