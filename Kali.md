@@ -10,6 +10,10 @@ Enter the following command:
 
 `sudo sh -e ~/Downloads/crouton -r kali -t xfce`
 
+To install the newest release, enter this:
+
+`sudo sh -e ~/Downloads/crouton -r sana -t xfce`
+
 xfce is the preferred desktop, use others at your own risk.
 
 To enter your Kali chroot type the following:
@@ -24,7 +28,7 @@ No tools are installed by default to save space.  You can easily install anythin
 
 `sudo apt-get install nikto`
 
-Or if you have enough space, you can install the Kali metapackage:
+If you have enough space, you can install the Kali metapackage:
 
 `sudo apt-get install kali-linux-full`
 
