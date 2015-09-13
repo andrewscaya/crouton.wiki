@@ -25,7 +25,8 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
  10. Close the window.
  11. Get a HiDPI Window Manager theme (https://github.com/mntmn/xfce4-hidpi-theme)
  12. Extract in /usr/share/themes/
- 13. Enable it: Applications > Settings > Window Manager
+ 13. Enable it: Applications > Settings > Window Manager .
+ 14. Switch the GTK style: Applications > Settings > Appearance > Style .
 
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
