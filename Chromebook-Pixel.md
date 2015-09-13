@@ -23,6 +23,9 @@ Support for dpi changes are quite spotty... but this way you get to keep text sh
  8. Right-click the desktop and choose Applications > Settings > Panel.
  9. Use the slider to increase the size of the panel.  Recommended for ease of touch: 72.
  10. Close the window.
+ 11. Get a HiDPI Window Manager theme (https://github.com/mntmn/xfce4-hidpi-theme)
+ 12. Extract in /usr/share/themes/
+ 13. Enable it: Applications > Settings > Window Manager
 
 This should give you an interface normal humans are capable of working with. If you have any more tips, please share them!
 
