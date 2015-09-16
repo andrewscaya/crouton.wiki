@@ -1,6 +1,7 @@
 ### Learn to talk to Crouton
 
-* List **targets** (``-t``): ``sh ~/Downloads/crouton -t help``  or `sh ~/Downloads/crouton -t list`
+* List **targets** (``-t``): ``sh ~/Downloads/crouton -t help``  
+or `sh ~/Downloads/crouton -t list`
 * List supported Linux **releases** (``-r``): ``sh ~/Downloads/crouton -r list``  
 * List all installed **chroot names** (``-a``): ``sudo edit-chroot -a``  
 * List all installed **chroot names with croutonversion** (``-al``): ``sudo edit-chroot -al``  
