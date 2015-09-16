@@ -24,7 +24,7 @@ or start with:
 
  `sudo startxfce4 -n nameofchroot `
 
-Where name of chroot is what you named it. (release name by default)
+Where nameofchroot is what you named it. (release name by default)
 
 No tools are installed by default to save space.  You can easily install anything you need.  Here are some examples:
 
