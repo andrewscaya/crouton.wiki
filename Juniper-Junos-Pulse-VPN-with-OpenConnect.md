@@ -7,6 +7,7 @@ The required programs to use OpenConnect with a Juniper VPN are
 * `juniper-vpn-py` to handle the Junos web interface and optional 2-Factor Auth
 
 Since the Junos Pulse support in OpenConnect is experimental, we will need to build from source.
+
 Step 1: Setup Prerequisites (Including packages for juinper-vpn-py & ifconfig)
 ````
 sudo apt-get install vpnc
@@ -30,6 +31,16 @@ cd juniper-vpn-py
 sed -i '/ssl._create_default_https_context = ssl._create_unverified_context/d' ./juniper-vpn.py
 sed -i '/ssl._create_default_https_context = ssl._create_unverified_context/d' ./tncc.py
 ````
+Step 4: Add support for resolvconf to /etc/rc.local for automatic DNS update.
+See https://github.com/dnschneid/crouton/wiki/VPNC#update-dns
+````
+mkdir -p /run/resolvconf/interface
+cp /etc/resolv.conf /run/resolvconf/resolv.conf
+mv /etc/resolv.conf /run/resolvconf/interface/mlan0
+ln -s /run/resolvconf/resolv.conf /etc/resolv.conf
+resolvconf --enable-updates
+````
+
 Okay, you should be ready to rock. If you've encountered errors - please update this wiki with any fixes.
 
 To simplify the VPN connection process you can use a script like the below. Sometimes, the tunnel is not created on the first try. Just escape the script with `Ctrl-C` if there are errors, and rerun it.
