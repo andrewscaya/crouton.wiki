@@ -45,7 +45,7 @@ Okay, you should be ready to rock. If you've encountered errors - please update 
 
 To simplify the VPN connection process you can use a script like the below. Sometimes, the tunnel is not created on the first try. Just escape the script with `Ctrl-C` if there are errors, and rerun it.
 ````
-#/bin/bash
+#!/bin/bash
 
 #Create Tunnel
 if (ip tuntap add dev tun0 mode tun)
