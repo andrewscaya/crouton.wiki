@@ -47,16 +47,25 @@ To simplify the VPN connection process you can use a script like the below. Some
 ````
 #!/bin/bash
 
-#Create Tunnel
 if (ip tuntap add dev tun0 mode tun)
 then
-  echo "Tun Created Successfully"
+  echo "New tun Created Successfully"
+  sleep 4
 else
-  echo "Tun Existed, Cleaning up"
+  echo "Old tun Exists, Need to Cleanup"
   ifconfig tun0 down
   ip tuntap del dev tun0 mode tun
+  sleep 4
   ip tuntap add dev tun0 mode tun
-  ifconfig tun0 up
+  sleep 4
+fi
+
+if(ifconfig tun0 up)
+then
+  echo "Interface tun0 is up"
+else
+  echo "Something went wrong, exiting..."
+  exit;
 fi
 
 export LD_LIBRARY_PATH="/usr/local/lib"
