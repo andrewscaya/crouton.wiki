@@ -6,7 +6,9 @@ Sincerely,
 
 Daniel@aeoluslaude.com
 
-### NOTICE: Audio is all over the place with recent changes to the Chrome Stable channel - the Beta channel seems to be working better, but there are still many issues being ironed out.
+###
+Older thread
+###
 
 David Schneider suggested:  If cras adds too much latency then be sure to add yourself to the hwaudio group, stop cras, and change the default alsa pcm to hw0.
 
