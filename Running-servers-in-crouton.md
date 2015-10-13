@@ -11,6 +11,8 @@ This will start the server when the chroot is started, not when ChromeOS is boot
 # OpenSSH Server
 Add the following to /etc/rc.local to enable ssh into your chroot. Tested in Ubuntu 13.10. Previously /etc/init.d/ssh start was all that was needed. Works well with [Secure Shell](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo) Chrome app.
 
+On Jessie and Sid only the iptables rule is needed. `sudo system ssh start` will work to start the server.
+
 ```
 mkdir -p -m0755 /var/run/sshd
 /usr/sbin/sshd
