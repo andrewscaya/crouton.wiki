@@ -3,3 +3,16 @@ The Asus C201 is a new, inexpensive, ARM-based chromebook that clocks in at one 
 Being an ARM-based machine, it is prone to significantly more hurdles than its Intel-driven counterparts.  This article is meant to be a repository for out-of-the-box distribution/target combination testing, to give potential buyers an idea of which environments will work and which ones will not.
 
 Additionally, this can be used as a jumping off point for improvements to the support coverage on ARM based machines.
+
+
+#x11 Does not find any screens/fbdev not found
+If running C201 you must run the following commands before running 'enter-chroot startxfce4'<br>
+`sudo enter-chroot`<br>
+`sudo rm /dev/dri/card0`<br>
+`sudo mv /dev/dri/card1 /dev/dri/card0`
+
+
+
+I now have debian jessie up and running with no tabs open except crosh. When Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
+# Target compatibility
+todo
