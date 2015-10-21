@@ -43,7 +43,7 @@ else
   echo "Disabled idle/lid suspend"
   
   #change this with the command you start your chroot with
-  startunity $@
+  startunity $@ || true # ignore any failures here so fix executes
 
   rm -f /var/lib/power_manager/disable_idle_suspend
   rm -f /var/lib/power_manager/use_lid
