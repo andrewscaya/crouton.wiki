@@ -91,6 +91,9 @@ $ ls -al ~ | grep .deb
 -rw-r--r--  1 root    root    7656850 Dec 27 18:07 linux-image-3.8.11_3.8.11-10.00.Custom_amd64.deb
 ```
 
+**DO NOT INSTALL THE .deb PACKAGES NOW!!!** Please follow the steps and unmount your /lib/modules first!
+Otherwise, you have the risk of overwriting Chrome OS kernel modules causing Chrome OS won't boot and you'll have to do a SD card or USB recovery. YOU DATA WILL BE LOST!
+
 ## Installing kernel headers/image
 
 Before we can install we need to umount /lib/modules which is bind mounted in enter-chroot.  
