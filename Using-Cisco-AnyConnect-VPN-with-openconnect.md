@@ -24,3 +24,9 @@ If the VPN connection works sometimes, but not always, execute the commands to c
 sudo ifconfig tun1 up) inside the Chrome shell, and not the chroot. Only the `openconnect` command then should be executed in the chroot. See issue #235 .
 
 To stop a VPN session, also press `Ctrl-C`.
+
+## Cisco AnyConnect ChromeOS App
+There is now a Cisco AnyConnect "early adopter preview" ChromeOS app located here:
+https://chrome.google.com/webstore/detail/cisco-anyconnect/jacdijibdjifphcecdielmekkmfdpgee
+
+So far it seems to work fine from ChromeOS and still works fine when switching to/from Crouton. This is way easier than the custom scripts I've been using.
