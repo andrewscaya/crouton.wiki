@@ -145,7 +145,7 @@ Note the `-P`, which is the flag for playback only. For this particular USB audi
 
 
 ### Test
-Once you have JACK running error free, test it with `mplayer -ao song.mp3`. Change your volume settings via `alsamixer`. If it all works, congrats! Now you have realtime audio superpowers on your Chromebook!
+Once you have JACK running error free, test it with `mplayer -ao jack song.mp3`. Change your volume settings via `alsamixer`. If it all works, congrats! Now you have realtime audio superpowers on your Chromebook!
 
 
 
