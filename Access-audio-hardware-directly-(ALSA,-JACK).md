@@ -57,7 +57,7 @@ ctl.!default {
 #### Test
 Test ALSA controls with `alsamixer`. If you see the controls for your desired hardware device and not CRAS, congrats!
 
-To go back to running audio on ChromeOS CRAS, run 'sudo start cras'. To go back to running audio through CRAS on your chroot, change `type hw` to `type cras` in your `~/.asoundrc`
+To go back to running audio on ChromeOS, change `type hw` to `type cras` in your `~/.asoundrc` and run 'sudo start cras'.
 
 ---
 ## JACK to hardware
