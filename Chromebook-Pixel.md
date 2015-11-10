@@ -109,3 +109,23 @@ The solution (found here http://ubuntuforums.org/showthread.php?t=1852813) is to
 ```
 
 Then restart your session.
+
+### HiDPI In XiWi Window
+
+If you start one single application in XiWi window like this:
+
+    sudo startxiwi -n chroot_name app_name
+
+To support HiDPI in your application window, you need to:
+
+1. Check HiDPI in your "Crouton Integration" extension. (By doing this alone, the font will be super small).
+
+2. Edit your chroot:
+    sudo enter-chroot
+    sudo vi /etc/crouton/xserverrc-xiwi
+    add "-dpi 135x135" at the end of XARGS line.
+
+Start your application again with startxiwi. Notice that the setting will be reset every time you update your chroot. Backup the file and re-do it after every update...
+
+
+
