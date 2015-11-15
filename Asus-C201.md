@@ -14,5 +14,8 @@ If running C201 you must run the following commands before running 'enter-chroot
 
 
 I now have debian jessie up and running with no tabs open except crosh. When Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
+
+(I did not need to do the above. Running ubuntu trusty with xfce, xiwi.)
+
 # Target compatibility
 todo
