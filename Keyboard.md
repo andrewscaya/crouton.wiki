@@ -37,6 +37,10 @@ Non-US layout can be setup by typing: `setxkbmap -layout de` (replace `de` by yo
 
 Non-US layouts are compatible with the Chromebook keyboard model, so you still get Search+key bindings.
 
+NOTE: If you have problems with certain characters, especially ones with umlauts (in Finnish/Swedish keyboards), it might be that you don't have correct locale installed. Usually if you have installed only core or x11 target. To fix this, install UTF-8 capable locale, like: en_US.UTF-8 UTF-8. In Debian this is easy:
+  * install locales package: `sudo apt-get install locales`
+  * run: `sudo dpkg-reconfigure locales` 
+
 ### `Super_L` key
 
 Without the `keyboard` target, the Search key maps to `Super_L`, after installing the target, it becomes the overlay key (`Overlay1_Enable`), that allows you to use Search+key combos.
