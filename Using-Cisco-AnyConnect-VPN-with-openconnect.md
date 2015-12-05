@@ -30,3 +30,46 @@ There is now a Cisco AnyConnect "early adopter preview" ChromeOS app located her
 https://chrome.google.com/webstore/detail/cisco-anyconnect/jacdijibdjifphcecdielmekkmfdpgee
 
 So far it seems to work fine from ChromeOS and still works fine when switching to/from Crouton. This is way easier than the custom scripts I've been using.
+
+## Solution to make the tun0 interface stable and the openvpn command reliable
+
+The tun0 interface is destroyed by the shill service which automatically kills the "useless" connections.
+The solution is to enter the following commands before openvpn:
+
+sudo stop shill
+sudo start shill BLACKLISTED_DEVICES=tun0
+the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
+
+To make the life easier I put in a script /usr/local/bin/openvpn2 all this, adding also a trick to change the DNS server on the flight (another known issue, since the DNS are not updated by openvpn) :
+
+chronos@localhost /usr/local/bin $ cat openvpn2
+
+```
+#!/bin/sh -e
+trap '' 2
+
+cat > dns.conf <<EOF
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+search lan.
+options single-request timeout:1 attempts:5
+EOF
+
+sudo stop shill
+sudo start shill BLACKLISTED_DEVICES=tun0
+sudo sleep 5
+sudo openvpn --mktun --dev tun0
+sudo sleep 3
+sudo mount --bind ./dns.conf /var/run/shill/resolv.conf
+sudo openvpn --config $1 --dev tun0
+sudo openvpn --rmtun --dev tun0
+sudo umount /var/run/shill/resolv.conf
+trap 2
+```
+
+finally to open the openvpn connection with a configuration file vpn.conf I use the command:
+
+`openvpn2 vpn.conf`
+
+To close the VPN it is enough to hit ctrl-c 
+So far I found that it works and it is very reliable.
