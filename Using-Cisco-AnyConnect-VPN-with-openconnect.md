@@ -42,9 +42,9 @@ sudo start shill BLACKLISTED_DEVICES=tun0
 ```
 the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
 
-To make the life easier it is advised to put a script  under /usr/local/bin/openvpn2, 
+To make the life easier it is advised to put a script  under /usr/local/bin/openvpn2
 
-In the following script there is also a trick to change the DNS server on the flight (another known issue, since DNS are not updated by openvpn) :
+In the following script is included also a trick to change the DNS server on the flight (another known issue, since DNS are not updated by openvpn) :
 
 chronos@localhost /usr/local/bin $ cat openvpn2
 
