@@ -42,7 +42,9 @@ sudo start shill BLACKLISTED_DEVICES=tun0
 ```
 the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
 
-To make the life easier I put in a script /usr/local/bin/openvpn2 all this, adding also a trick to change the DNS server on the flight (another known issue, since the DNS are not updated by openvpn) :
+To make the life easier it is advised to put a script  under /usr/local/bin/openvpn2, 
+
+In the following script there is also a trick to change the DNS server on the flight (another known issue, since DNS are not updated by openvpn) :
 
 chronos@localhost /usr/local/bin $ cat openvpn2
 
@@ -74,4 +76,5 @@ finally to open the openvpn connection with a configuration file vpn.conf I use 
 `openvpn2 vpn.conf`
 
 To close the VPN it is enough to hit ctrl-c 
-So far I found that it works and it is very reliable.
+
+So far the above script has been tested with several openvpn configuration files and it is very reliable.
