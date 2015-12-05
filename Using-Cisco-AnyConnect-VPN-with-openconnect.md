@@ -52,23 +52,21 @@ chronos@localhost /usr/local/bin $ cat openvpn2
 #!/bin/sh -e
 trap '' 2
 
-cat > dns.conf <<EOF
-nameserver 8.8.8.8
-nameserver 8.8.4.4
-search lan.
-options single-request timeout:1 attempts:5
-EOF
-
 sudo stop shill
 sudo start shill BLACKLISTED_DEVICES=tun0
+
+
 sudo sleep 5
 sudo openvpn --mktun --dev tun0
 sudo sleep 3
-sudo mount --bind ./dns.conf /var/run/shill/resolv.conf
+sudo sed -i '1s/^/nameserver 8.8.8.8\nnameserver 8.8.4.4\n/' /var/run/shill/resolv.conf
+
 sudo openvpn --config $1 --dev tun0
 sudo openvpn --rmtun --dev tun0
-sudo umount /var/run/shill/resolv.conf
+sudo sed -i '1,2d' /var/run/shill/resolv.conf
+
 trap 2
+
 ```
 
 finally to open the openvpn connection with a configuration file vpn.conf you can give the command:
