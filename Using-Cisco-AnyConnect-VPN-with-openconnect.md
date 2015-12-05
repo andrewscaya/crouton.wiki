@@ -36,8 +36,10 @@ So far it seems to work fine from ChromeOS and still works fine when switching t
 The tun0 interface is destroyed by the shill service which automatically kills the "useless" connections.
 The solution is to enter the following commands before openvpn:
 
+```
 sudo stop shill
 sudo start shill BLACKLISTED_DEVICES=tun0
+```
 the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
 
 To make the life easier I put in a script /usr/local/bin/openvpn2 all this, adding also a trick to change the DNS server on the flight (another known issue, since the DNS are not updated by openvpn) :
