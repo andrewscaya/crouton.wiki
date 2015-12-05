@@ -71,7 +71,7 @@ sudo umount /var/run/shill/resolv.conf
 trap 2
 ```
 
-finally to open the openvpn connection with a configuration file vpn.conf I use the command:
+finally to open the openvpn connection with a configuration file vpn.conf you can give the command:
 
 `openvpn2 vpn.conf`
 
