@@ -30,4 +30,24 @@ chronos@localhost / $
 
 ## Mounting network shares with autofs
 
-coming soon ...
+**Note:** The following is tested on a standard chroot ubuntu precise and trusty.
+For autofs to get working we need a module for our kernel. This can be build following the wiki page [Build chrome os kernel and kernel modules](https://github.com/dnschneid/crouton/wiki/Build-chrome-os-kernel-and-kernel-modules).  
+We should now have our kernel module autofs4.ko we can copy it anywhere in the chroot. Lets say we make a dir /opt/modules to put our external modules in. In the example we use a chroot named trusty. Adjust the path of autofs4.ko to where it is on your system.
+```
+$ sudo enter-chroot -n trusty
+$ sudo mkdir -p /opt/modules
+$ sudo cp autofs4.ko /opt/modules
+```
+We need to install autofs in our chroot and this example will mount sshfs drives so we also need sshfs package.
+```
+$ sudo apt-get install autofs sshfs
+```
+Configure your autofs to mount the sshfs files by following for example http://www.mccambridge.org/blog/2007/05/totally-seamless-sshfs-under-linux-using-fuse-and-autofs/ which I did.  
+Now load your autofs module and start the daemon. In this example we will start the daemon in foreground, if everything works you can put the commands in /etc/rc.local to do it for you everytime the chroot starts. Just leave away the extra flags and use only `/usr/sbin/automount` to run it in the background.
+```
+$ sudo insmod /opt/modules/autofs4.ko
+$ sudo /usr/sbin/automount -d -f -v
+```
+Your mounted drives should now be working, test them by starting another instance of the chroot. If they are not working see the output of `automount` to troubleshoot.
+
+I still need to test nfs and smb and will add my findings here, I see however no problems, other then maybe a few missing packages.
