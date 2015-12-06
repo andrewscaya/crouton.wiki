@@ -69,9 +69,9 @@ trap 2
 
 ```
 
-finally to open the openvpn connection with a configuration file vpn.conf you can give the command:
+finally to open the openvpn connection with a configuration file vpn.ovpn you can give the command:
 
-`openvpn2 vpn.conf`
+`openvpn2 vpn.ovpn`
 
 To close the VPN it is enough to hit ctrl-c 
 
