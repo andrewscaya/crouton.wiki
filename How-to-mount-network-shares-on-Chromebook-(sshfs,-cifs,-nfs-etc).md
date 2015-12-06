@@ -32,6 +32,7 @@ chronos@localhost / $
 
 **Note:** The following is tested on a standard chroot ubuntu precise and trusty.
 For autofs to get working we need a module for our kernel. This can be build following the wiki page [Build chrome os kernel and kernel modules](https://github.com/dnschneid/crouton/wiki/Build-chrome-os-kernel-and-kernel-modules).  
+**Note:** You will need to disable module_locking for loading modules see [Enable loading of kernel modules](https://github.com/dnschneid/crouton/wiki/Build-chrome-os-kernel-and-kernel-modules#enable-loading-of-kernel-modules).  
 We should now have our kernel module autofs4.ko we can copy it anywhere in the chroot. Lets say we make a dir /opt/modules to put our external modules in. In the example we use a chroot named trusty. Adjust the path of autofs4.ko to where it is on your system.
 ```
 $ sudo enter-chroot -n trusty
