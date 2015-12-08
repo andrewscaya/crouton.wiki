@@ -78,4 +78,5 @@ CONFIG_NETWORK_FILESYSTEMS=y
 CONFIG_NFS_FS=m
 ```
 
-**Note:** For my nfs share (from a synology NAS) I needed to add the mount option nolock (`-o nolock`) with nfsv3.ko loaded. nfs.ko needs always to be loaded since nfsv2.ko and nfsv3.ko depends on it.
+**Note:** For my nfs share (from a synology NAS) I needed to add the mount option nolock (`-o nolock`) with nfsv3.ko loaded. nfs.ko needs always to be loaded since nfsv2.ko and nfsv3.ko depends on it.  
+You also will need to install nfs-common `sudo apt-get install nfs-common`
