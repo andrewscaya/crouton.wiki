@@ -51,4 +51,31 @@ $ sudo /usr/sbin/automount -d -f -v
 ```
 Your mounted drives should now be working, test them by starting another instance of the chroot. If they are not working see the output of `automount` to troubleshoot.
 
-I still need to test nfs and smb and will add my findings here, I see however no problems, other then maybe a few missing packages.
+For mounting cifs and nfs we need to build some additional modules.  
+Mounting cifs modules:
+ * cifs.ko
+ * md4.ko
+
+To build enable the following config in `chromeos/config/base.config`      
+**Note:** If asked during `make oldconfig` for additional configs, you can leave them at default by pressing enter. 
+```
+CONFIG_NETWORK_FILESYSTEMS=y
+CONFIG_CRYPTO_MD4=m
+CONFIG_CIFS=m
+```
+
+Mounting nfs modules:
+ * sunrpc.ko
+ * lockd.ko
+ * nfs.ko
+ * nfsv2.ko
+ * nfsv3.ko
+
+**Note:** You should load the modules in the same order as they are listed above, because of dependencies.  
+To build enable the following config in `chromeos/config/base.config`
+```
+CONFIG_NETWORK_FILESYSTEMS=y
+CONFIG_NFS_FS=m
+```
+
+**Note:** For my nfs share (from a synology NAS) I needed to add the mount option nolock (`-o nolock`) with nfsv3.ko loaded. nfs.ko needs always to be loaded since nfsv2.ko and nfsv3.ko depends on it.
