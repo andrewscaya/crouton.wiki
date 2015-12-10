@@ -98,4 +98,9 @@ Enable Chromium OS power management (avoid killing the --daemon instance that wa
 `$ pkill -f croutonpowerd\ -i`
 
 ##See also
+
 * [[Using Cisco AnyConnect VPN with openconnect]]
+
+If you want to use directly a ".ovpn" config file from the shell you can use the method described below:
+
+* [[Using-Cisco-AnyConnect-VPN-with-openconnect#solution-to-make-the-tun0-interface-stable-and-the-openvpn-command-reliable]]
