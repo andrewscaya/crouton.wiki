@@ -51,22 +51,21 @@ chronos@localhost /usr/local/bin $ cat openvpn2
 ```
 #!/bin/sh -e
 trap '' 2
-
+# Stop shill and restart it with a nicer attitude towards tun0
 sudo stop shill
 sudo start shill BLACKLISTED_DEVICES=tun0
-
-
-sudo sleep 5
+# Sleep 10 seconds to allow chromebook to reconnect to the network
+sudo sleep 10
 sudo openvpn --mktun --dev tun0
 sudo sleep 3
-sudo sed -i '1s/^/nameserver 8.8.8.8\nnameserver 8.8.4.4\n/' /var/run/shill/resolv.conf
-
+# Add google DNS on top pf current ones, since openvpn command does not do it
+sudo sed -i '1s/^/# new DNS\nnameserver 8.8.8.8\nnameserver 8.8.4.4\n# old DNS\n/' /var/run/shill/resolv.conf
+# Lauch openvpn, finally...
 sudo openvpn --config $1 --dev tun0
+# When ctrl-c is hit remove tun0 and cleanup the DNS
 sudo openvpn --rmtun --dev tun0
-sudo sed -i '1,2d' /var/run/shill/resolv.conf
-
+sudo sed -i '/# new DNS/,/# old DNS/d' /var/run/shill/resolv.conf
 trap 2
-
 ```
 
 finally to open the openvpn connection with a configuration file vpn.ovpn you can give the command:
