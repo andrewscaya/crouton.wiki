@@ -58,7 +58,7 @@ sudo start shill BLACKLISTED_DEVICES=tun0
 sudo sleep 10
 sudo openvpn --mktun --dev tun0
 sudo sleep 3
-# Add google DNS on top pf current ones, since openvpn command does not do it
+# Add google DNS on top of current ones, since openvpn command does not do it
 sudo sed -i '1s/^/# new DNS\nnameserver 8.8.8.8\nnameserver 8.8.4.4\n# old DNS\n/' /var/run/shill/resolv.conf
 # Lauch openvpn, finally...
 sudo openvpn --config $1 --dev tun0
