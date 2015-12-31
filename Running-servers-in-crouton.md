@@ -17,6 +17,26 @@ On Jessie and Sid only the iptables rule is needed. `sudo system ssh start` will
 mkdir -p -m0755 /var/run/sshd
 /usr/sbin/sshd
 ```
+# avahi and mDNS
+1. Install the avahi-daemon, avahi-utils and libnss-mdns packages, `sudo apt-get install avahi-daemon avahi-utils libnss-mdns`
+2. In the /etc/avahi/avahi-daemon.conf file, uncomment the `#host-name=foo` record and set the host-name you desire, for example `hostname=mychromebook`.
+3. Add the following to /etc/rc.local to enable avahi in your chroot. Tested in Ubuntu 12.04. Do not run avahi-daemon as a daemon (-D option). Doing so will cause it to miss the configuration parameters in /etc/avahi and fail.
+
+`/usr/sbin/avahi-daemon --syslog &`
+
+Optionally, if you are running an OpenSSH or apache server, add corresponding service files to the /etc/avahi/services directory in order to publicize the service on the local network. An example for OpenSSH:
+```
+cat /etc/avahi/services/ssh.service
+<service-group>
+  <name replace-wildcards="yes">%h</name>
+  <service>
+    <type>_ssh._tcp</type>
+    <port>22</port>
+  </service>
+</service-group>
+```
+A quick test of the service is to ping a known local resource: `ping myhomelanserver.local`. The the local name should resolve to the server IP address.
+
 # LAMP
 You'll need to start Apache and MySQL on your rc.local
 
