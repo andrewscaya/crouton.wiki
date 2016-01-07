@@ -63,9 +63,11 @@ For an Ubuntu Trusty chroot, the following will upgrade to gcc 4.9:
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
 sudo apt-get install g++-4.9
+# delete link to old gcc version
+sudo rm /usr/bin/gcc
+# link to new gcc version
+sudo ln -s /usr/bin/gcc-4.9 /usr/bin/gcc
 ```
-
-(And you will also have to update the link __/usr/bin/gcc__ to point to __/usr/bin/gcc-4.9__)
 
 ## Building kernel headers and kernel image
 
