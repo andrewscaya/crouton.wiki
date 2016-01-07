@@ -22,7 +22,7 @@ First we need some tools installed in our chroot. I did this on a precise with x
 **Note:** All the shell commands on this page need to be done in the shell of your chroot if not specified otherwise.
 
 ```
-$ sudo apt-get install git-core make kernel-package
+$ sudo apt-get install git-core make kernel-package bc
 ```
 Cloning the kernel branch chromeos-3.8 to our home folder.
 
