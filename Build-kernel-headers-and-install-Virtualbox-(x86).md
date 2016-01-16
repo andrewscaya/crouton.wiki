@@ -61,6 +61,7 @@ For an Ubuntu Trusty chroot, the following will upgrade to gcc 4.9:
 
 ```
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+# if command fails with add-apt-repository command not found then sudo apt-get install software-properties-common
 sudo apt-get update
 sudo apt-get install g++-4.9
 # delete link to old gcc version
