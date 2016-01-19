@@ -46,7 +46,9 @@ The instruction above allows you to print from your crouton. But what if you wan
 
 If you have HP printers try installing [HP Print for Chrome](https://chrome.google.com/webstore/detail/hp-print-for-chrome/cjanmonomjogheabiocdamfpknlpdehm?hl=en-US) which should allows you to print to classic HP printers.  
 
-If you have already set up CUPS in your chroot as per the instructions above or have a CUPS print server on the local network you can try the [CUPS / IPP extension for Chrome](https://chrome.google.com/webstore/detail/ipp-cups-printing-for-chr/lkhfeoafdgbaecajkdbioenncjopbpmk) which allows you to print to a (single) CUPS connected printer without going through Cloud Print. The CUPS/IPP print option option will appear in the printer list of Chrome(OS). Remember to configure the extension with your full printer URI: something like https://localhost:631/printers/my_printer - check the CUPS extension help section for details.
+### CUPS printer connector for Chrome/Chromebooks
+
+If you have already set up CUPS in your chroot as per the instructions above or have a CUPS print server on the local network you can try the [CUPS / IPP extension for Chrome](https://chrome.google.com/webstore/detail/ipp-cups-printing-for-chr/lkhfeoafdgbaecajkdbioenncjopbpmk) which allows you to print to multiple CUPS connected printers without going through Cloud Print. The CUPS/IPP print option option will appear in the printer list of Chrome(OS). Remember to configure the extension with your full printer URI: something like https://localhost:631/printers/my_printer - check the CUPS extension help section for details.
 
 ### Connecting classic printers to Google Cloud Print
 
