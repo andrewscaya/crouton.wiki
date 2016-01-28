@@ -12,7 +12,7 @@ Step 1: Setup Prerequisites (Including packages for juinper-vpn-py & ifconfig)
 ````
 sudo apt-get install vpnc
 sudo chmod a+x+r -R /etc/vpnc
-sudo apt-get install libxml2 libxml2-dev gettext make libssl-dev pkg-config libtool autoconf git python-pip net-tools
+sudo apt-get install libxml2 libxml2-dev gettext make libssl-dev pkg-config libtool autoconf git python-pip net-tools libgnutls-dev 
 ````
 Step 2: Clone and Build OpenConnect
 ````
