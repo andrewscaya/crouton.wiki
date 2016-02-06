@@ -7,6 +7,8 @@ crouton nominally doesn't support EOL releases of distros, but feel free to file
  - `quantal` (12.10) reached EOL on 18 April 2014.
  - `raring` (13.04) reached EOL on 27 January 2014.
  - `saucy` (13.10) reached EOL on 17 July 2014.
+ - `utopic` (14.10) reached EOL on 23 July 2015.
+ - `vivid` (15.04) reached EOL on 04 February 2016.
 
 See [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 
