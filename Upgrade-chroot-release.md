@@ -12,7 +12,7 @@ crouton nominally doesn't support EOL releases of distros, but feel free to file
 
 See [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 
-## Upgrade instructions
+## Upgrade instructions  [Be wary with this process--many users experience terminal issues with X following the upgrade]
 
 To upgrade to a more recent version of Ubuntu, you can use [Ubuntu's update manager](http://www.ubuntu.com/download/desktop/upgrade), or follow these instructions in a crosh shell:
 * `sudo enter-chroot -n <chroot_name>` (replace `<chroot_name>` by the name of your chroot, e.g. `raring`)
