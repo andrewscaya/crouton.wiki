@@ -18,7 +18,8 @@ We name our external command "build". We will use this to trigger it later.
 The ID will be the ID from the extension we will create, which can be viewed in the chrome extensions panel.
 The message is just information about what this command is, so that we can theoretically distinguish between different calls. Not necessarily needed in this example.
 sendEditorContext tells caret to also send the current file location and selected text to our extension, which we want as we want to just build the file we currently have open.
-`{
+```
+{
   "build": {
     "id": "gbkkikigjbfljcghfjngemlfgpjbfhjk",
     "message": {
@@ -26,19 +27,23 @@ sendEditorContext tells caret to also send the current file location and selecte
     },
     "sendEditorContext": true
   }
-}`
+}
+```
 
 ### Keyboard
 We will also add a hotkey to trigger our command inside Caret. You may chose to do this using a menu or another method inside Caret if you like.
 At the end of the file, add a command to trigger our build api call
 We will trigger off Control+B, you may chose any hotkey that does not conflict with one already existing.
-`  ...
+
+```
+...
   //dev mode
   "Ctrl-.": { "command": "app:show-prompt" },
   
   //Build
   "Ctrl-B": { "command": "api:execute", "argument": "build"}
-}`
+}
+```
 You can see that our api:execute argument is build, which is the name of our external command above.
 
 
@@ -48,7 +53,8 @@ In it, create two files: main.js, manifest.json
 
 ### manifest.json
 The manifest file is the file that tells chrome about the extension. For us it is very simple, the only important thing is the background property, where we define that one of our scripts is a background event script. All other properties are misc properties needed to define any chrome extension.
-`{
+```
+{
   "manifest_version": 2,
 
   "name": "GCC Auto",
@@ -59,17 +65,20 @@ The manifest file is the file that tells chrome about the extension. For us it i
     "scripts": ["main.js"],
     "persistent": false
   }
-}`
+}
+```
 
 ### main.js
 This file contains our logic which connects the chrome extension to our webserver running on crouton.
 This code takes the location of the current file from Caret, then makes a new http request on a port (I chose 8008), and sends a request to that address with the file location appended. We could do this many different ways and probably more effiently with websockets but I'm lazy and its only one call so it won't have any performance impact.
-`chrome.runtime.onMessageExternal.addListener(function(message, sender, sendResponse){
+```
+chrome.runtime.onMessageExternal.addListener(function(message, sender, sendResponse){
   var fileLocation = message.context.path;
   var xhttp = new XMLHttpRequest();
   xhttp.open("GET", "http://localhost:8008/"+fileLocation, true);
   xhttp.send();
-});`
+});
+```
 
 ## Crouton python script
 This is a script you will run constantly in the background or in a side window while you program in your Caret window.
@@ -77,27 +86,41 @@ This is a script you will run constantly in the background or in a side window w
 Create a new script in your downloads folder (or somewhere else if you desire, you can just use Caret to edit the file if its in your downloads.). I called mine gccserver.py
 
 This file basically sets up a webserver running on localhost:8008 and waits for a request. When it recieves a request, if the url is the right type (a C file), then it will do a call to gcc to build that file, then run it in the shell.
-`import http.server
+
+I also added a variable called verbose which you can enable to have a more verbose console telling you when the building, etc, is happening.
+```
+import http.server
 import socketserver
-import subprocess
+from subprocess import *
 import os
+
+verbose = False
 
 class AutoGCCServer(http.server.BaseHTTPRequestHandler):
   def do_GET(self):
     fileLoc = os.getenv("HOME") + self.path[2:]
-    outputLoc = fileLoc[:-1] + "o"
     if(fileLoc[-1] == "c"):
-      print("Building {}".format(fileLoc))
-      subprocess.check_call(['gcc', fileLoc, '-o', outputLoc])
-      print("Executing {}".format(outputLoc))
-      exited = False
-      try:
-        subprocess.check_call(outputLoc)
-      except KeyboardInterrupt:
-        exited = True
-      print("...")
+      do_build(fileLoc)
     else:
-      print("{} is not a C file".format(fileLoc))
+      print("Error: {} is not a C file".format(fileLoc))
+
+
+def do_build(fileLoc):
+  outputLoc = fileLoc[:-1] + "o"
+  if verbose:
+    print("Building {}".format(fileLoc))
+  check_call(['gcc', fileLoc, '-o', outputLoc])
+  if verbose:
+    print("Executing {}".format(outputLoc))
+  exited = False
+  try:
+    check_call(outputLoc)
+    print("~Completed without error~")
+  except KeyboardInterrupt:
+    print("...")
+  except CalledProcessError as e:
+    print("~Completed with error code {}~".format(e.returncode))
+
 
 if __name__ == "__main__":
   PORT = 8008
@@ -106,5 +129,9 @@ if __name__ == "__main__":
   try:
     httpd.serve_forever()
   except KeyboardInterrupt:
-    httpd.shutdown()
-    print("\nServer stopped")`
+    pass
+  except:
+    print("Error Occured.")
+  httpd.shutdown()
+  print("\nServer stopped")
+```
