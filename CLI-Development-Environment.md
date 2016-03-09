@@ -70,9 +70,11 @@ The manifest file is the file that tells chrome about the extension. For us it i
 
 ### main.js
 This file contains our logic which connects the chrome extension to our webserver running on crouton.
+Firstly, it sends a command to Caret telling it to save the current file first.
 This code takes the location of the current file from Caret, then makes a new http request on a port (I chose 8008), and sends a request to that address with the file location appended. We could do this many different ways and probably more effiently with websockets but I'm lazy and its only one call so it won't have any performance impact.
 ```
 chrome.runtime.onMessageExternal.addListener(function(message, sender, sendResponse){
+  chrome.runtime.sendMessage("fljalecfjciodhpcledpamjachpmelml", {command:"session:save-file"});
   var fileLocation = message.context.path;
   var xhttp = new XMLHttpRequest();
   xhttp.open("GET", "http://localhost:8008/"+fileLocation, true);
@@ -103,6 +105,13 @@ class AutoGCCServer(http.server.BaseHTTPRequestHandler):
       do_build(fileLoc)
     else:
       print("Error: {} is not a C file".format(fileLoc))
+    self.send_response(200)
+    self.send_header('Access-Control-Allow-Origin', self.headers.get('origin'))
+    self.send_header('Access-Control-Allow-Methods', 'POST, OPTIONS')
+    self.end_headers()
+    
+  def log_message(self, format, *args):
+    return
 
 
 def do_build(fileLoc):
@@ -135,3 +144,12 @@ if __name__ == "__main__":
   httpd.shutdown()
   print("\nServer stopped")
 ```
+
+## Putting it all together
+We now need to set everything up.
+
+To install the extension, go to Extensions, enable Developer mode, and click Load unpacked extension. Select the extension folder we created and click open.
+In a shell window, run the server file with python3 in crouton.
+
+Now, create a C file, write some test code and press your button combination (Ctrl+B).
+You should see the shell compile and run your program in the background!
