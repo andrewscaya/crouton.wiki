@@ -96,7 +96,7 @@ import socketserver
 from subprocess import *
 import os
 
-verbose = False
+verbose = True
 
 class AutoGCCServer(http.server.BaseHTTPRequestHandler):
   def do_GET(self):
@@ -117,13 +117,17 @@ class AutoGCCServer(http.server.BaseHTTPRequestHandler):
 def do_build(fileLoc):
   outputLoc = fileLoc[:-1] + "o"
   if verbose:
-    print("Building {}".format(fileLoc))
-  check_call(['gcc', fileLoc, '-o', outputLoc])
+    print("Building '{}'".format(fileLoc))
+  try:
+    check_call(["gcc", fileLoc, "-o", outputLoc])
+  except CalledProcessError as e:
+    print("Build failed")
+    print(e.returncode)
   if verbose:
-    print("Executing {}".format(outputLoc))
+    print("Executing '{}'".format(outputLoc))
   exited = False
   try:
-    check_call(outputLoc)
+    check_call([outputLoc])
     print("~Completed without error~")
   except KeyboardInterrupt:
     print("...")
