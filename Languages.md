@@ -12,7 +12,40 @@ Canadian French: `fr_CA.UTF-8`
 
 Simplified Chinese: `zh_CN.UTF-8`
 
-## Install language packages
+Todo after changes:
+**You must restart crouton for changes to take effect!**
+
+## Debian
+``` 
+sudo apt-get install locales keyboard-configuration
+```
+After, change locales, with rights admin:
+
+```
+ dpkg-reconfigure locales
+ dpkg-reconfigure console-data
+ dpkg-reconfigure keyboard-configuration
+```
+And, restart the keyboard service:
+```
+ service keyboard-setup restart
+```
+Now, you set the graphic session X:
+
+```
+setxkbmap de # for deutch
+setxkbmap en # for english
+setxkbmap fr # for french
+```
+
+Please, read officials documentations about locales, and [Debian Keyboard Configuration](https://wiki.debian.org/Keyboard), for more informations ... 
+
+## Ubuntu
+
+Ubuntu use meta-package...
+
+### Install language packages
+
 Replace {language-code} with the language code from above (`ja` for Japanese, `fr` for French, etc.)
 Replace {locale} with your locale (`ja_JP.UTF-8`, `fr_CA.UTF-8`)
 
