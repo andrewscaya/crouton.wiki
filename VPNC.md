@@ -37,9 +37,22 @@ built with openssl support):
 
 ### Connect to the VPN
 
-`vpnc` doesn't seem to work with `tun` devices in a Chromium chroot, but `tap` works just fine.
+#### Using TAP
 
 `$ sudo vpnc --ifmode tap ~/vpn/myvpn.conf`
+
+#### Using TUN
+
+The tun0 interface is destroyed by the shill service which automatically kills the "useless" connections. The solution is to enter the following commands before openvpn:
+
+```
+sudo stop shill
+sudo start shill BLACKLISTED_DEVICES=tun0
+sudo vpnc --ifmode tun ~/vpn/myvpn.conf
+```
+
+the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
+
 
 Given a valid `~/vpn/myvpn.conf`, this will create a VPN tunnel that is shared by both the chroot and Chromium OS.
 
