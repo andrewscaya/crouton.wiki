@@ -50,3 +50,5 @@ Check if hardware acceleration works:
  - `glxgears -info`: Gears are displayed and running
 
 [Output on test machines](http://drinkcat.github.io/chroagh/2014-07-09_00-37-27_drinkcat_chroagh_x11test.tmp_35.html).
+
+Note: `trusty` users will find `glxinfo` and `glxgears` in the `mesa-utils` package.
