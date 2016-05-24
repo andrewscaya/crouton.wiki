@@ -3,7 +3,7 @@
 
 Regardless of how you intend to use xiwi (full desktop environment vs. single-app), you need to add it to your chroot.
 
-1. Install the `xiwi` target into your chroot, either via update (`-u -t xiwi`) or via initial install (`-t xiwi,xfce`).  If you only intend to use the single-app mode, you can avoid installing a desktop environment entirely (`-t xiwi`).
+1. Install the `xiwi` target into your chroot, either via update (`crouton -u -t xiwi`) or via initial install (`crouton -t xiwi,xfce`).  If you only intend to use the single-app mode, you can avoid installing a desktop environment entirely (`-t xiwi`).
 2. Ensure you have the [Chromium OS extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) installed.
 
 If you want to temporarily launch using native Xorg, add the -X parameter to your enter- or start* command (e.g.: `sudo startxfce4 -X xorg`).
