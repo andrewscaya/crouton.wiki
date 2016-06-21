@@ -74,3 +74,7 @@ python /home/louis/VPN/juniper-vpn-py/juniper-vpn.py --host vpn.example.com --us
 ````
 
 To stop a VPN session, press `Ctrl-C` and kill the interface (sudo ifconfig tun0 down).
+
+*** Update ***
+
+Please follow the suggestions here to keep your tun alive and safe from Shill https://github.com/dnschneid/crouton/issues/2215
