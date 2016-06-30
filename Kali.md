@@ -8,9 +8,9 @@ Type `shell` at the prompt.
 
 Enter the following command:
 
-`sudo sh -e ~/Downloads/crouton -r kali -t xfce`
+`sudo sh -e ~/Downloads/crouton -r kali-rolling -t xfce`
 
-To install the newest release, enter this:
+To install the old release, enter this:
 
 `sudo sh -e ~/Downloads/crouton -r sana -t xfce`
 
