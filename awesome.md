@@ -9,3 +9,8 @@
   (for convenience, add an alias: alias startawesome='sudo enter-chroot xinit' in the ~/.bashrc)
 
 * On Chromebooks, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of the box!
+    * UPDATE Jul 2016: this appears to no longer be the case. To make the search key work create an xmodmap file and add it to your ~/.xinitrc: 
+    ```
+    echo 'keycode 133 = Super_R NoSymbol Super_R' > ~/.config/mod4.xmodmap` 
+    echo 'xmodmap ~/.config/mod4.xmodmap' >> ~/.xinitrc
+   ```
