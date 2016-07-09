@@ -24,12 +24,41 @@ First we need some tools installed in our chroot. I did this on a precise with x
 ```
 $ sudo apt-get install git-core make kernel-package bc
 ```
-Cloning the kernel branch chromeos-3.8 to our home folder.
+Next, we need to determine the version of the kernel we're currently running.
+
+```
+$ uname -r
+```
+
+Then clone the kernel branch chromeos-[version] to our home folder.
 
 ```
 $ cd ~
-$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b chromeos-3.8
+$ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b chromeos-[version]
 ```
+
+For example, [version] may be 3.18 or some other value; see the value returned by uname above to determine this.  Then we may need to download the correct revision of the kernel source from the git repository, if the downloaded source version doesn't match that of what we're currently running, by rolling back to a previous commit.  First, determine the kernel version for the source we just downloaded:
+
+```
+$ cd kernel
+$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
+$ make oldconfig
+$ make kernelrelease
+```
+
+If the version from the uname command above does not match what is displayed, and is indeed a later version, then one can do the following to download an earlier version:
+
+```
+$ git reset --hard origin/chromeos-3.18
+$ git checkout HEAD~[number of commits prior to current version]
+$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
+$ make oldconfig
+$ make kernelrelease
+```
+
+One may need to repeat the above steps a number of times, each time increasing the commit number in brackets, to get back to the appropriate version of the kernel source, and some trial and error may be needed to find your matching version.
+
+Because we're not building the latest version of the source in the git repository, building a package from an older version will result in a package and installed version appended with "-dirty".  This can cause problems when building the Virtualboxo modules later.  The simplest way to prevent this is to make a quick edit to script scripts/setlocalversion.  Search for text "-dirty" and remark out the "case" and "if" structures that append the text "-dirty".
 
 Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
 
