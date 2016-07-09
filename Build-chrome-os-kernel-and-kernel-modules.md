@@ -3,6 +3,10 @@
 This page will explain howto build your own chrome os kernel and kernel modules. We are especially interested in the kernel modules as we can't use a different kernel with crouton.  
 When you build your own kernel modules, you also are able to build the kernel. It could be of use for chrubuntu users. 
 
+If after building your kernel modules they are installed with an appended "-dirty", anything compiled against those installed headers will have a version inconsistent with the actual running kernel and may not load properly.  This especially happens if one has retrieved an earlier commit from the kernel source git repository.  See 
+[this article](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)) for information on how to retrieve an earlier version of the kernel source that matches your own, and how to remove checks during the build process that include the "-dirty" text.
+
+
 ## Getting the kernel source
 
 There are two git repos [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) and [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
@@ -14,7 +18,6 @@ To determine your kernel version you can use.
 ```
 $ uname -r
 ```
- 
 
 First we need some tools installed in our chroot. I did this on a precise with xfce chroot, but it should also work on others.
 
