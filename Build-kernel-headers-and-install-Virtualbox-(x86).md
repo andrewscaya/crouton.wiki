@@ -3,6 +3,7 @@
 This guide is tested on:  
 HP chromebook 14 (Celeron 2955U)  
 Acer c720 (i3-4005U)  
+Acer R11 CB5-132T-C1LK
 
 However, it should work for any x86 chromebook. Just be sure you clone the right kernel source for your device.
 
@@ -74,6 +75,8 @@ Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
 
 Look at which flavor you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview.  
 More info on which flavor to choose see the kernel config info site mentioned above.
+
+Before proceeding, don't forget to modify the script scripts/setlocalversion to remove the conditionals that append the text "-dirty" to the kernel version and package name; see above.
 
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
