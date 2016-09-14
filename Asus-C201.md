@@ -19,3 +19,6 @@ I now have debian jessie up and running with no tabs open except crosh. When Jes
 
 # Target compatibility
 todo
+
+# Notes
+- Ubuntu Vivid works fine too. You need it to get more recent versions of Emacs from the repositories.
