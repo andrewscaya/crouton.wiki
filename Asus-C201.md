@@ -21,4 +21,4 @@ I now have debian jessie up and running with no tabs open except crosh. When Jes
 todo
 
 # Notes
-- Ubuntu Vivid works fine too. You need it to get more recent versions of Emacs from the repositories.
+- Ubuntu Vivid works fine too. You need it to get more recent versions of Emacs from the repositories. Browsing is a bit slow on Chromium but Emacs flies on this machine of course. Overall I get a 2% to 8% CPU usage. Battery life is ridiculously high. 15 hours or more.
