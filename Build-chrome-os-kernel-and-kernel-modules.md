@@ -102,7 +102,7 @@ $ make
 ```
  error: unrecognized command line option ‘-fstack-protector-strong’
 ```
-Then edit `arch/<your architecture>/Makefile` and search for -fstack-protector-strong then change it to -fstack-protector-all. I had this problem when building 3.4 kernel i386 and arm architecture. GCC below version 4.9 don't support -fstack-protector-strong.  
+Then edit `arch/<your architecture>/Makefile` (or `./Makefile`) and search for -fstack-protector-strong then change it to -fstack-protector-all. I had this problem when building 3.4 kernel i386 and arm architecture. GCC below version 4.9 don't support -fstack-protector-strong.  
 When it is finished without errors, you can list the build modules (in our case binfmt_misc.ko) with.
 
 ```
