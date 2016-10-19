@@ -17,8 +17,8 @@ or `sh ~/Downloads/crouton -t list`
 * **Switch** between xorg and xiwi if both installed: ``sudo startxfce4 -X xiwi`` or ``sudo startxfce4 -X xorg`` (replace ``startxfce4`` with your interface shortcut from the setup).
 * **Mount** a chroot and enter the 'shell': ``sudo enter-chroot -n chrootname`` (run ``mount-chroot`` for more info)
 * **Unmount** a chroot: ``sudo unmount-chroot chrootname`` (run ``unmount-chroot`` for more info). Using the -f switch can be helpful for freeing up orphaned processes from 'xiwi -T' apps that mounted in the background using the 'enter-chroot -b' background exec.
-* **Launch a single app in a Window** in the background<sup>[1](#myfootnote1)</sup>: ``sudo enter-chroot -b -n chrootname xiwi app_name`` (e.g., ``xiwi xterm``)
-* **Launch a single app in a Tab**: ``sudo enter-chroot -n chrootname xiwi -T app_name`` (e.g., ``xiwi -T xterm``) 
+* **Launch a single app in a Window** in the background<sup>[1](#myfootnote1)</sup>: ``sudo startxiwi -b -n chrootname app_name`` (e.g., ``xterm``)
+* **Launch a single app in a Tab**: ``sudo startxiwi -n chrootname -T app_name`` (e.g., ``-T xterm``) 
 
 _Notes_
 * Think of some notations as variables in an equation. For example, substitute the name of your chroot for ``chrootname`` or ``name_of_evilchroot``. 
