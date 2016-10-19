@@ -66,6 +66,7 @@ CONFIG_CIFS=m
 
 Mounting nfs modules:
  * sunrpc.ko
+ * grace.ko (may be required with newer kernels e.g 3.18)
  * lockd.ko
  * nfs.ko
  * nfsv2.ko
