@@ -8,7 +8,8 @@
 * Launch awesome directly from the crosh shell: `sudo enter-chroot xinit`
   (for convenience, add an alias: alias startawesome='sudo enter-chroot xinit' in the ~/.bashrc)
 
-* On Chromebooks, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of the box!
+* On Chromebooks, the search key (right below tab) is actually the 'Mod4' key. awesome works with it right out of the box! [Regarding the note below - I just reinstalled crouton/awesome as of 11/2016, still the search key is Mod4 ... I guess it might be the different version of image, which give the different behavior below]
+
     * UPDATE Jul 2016: this appears to no longer be the case. To make the search key work create an xmodmap file and add it to your ~/.xinitrc: 
 
         ```
