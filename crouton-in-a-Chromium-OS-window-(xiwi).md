@@ -21,6 +21,10 @@ You can have xiwi chroots and xorg choots running simultaneously.  Usually it's 
 # Running full desktops in a window
 Once you have xiwi set up, launching your desktop is the same as if you were using xorg (i.e., `sudo startxfce4`).  An ongoing discussion is [here](https://plus.google.com/u/0/+FrancoisBeaufort/posts/JDVkXALPcNq).
 
+# Running full desktops in a tab
+Example: `sudo startxfce4 -n chrootname -X xiwi-tab`
+Substitute any graphical desktop start script as desired. You can toggle to full screen and back to tab via F4. You can close the tab via the 'X' on the tab itself and then reopen the tabbed session via the crouton extension pulldown menu.
+
 # Running individual applications in windows and tabs
 With xiwi installed, you do not need a desktop environment.  You can launch apps on an individual basis in a Chromium OS window or tab.
 
