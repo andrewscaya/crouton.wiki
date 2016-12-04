@@ -23,7 +23,7 @@ Once you have xiwi set up, launching your desktop is the same as if you were usi
 
 # Running full desktops in a tab
 Example: `sudo startxfce4 -n chrootname -X xiwi-tab`
-Substitute any graphical desktop start script as desired. You can toggle to full screen and back to tab via F4. You can close the tab via the 'X' on the tab itself and then reopen the tabbed session via the crouton extension pulldown menu. This tip will save you endless hassles of stopping and restarting a chroot from the commandline each time, you can just close it and reopen it from the plugin pulldown as often as necessary. If you logout of the session while in fullscreen the shell command exits and you have to launch from the crosh prompt again.
+Substitute any graphical desktop start script as desired. You can toggle to full screen and back to tab via F4. You can close the tab via the 'X' on the tab itself and then reopen the tabbed session via the crouton extension pulldown menu. This tip will save you endless hassles of stopping and restarting a chroot from the commandline each time, you can just close it and reopen it from the plugin pulldown as often as necessary. If you logout of the session while in fullscreen, the shell command exits and you have to launch from the crosh prompt again.
 
 # Running individual applications in windows and tabs
 With xiwi installed, you do not need a desktop environment.  You can launch apps on an individual basis in a Chromium OS window or tab.
