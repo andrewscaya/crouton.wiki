@@ -11,7 +11,9 @@ If running C201 you must run the following commands before running 'enter-chroot
 `sudo rm /dev/dri/card0`<br>
 `sudo mv /dev/dri/card1 /dev/dri/card0`
 
-For people with ASUS c201 trying to install Crouton and run xfce4 environment and dealing with issues such as Screen not found Fatal error, xfce unable to contact server settings, and other errors related to dbus contextx, file directory not found, its all due to the chroot precise. Probably, it is not compatible with c201. Crouton will work fine if you install the latest trusty chroot. Use the trusty command to install xfce while installing crouton. 
+For people with ASUS c201 trying to install Crouton and run xfce4 environment and dealing with issues such as Screen not found Fatal error, xfce unable to contact server settings, and other errors related to dbus contextx, file directory not found, its all due to the chroot "precise". Probably, it is not compatible with c201. Crouton will work fine if you install the latest "trusty" chroot. Use the "trusty" option to install xfce while installing crouton. 
+
+`sudo sh ~/Downloads/crouton -r trusty -t lxde`
 
 
 I now have debian jessie up and running with no tabs open except crosh. When Jessie is running i have about 1.2 gigs left of RAM. Plenty fast too.
