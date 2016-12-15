@@ -85,16 +85,23 @@ The above script wasn't working for me for several reasons:
 * I use openconnect rather than openvpn, I've never gotten the latter to work for me
 * The -e flag in the /bin/sh call was causing trap to not work correctly (maybe a side-effect of using openconnect)
 
-My script is an updated version of pippo0312's script, but splices back in elements of the original script up top, since that originally worked for me. Also more whitespace.
+My script is an updated version of pippo0312's script, but splices back in elements of the original script up top, since that originally worked for me. It also can remember your password. Also more whitespace.
 
 ```
 #!/bin/sh
 
+VPNURL=https://example.com
 VPNGRP=GROUPNAME
 VPNUSER=username
-VPNURL=https://example.com
+VPNPASS=password
 
-# Prevent ctrl+c from killing the whole script
+if [ $USER != "root" ]
+then
+  echo "Must be run as root."
+  exit
+fi
+
+# Prevent ctrl-c from killing the whole script
 trap '' 2
 
 # Stop shill and restart it with a nicer attitude towards tun0
@@ -112,7 +119,7 @@ sed -i '1s/^/# new DNS\nnameserver 8.8.8.8\nnameserver 8.8.4.4\n# old DNS\n/' /v
 
 # Lauch openconnect, finally...
 ifconfig tun0 up
-openconnect -s /etc/vpnc/vpnc-script $VPNURL --user=$VPNUSER --authgroup=$VPNGRP --interface=tun0
+echo $VPNPASS | openconnect -s /etc/vpnc/vpnc-script $VPNURL --user=$VPNUSER --authgroup=$VPNGRP --interface=tun0 --no-cert-check --passwd-on-stdin
 ifconfig tun0 down
 
 # When ctrl-c is hit remove tun0 and cleanup the DNS
@@ -120,8 +127,8 @@ openvpn --rmtun --dev tun0
 sed -i '/# new DNS/,/# old DNS/d' /var/host/shill/resolv.conf
 sed -i 's/# nameserver/nameserver/' /var/host/shill/resolv.conf
 
-# Stop trapping ctrl+c
+# Stop trapping ctrl-c
 trap 2
 ```
 
-It works flawlessly for me on my Toshiba Chromebook 2, as of 2016-04-11.
+It works flawlessly for me on my Toshiba Chromebook 2, as of 2016-12-14.
