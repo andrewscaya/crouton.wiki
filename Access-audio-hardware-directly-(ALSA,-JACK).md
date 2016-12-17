@@ -128,7 +128,7 @@ $ ulimit -r -l
 
 ### Fiddle with qjackctrl/jackd
 
-Either with `qjackctl`(gui) or  `jackd` (cli), point your audio device to `hw:bdwrt5677` or whatever your audio device is called. You may have to fiddle with the settings/parameters, as certain combinations of options will not run with your device.
+Either with `qjackctl`(gui) or  `jackd` (cli), point your audio device to `hw:bdwrt5677` or whatever your audio device is called. You may have to fiddle with the settings/parameters, as certain combinations of options will not run with your device.  It can also help to prefix these with the pasuspender keyword, to temporarily suspend pulseaudio.
 
 Example `~/.jackdrc`: (automatically generated via qjackctl)
 ```
@@ -142,7 +142,6 @@ Another example `~/.jackdrc`:
 ```
 
 Note the `-P`, which is the flag for playback only. For this particular USB audio device, JACK threw errors and refused to run duplex mode. Your audio device may behave similarly and require fiddling with.
-
 
 ### Test
 Once you have JACK running error free, test it with `mplayer -ao jack song.mp3`. Change your volume settings via `alsamixer`. If it all works, congrats! Now you have realtime audio superpowers on your Chromebook!
