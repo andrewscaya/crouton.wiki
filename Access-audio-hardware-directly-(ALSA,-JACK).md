@@ -128,7 +128,7 @@ $ ulimit -r -l
 
 ### Fiddle with qjackctrl/jackd
 
-Either with `qjackctl`(gui) or  `jackd` (cli), point your audio device to `hw:bdwrt5677` or whatever your audio device is called. You may have to fiddle with the settings/parameters, as certain combinations of options will not run with your device.  It can also help to prefix these with the pasuspender keyword, to temporarily suspend pulseaudio.
+Either with `qjackctl`(gui) or  `jackd` (cli), point your audio device to `hw:bdwrt5677` or whatever your audio device is called. You may have to fiddle with the settings/parameters, as certain combinations of options will not run with your device.  It can also help to prefix these with the `pasuspender` keyword, to temporarily suspend pulseaudio.
 
 Example `~/.jackdrc`: (automatically generated via qjackctl)
 ```
