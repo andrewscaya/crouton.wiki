@@ -24,7 +24,7 @@ Then, restart your chroot.
 
 ## Direct access to the hardware
 
-In some very specific cases (e.g., running advanced audio software where individual outputs is required), you may want to get direct access to the audio hardware. You can do so by adding your chroot user to the `hwaudio` group.
+In some very specific cases (e.g., running advanced audio software where individual outputs is required), you may want to [get direct access to the audio hardware](https://github.com/dnschneid/crouton/wiki/Access-audio-hardware-directly-(ALSA,-JACK)). You can do so by adding your chroot user to the `hwaudio` group.
 
 ## Alsa device name
 
