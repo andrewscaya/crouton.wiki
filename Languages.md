@@ -33,7 +33,7 @@ And, restart the keyboard service:
 Now, you set the graphic session X:
 
 ```
-setxkbmap de # for deutch
+setxkbmap de # for deutsch
 setxkbmap en # for english
 setxkbmap fr # for french
 ```
