@@ -6,9 +6,12 @@ You first need to make the root file system read-writable by **REMOVING** 'rootf
 Check out this script '[rw-rootfs](https://gist.github.com/DennisLfromGA/6690677)' for one method of doing that. <br>
  - *USE THIS SCRIPT WITH CAUTION - AND AT YOUR OWN RISK,  
 IT USES 'make_dev_ssd.sh' WHICH HAS BEEN KNOWN TO CAUSE RESETS AND WIPE DATA ON SOME CHROME OS DEVICES!*
+
  - *NOTE*: 'rw-rootfs' will now **unset** (=0) 'dev_boot_signed_only' **if** it is found to be set (=1) to ensure booting an unverified rootfs.  
-This is less secure in that unsigned boot code can now run, you can set it back once you know your system will boot with a read-writable rootfs.  
+This is less secure in that unsigned boot code can now run but it should eliminate the wiped data problem noted above.  
+You can set it back once you know your system will boot with a read-writable rootfs.  
 To do that, use: `sudo crossystem dev_boot_signed_only=1`
+
  - To obtain the file `rw-rootfs`, in a cros shell (crosh) do: 
 ```
 curl -Lk --connect-timeout 60 -m 300 --retry 2 "https://gist.githubusercontent.com/DennisLfromGA/6690677/raw/7b6c0fa49e9840f5bc090b94f42537494eacc2bb/rw-rootfs" -o ~/Downloads/rw-rootfs
@@ -67,22 +70,22 @@ The '[crouton.conf](https://gist.github.com/DennisLfromGA/6443733)' file, instal
 ```
 #start on starting ui          # 1st - starts when the user interface begins
                                #     + only 1 chroot will run in this mode
-                               #     + must use XMETHOD: 'xorg' or 'xephyr'
+                               #     + must use XMETHOD: 'xorg'
  
 #start on started ui           # 2nd - starts when the user interface appears
                                #     + only 1 chroot will run in this mode
-                               #     + must use XMETHOD: 'xorg' or 'xephyr'
+                               #     + must use XMETHOD: 'xorg'
  
 #start on login-prompt-visible # 3rd - starts when the login screen appears
                                #     + only 1 chroot will run in this mode
-                               #     + must use XMETHOD: 'xorg' or 'xephyr'
+                               #     + must use XMETHOD: 'xorg'
  
  start on start-user-session   # 4th - starts when the user logs in - **DEFAULT**
                                #     + multiple chroots could run in this mode
-                               #     + can use any XMETHOD: 'xiwi','xorg' or 'xephyr'
+                               #     + can use either XMETHOD: 'xorg' or 'xiwi'
                                #     + ensures user ~/Downloads is available
 ```
-You'll note that the last or 4th option is not prefixed with a '#' and is the default since it will start after you're logged in so that you can use your ```~/Downloads``` folder in both your chroot and in ChromeOS like you normally would in crouton, it also allows you to use any *installed* XMETHOD: 'xiwi', 'xorg' or 'xephyr'.
+You'll note that the last or 4th option is not prefixed with a '#' and is the default since it will start after you're logged in so that you can use your ```~/Downloads``` folder in both your chroot and in ChromeOS like you normally would in crouton, it also allows you to use either *installed* XMETHOD: 'xorg' or 'xorg'.
 
  - If you want to start your crouton chroot earlier in the boot/startup/login process, just remove the remark character '#' in the first column of the option you want to use, then be sure to prepend it in the option you no longer want.    
 NOTE: *Use only one startup point, always prepend the others with the remark character: #*
