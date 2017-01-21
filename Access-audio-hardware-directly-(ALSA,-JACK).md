@@ -72,11 +72,6 @@ I found jack2 to be quite finicky with DBUS issues, so make sure you uncheck `En
 ```
 sudo apt-get install jackd1
 ```
-
-####
-```
-sudo apt-get install jackd1
-```
 You may need to remove jackd2.
 
 A prompt may pop up to enable realtime process priorities. Enter yes.
