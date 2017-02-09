@@ -1,4 +1,4 @@
-If you like Atom (the editor) it is easy to run it on a chromebook. It runs both in a graphic environment and in a browser tab. I tested on a HP Chromebook 13 and on a Aus Chromebox M085U.
+If you like Atom (the editor) it is easy to run it on a chromebook. It runs both in a graphic environment and in a browser tab. I tested on a HP Chromebook 13 and on a Asus Chromebox M085U.
 
 # Installation
 The installation progresses as usual. There is a source for installing on ubuntu trusty here: [https://codeforgeek.com/2014/09/install-atom-editor-ubuntu-14-04/](https://codeforgeek.com/2014/09/install-atom-editor-ubuntu-14-04/). Alternatively you can download the .deb file from Atom.io and install with `sudo dpkg -i atom.atom64.deb`, or whatever name the downloaded package has, from the command prompt after you have entered the chroot.
