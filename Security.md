@@ -13,6 +13,8 @@ crouton gives you the option to encrypt your chroot, which attempts to regain a 
 
 Despite that, an encrypted chroot absolutely does not have the same strong security guarantees that fully-verified ChromeOS has. At best, it's a tad better than a stock Linux distribution.
 
+Be aware though, that at the moment, crouton [does not implement verification of the initial bootstrap](https://github.com/dnschneid/crouton/issues/2362).  This means that until this fixed, the bootstrap step (or tarball) should be downloaded on a trustworthy link to the internet (which may be impossible depending on your level of justified paranoia), or should be verified manually by other means.
+
 ***
 
 \* Justification: with a standard laptop running Linux, you can physically compromise the security of a system by rebooting into single-user mode to gain root, but that would lock you out of any encrypted disks. With dev mode, you can just switch to VT2 and have root, and your profile is available for the reading, plain as day.
