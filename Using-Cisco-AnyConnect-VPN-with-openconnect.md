@@ -33,14 +33,14 @@ So far it seems to work fine from ChromeOS and still works fine when switching t
 
 ## Solution to make the tun0 interface stable and the openvpn command reliable
 
-The tun0 interface is destroyed by the shill service which automatically kills the "useless" connections.
+The tun0 interface is destroyed by the shill service which automatically kills the "useless" connections.  By default this now also includes 'br0' for android apps so we need to keep that in there and add our tun0.
 The solution is to enter the following commands before openvpn:
 
 ```
 sudo stop shill
-sudo start shill BLACKLISTED_DEVICES=tun0
+sudo start shill BLACKLISTED_DEVICES="tun0,br0"
 ```
-the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device.
+the BLACKLISTED_DEVICES tells shill to ignore the "tun0" device (and "br0" for android apps).
 
 To make the life easier it is advised to put a script  under /usr/local/bin/openvpn2
 
