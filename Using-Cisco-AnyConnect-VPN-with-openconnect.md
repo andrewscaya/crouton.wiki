@@ -53,7 +53,7 @@ chronos@localhost /usr/local/bin $ cat openvpn2
 trap '' 2
 # Stop shill and restart it with a nicer attitude towards tun0
 sudo stop shill
-sudo start shill BLACKLISTED_DEVICES=tun0
+sudo start shill BLACKLISTED_DEVICES="br0,tun0"
 # Sleep 10 seconds to allow chromebook to reconnect to the network
 sudo sleep 10
 sudo openvpn --mktun --dev tun0
@@ -106,7 +106,7 @@ trap '' 2
 
 # Stop shill and restart it with a nicer attitude towards tun0
 stop shill
-start shill BLACKLISTED_DEVICES=tun0
+start shill BLACKLISTED_DEVICES="br0,tun0"
 
 # Sleep 10 seconds to allow chromebook to reconnect to the network
 sleep 10
