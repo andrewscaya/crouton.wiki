@@ -22,7 +22,7 @@ change ENVIRONMENT to what desktop environment you have and NAME OF DEVICE to th
 
 * Step 5 - Remove External Chroot
 
-```sudo rm -r '/media/removable/SD Card/chroots/kali-DISTRO'``` 
+```sudo rm -r '/media/removable/SD Card/chroots/DISTRO'``` 
 
  Replace DISTRO with whatever name of instalation (precise,trusty,sana,Kali-Rolling)
 
