@@ -3,53 +3,87 @@
 This page will explain howto build your own chrome os kernel and kernel modules. We are especially interested in the kernel modules as we can't use a different kernel with crouton.  
 When you build your own kernel modules, you also are able to build the kernel. It could be of use for chrubuntu users. 
 
-If after building your kernel modules they are installed with an appended "-dirty", anything compiled against those installed headers will have a version inconsistent with the actual running kernel and may not load properly.  This especially happens if one has retrieved an earlier commit from the kernel source git repository.  See 
-[this article](https://github.com/dnschneid/crouton/wiki/Build-kernel-headers-and-install-Virtualbox-(x86)) for information on how to retrieve an earlier version of the kernel source that matches your own, and how to remove checks during the build process that include the "-dirty" text.
+In latest versions of Chrome OS, Google uses Git version as part of the kernel name (what used to be a simple `3.18.0` version is now `3.18.0-00000-xxxxxxxx`). Since kernel modules are compiled against a specific kernel version, it leaves no choice but to recompile the modules against each version of the OS's kernel every OS update.
+A wise choice would be to stay on the Stable channel, for much less frequent updates.
+
+Moreover, while this process can be done inside your chroot on the chromebook itself (tested on a percise with xfce), it would be wise to do this on a capable Linux machine since all the tools coupled with the repo can weigh a couple of GB, which will chock up an average chromebook. 
 
 
-## Getting the kernel source
+## Building the kernel from source
 
-There are two git repos [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) and [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/) where the kernel sources can be found, but you have to know which branch you're on. Branches can be identified by chromeos-**_version_** where version is your kernel version.  
-**NOTE:** Mostly you will need the [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) repo.  
-On the HP chromebook 14 I have kernel 3.8.11 so I need the chromeos-3.8 branch in the [kernel repo](https://chromium.googlesource.com/chromiumos/third_party/kernel/).
+### Step 1 - Getting the tools
 
-To determine your kernel version you can use.
-
+Let's start up by ensuring all the required tools are properly installed:
+```
+$ sudo apt-get install git-core make kernel-package bc nano
+```
+### Step 2 - Finding out our kernel version
+Now we have to find out our kernel version.
+Fire up crosh using `Ctrl+Alt+T` and type in:
 ```
 $ uname -r
 ```
+**NOTE:** This command alone must be typed inside your chromebook machine. 
 
-First we need some tools installed in our chroot. I did this on a precise with xfce chroot, but it should also work on others.
+### Step 3 - Cloning chrome-os repo
+Now we need to clone the Chrome OS repo to our machine. But before that, we need o understand on which branch we are.
+There are two git repos where the kernel sources can be found: [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) and [kernel-next](https://chromium.googlesource.com/chromiumos/third_party/kernel-next/), however mostly you will need the [kernel](https://chromium.googlesource.com/chromiumos/third_party/kernel/) repo.  
+Branches can be identified by chromeos-**_version_** where version is your kernel version, which we found on the our last command.  
+**EXAMPLE:** HP chromebook 14 has kernel 3.8.11 so you would need to use the chromeos-3.8 branch.
 
-**Note:** All the shell commands on this page need to be done in the shell of your chroot if not specified otherwise.
-
+Cloning the kernel branch chromeos-3.8 to the current folder:
 ```
-$ sudo apt-get install git-core make kernel-package bc
-```
-Cloning the kernel branch chromeos-3.8 to our home folder.
-
-```
-$ cd ~
 $ git clone https://chromium.googlesource.com/chromiumos/third_party/kernel -b chromeos-3.8
 ```
-
-Before we start building we need to setup our kernel config. More info can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration)
-
-**Note:** You can obtain the current config of the chromeos by ```modprobe configs; zless /proc/config.gz```, which should be more convenient and accurate.
-
-First I had to turn off -Werror, because I got one small problem when building some wifi module. This could be a problem with the gcc compiler I used.  
-Just use your favorite text editor and edit "chromeos/config/base.config" in the kernel-next dir.
-
+**NOTE:** This process should take quite some time. At least an hour on a typical internet connection.
+Also, make sure you have at least 10GB of free space on your hard-drive.
+ 
+### Step 4 - Optional: Checking-out to a specific vesion
+This step should be done in case you're building for a specific Git version (see note in introduction for more information). Otherwise, you can jump straight to Step 6.
+Let's say our kernel version from Step 1 was `3.18.0-00000-xxxxxxxx`. In this case, you'd want to checkout to your specific version using:
 ```
-$ cd kernel
-$ vi chromeos/config/base.config
+$ git checkout 00000-xxxxxxxx
 ```
+**NOTE:** You replace `00000-xxxxxxxx` with your own numbers.
 
-Search for CONFIG_ERROR_ON_WARNING=y and make it CONFIG_ERROR_ON_WARNING=n
-  
-If you want to build extra modules that are in the kernel source, now is the time to enable them.
-For example say we want to build binfmt_misc.ko
-Search for  "CONFIG_BINFMT_MISC" in chromeos/config/base.config. It should say
+### Step 5 - Optional: Removing `-dirty` flag
+Since we're not on the latest version anymore, a `-dirty` flag would be added to our kernel version, which is a bad thing, since it has to match exactly the kernel version on our chromebook.
+To get rid of this flag, we need to edit `scripts/setlocalversion`:
+```
+$ nano scripts/setlocalversion
+```
+Inside this file, look for the following If statement (located inside `scm_version()` function):
+```
+if git diff-index --name-only HEAD | grep -qv "^scripts/package"; then
+	printf '%s' -dirty
+fi
+```
+Mark those 3 lines a comment by putting a `#` in the beginning of each line.
+
+### Step 6 - Optional: Getting our current config file
+
+You can obtain the current configuration file of Chrome OS by:
+```
+modprobe configs; zless /proc/config.gz
+```
+The config file's content should replace `chromeos/config/base.config`
+
+### Step 7 - Optional: Editing `base.config`
+#### Building extra kernel modules
+If you want to build extra modules that are in the kernel source but not enabled by default, you do so by editing the flag for those modules.
+There are basically 3 flags you should be aware of:
+
+ 1. `n` which stands for "No". Means this module will not be built.
+ 2. `y`which stands for "Yes". Means this module will be built **into the kernel**.
+ 3. `m` which stands for "Module". Means this module will be separated from the kernel.
+ 
+You will always want to choose "m" for a separate module so you can load and unload it.  
+
+**Example:** Let's say we want to build `binfmt_misc.ko`:
+```
+$ nano chromeos/config/base.config
+```
+Search for `CONFIG_BINFMT_MISC`. It should say:
 ```
 # CONFIG_BINFMT_MISC is not set
 ```
@@ -57,19 +91,21 @@ Change it to
 ```
 CONFIG_BINFMT_MISC=m
 ```
-**Note:** "m" stands for a separate module, if you choose "y" it will be build in the kernel. When build in the kernel, we can't use it. You will always need to choose "m" for a separate module so we can load and unload it.  
-Now prepare the kernel config.   
-Look at which flavor you need for your chromebook. We have x86_64 so we setup the config for chromeos-intel-pineview.  
-More info on which flavor to choose see the kernel config info site mentioned above.
- 
-```
-$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
-```
+Other modules you may want to consider enabling are `md5.ko (CONFIG_CRYPTO_MD5)`, `cifs.ko (CONFIG_CIFS)` and `autofs.ko (CONFIG_AUTOFS4_FS)`.
 
-***
+#### Dealing with errors
+
+During the build process you may face various errors. Some of them will throw you out of the process, forcing you to deal with them one way or another, some will simply warn you but won't stop the process.
+
+A good way to ignore all those errors would be turning off the `ERROR_ON_WARNING` flag in `base.config`:
+```
+$ nano chromeos/config/base.config
+```
+Change the flag `CONFIG_ERROR_ON_WARNING=y` to: `CONFIG_ERROR_ON_WARNING=n`
+ 
+### Step 7 - Optional: Cross compiling for arm
 When you are cross compiling for arm, you will need some additional steps.  
 An example for setting a config for an arm chromebook device is.
-
 ```
 $ ./chromeos/scripts/prepareconfig chromeos-exynos5
 ```
@@ -83,28 +119,39 @@ $ export ARCH=arm
 $ export CROSS_COMPILE=arm-linux-gnueabi-
 ```
 
-***  
+### Step 8 - Setting up our kernel config
 
- 
+Now we need to prepare the config file in accordance to our "flavor".  More info on this can be found [on the chromium dev pages](http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration).
+If you wish to build for an x86_64 chromebook, you should use the `chromeos-intel-pineview` flag. Otherwise, you should consult with the website mentioned above.
+```
+$ ./chromeos/scripts/prepareconfig chromeos-intel-pineview
+```
+Now, let's prepare everything:
 ```
 $ make oldconfig
 ```
-If you enabled a module it can be that when running "make oldconfig" you will be asked to set additional config options needed for the module.  
-Most of the time it will be good to just leave them at the default. Which means just pressing enter at the input field.
+**Note: ** If you enabled modules  on Step 7, when running "make oldconfig" you may be asked to set additional config options needed for the module.  Most of the time it will be good to just leave them at the default. Which means just pressing enter at the input field.
 
-Now you are all set to build the kernel and kernel modules. This is done by just typing make in the directory of your kernel source.  
+Now you are all set to build the kernel and kernel modules. This is done by just typing `make` in the directory of your kernel source.
+  
 **Note:** Go get some coffee, this will take some time. You can speed up the build by using -j \<job numbers\>. On my i7 12Gb ram I use "-j 16" with no issues. However there can sometimes be some problems with parallel jobs, so if you get errors then try first without -j.
 
-```
-$ make
-```
-**Note:** If you encounter an error like
-```
- error: unrecognized command line option ‘-fstack-protector-strong’
-```
-Then edit `arch/<your architecture>/Makefile` (or `./Makefile`) and search for -fstack-protector-strong then change it to -fstack-protector-all. I had this problem when building 3.4 kernel i386 and arm architecture. GCC below version 4.9 don't support -fstack-protector-strong.  
-When it is finished without errors, you can list the build modules (in our case binfmt_misc.ko) with.
+#### Common errors
 
+ - While running `make oldconfig` you get an error such as: `drivers/net/Kconfig:6:warning: environment variable WIFIVERSION undefined`. If you're just building modules, you may go ahead and ignore this error, as it won't affect the outcome.
+ -  If you encounter an error like `error: unrecognized command line option ‘-fstack-protector-strong’`, then you should edit your make file:
+`$ nano ./Makefile`
+ Then you need to find and replace the string `-fstack-protector-strong` with `-fstack-protector-all`. It should look something similar to this:
+```
+ifdef CONFIG_CC_STACKPROTECTOR_STRONG
+	stackp-flag := -fstack-protector-all
+	ifeq ($(call cc-option, $(stackp-flag)),)
+		$(warning Cannot use CONFIG_CC_STACKPROTECTOR_STRONG: \
+			-fstack-protector-all not supported by compiler)
+```
+
+### Step 9 - Optional: Find your modules
+When it is finished without errors, you can list the build modules (in our case binfmt_misc.ko) with:
 ```
 $ find ./ -name *.ko|grep binfmt
 ./fs/binfmt_misc.ko
