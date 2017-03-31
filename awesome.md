@@ -16,3 +16,7 @@
         echo 'keycode 133 = Super_R NoSymbol Super_R' > ~/.config/mod4.xmodmap
         echo 'xmodmap ~/.config/mod4.xmodmap' >> ~/.xinitrc
         ```
+
+### Testing in Ubuntu Xenial: 
+    As of 2017/3/30, following the instruction for 'awesome' installation, there are errors to start awesome. It seems errors in the default awesome startup rc file, mainly relating to the widget/wibox etc. 
+Probably someone needs to tweak the setting to solve these issues in Xenial.
