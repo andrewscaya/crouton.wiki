@@ -60,3 +60,4 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 * [Repack kernel to enable VT-x for Virtualbox](https://github.com/dnschneid/crouton/wiki/Repack-kernel-to-Enable-VT_x-for-Virtualbox)
 * [Screencasting on a Chromebook](https://github.com/dnschneid/crouton/wiki/Screencasting-on-a-Chromebook)
 * [Ripping CDs on a Chromebook](https://github.com/dnschneid/crouton/wiki/Ripping-CDs)
+* [Change chroot user password](https://github.com/dnschneid/crouton/wiki/Change-Chroot-User-Password)
