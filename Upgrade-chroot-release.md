@@ -6,13 +6,16 @@ crouton nominally doesn't support EOL releases of distros, but feel free to [fil
 
 | Release name | Release # | End-Of-Life date |
 | --- | --- | :--- |
-| **`precise`** | **12.04 LTS** | **_will reach EOL in April 2017_**
+| **`precise`** | **12.04 LTS** | **_reached EOL on 28 April 2017_**
+| `quantal`  | 12.10 | reached EOL on 16 May 2014
+| `raring`  | 13.04 | reached EOL on 27 January 2014
+| `saucy`  | 13.10 | reached EOL on 17 July 2014
 | `utopic`  | 14.10 | reached EOL on 23 July 2015
 | `vivid`   | 15.04 | reached EOL on 04 February 2016
 
 See the [Ubuntu wiki](https://wiki.ubuntu.com/Releases) for a full list.
 
-##### Since `precise` is on the cusp of being EOL'd and `xenial` is now the default release, please upgrade your `precise` chroot(s) [as shown below](#to-upgrade-to-a-more-recent-version-of-ubuntu) or install a new one with `-r xenial`.
+##### Since `precise` is now EOL'd and `xenial` is now the default release, please upgrade your `precise` chroot(s) [as shown below](#to-upgrade-to-a-more-recent-version-of-ubuntu) or install a new one with `-r xenial`.
 
 ##### And it's *always* wise to [backup your chroot(s)](https://github.com/dnschneid/crouton#a-backup-a-day-keeps-the-price-gouging-data-restoration-services-away) before an upgrade, update or any major change.
 
