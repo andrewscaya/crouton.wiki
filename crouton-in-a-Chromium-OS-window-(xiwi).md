@@ -4,17 +4,17 @@
 Regardless of how you intend to use xiwi (full desktop environment vs. single-app), you need to add it to your chroot.
 
 1. Install the `xiwi` target into your chroot, either via update (`crouton -u -t xiwi`) or via initial install (`crouton -t xiwi,xfce`).  If you only intend to use the single-app mode, you can avoid installing a desktop environment entirely (`-t xiwi`).
-2. Ensure you have the [Chromium OS extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) installed.
+2. Ensure you have the [Chromium OS 'crouton integration' extension](https://chrome.google.com/webstore/detail/crouton-integration/gcpneefbbnfalgjniomfjknbcgkbijom) installed.
 
 If you want to temporarily launch using native Xorg, add the -X parameter to your enter- or start* command (e.g.: `sudo startxfce4 -X xorg`).
 
-You can set the default method back to xorg by updating with the `xorg` target explicitly, after which you can still use xiwi via -X (e.g.: `sudo startxfce4 -X xiwi`).
+You can set the default xmethod back to xorg by updating with the `xorg` target explicitly, after which you can still use xiwi via -X (e.g.: `sudo startxfce4 -X xiwi`).
 
 Hit the full screen (above the 5 key) or switch window (above the 6 key) to get out of full-screen crouton.
 
-If you close the window, xiwi is still running.  You can get back to your windows via the extension dropdown.
+If you close the window, xiwi is still running.  You can get back to your windows via the 'crouton integration' extension dropdown.
 
-Ctrl+Alt+Shift+Back/Forward still works to cycle chroots, although it makes less sense here since Chromium OS's window management works fine too.
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Back/Forward</kbd> still works to cycle chroots, although it makes less sense here since Chromium OS's window management works fine too.
 
 You can have xiwi chroots and xorg choots running simultaneously.  Usually it's not a good idea to run two instances of a desktop environment in the same chroot at the same time, but in most cases it's fine to run multiple xiwi single-application instances even alongside a desktop environment inside the same chroot.
 
@@ -38,7 +38,7 @@ If your application forks and quits, xiwi may get confused and quit as well (you
 
 You can pass parameters to your application like normal, but remember that if you use the combined form (e.g., `sudo enter-chroot xiwi gimp`), your current directory is ignored.  So even if you're in your Downloads folder and want to edit img.jpg, `sudo enter-chroot -b xiwi gimp ~/Downloads/img.jpg` is necessary.
 
-Single-window applications work better than multi-window applications, but if you end up with multiple windows, you can switch between them via either the tabs at the top, or via the Ctrl+Alt+Tab and Ctrl+Alt+Shift+Tab keyboard shortcuts.  Ctrl+Alt+Shift+Escape acts the same as the close button on most windows.  If a pop-up window appears in a weird place, you can either drag-move it, or Alt+drag to resize it.
+Single-window applications work better than multi-window applications, but if you end up with multiple windows, you can switch between them via either the tabs at the top, or via the <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Tab</kbd> and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> keyboard shortcuts.  <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Escape</kbd> acts the same as the close button on most windows.  If a pop-up window appears in a weird place, you can either drag-move it, or <kbd>Alt</kbd>+<kbd>'Drag'</kbd> to resize it.
 
 If you launch applications via aliases, the xiwi command will not know about them.  You can add the following snippet to your .bashrc/.zshrc to handle basic aliases:
 
