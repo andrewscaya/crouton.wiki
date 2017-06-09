@@ -1,30 +1,3 @@
-Hi crouton users,
-
-I have a DAW installed on my Dell Chromebook 11 Touchscreen with 4 GB of RAM. It is running the developer edition of ChromeOS in developer mode. CRAS has improved and I no longer need to start Jack, or add the KxStudio repos. I successfully installed LMMS, Audacity, Ardour, GIMP, Wine, and KDEnLive using crouton with xfce4 with precise, trusty, plus the ChromeOS extension. No latency issues with audio and no longer need to add user to hwaudio group, or start jack beforehand. I learned the hard way not to install too many applications as crouton fails if it runs out of hard drive space. Currently, my working setup is xfce4, precise, LMMS, SunVox, GIMP, KDEnLive, and 6 gigs of remaining space. I am definitely taking advantage of the 100 GB of google drive for all of my incidental files. I also created a mini-file system in my Downloads folder so that if/when crouton fails, ChromeOS saves all of my important files. So far so good, amazing value for $250 (bought it refurbished) :)
-
-Sincerely,
-
-Daniel@aeoluslaude.com
-
-###
-Older thread
-###
-
-David Schneider suggested:  If cras adds too much latency then be sure to add yourself to the hwaudio group, stop cras, and change the default alsa pcm to hw0.
-
-I haven't tried that yet, but here is how to stop cras:
-
-Log-out of Linux and it will bring you back to the Chrome OS.
-
-Type in this at your crosh shell prompt to turn off the Chrome OS system audio:
-
-sudo initctl stop cras
-
-It will return:
-
-cras stop/waiting
-
---------------------------------------------------------------------------------------------
 
 **If you have a samsung ARM processor, follow these instructions! kxstudio will not work for you as the repositories are all for x86 and x64 architectures.**
 
