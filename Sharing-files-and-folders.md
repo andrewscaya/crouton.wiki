@@ -10,7 +10,7 @@ subdirectories of the following locations:
 * shared:    /mnt/stateful_partition/crouton/shared
 * encrypted: ~/crouton/shared
 
-*Inside* the chroot, any absolute or user-relative path (~/x or ~user/x) is OK. **Using a path that already exists in the chroot will result in that path being overwritten and lost.**
+*Inside* the chroot, any absolute or user-relative path (~/x or ~user/x) is OK. **Using a path that already exists in the chroot will result in that path being overmounted and difficult to access.**
 
 Syntax is as follows:
 
