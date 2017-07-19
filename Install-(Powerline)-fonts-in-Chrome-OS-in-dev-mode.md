@@ -1,6 +1,6 @@
 Suppose you want to install some extra fonts (eg [Powerline fonts](https://github.com/powerline/fonts)) to spice up your Crosh Window (eg for [Zsh + agnoster](https://github.com/agnoster/agnoster-zsh-theme)). You might be surprised that after following a tutorial (even those specific to Chrome OS) that places the fonts in your home directory  `fc-cache -vf` does not pick up your new fonts despite the existence of `/etc/fonts/conf.d/50-user.conf` (and even if you manually specify the directory, you will still run into problems with the powerline symbols).
  
-The reason is that [the Chrome OS devs have patched the fontconfig to disable loading files from the home directory](https://groups.google.com/a/chromium.org/forum/#!msg/chromium-os-dev/SOD7a16iZ7U/mAC1c63MVEwJ)
+The reason is that [the Chrome OS devs have patched the fontconfig to disable loading files from the home directory](https://groups.google.com/a/chromium.org/forum/#!msg/chromium-os-dev/SOD7a16iZ7U/mAC1c63MVEwJ).
 
 So how can you install fonts? The solution is to install to `/usr/local/share/fonts`. This location is not in the default fontconfig config so you need to add
 
