@@ -10,3 +10,5 @@ So how can you install fonts? The solution is to install to `/usr/local/share/fo
 <dir>/usr/local/share/fonts</dir>
 ```
 to `/etc/fonts/local.conf`
+
+If it complains about being readonly you should remount the partition in rw mode: https://github.com/dnschneid/crouton/issues/582#issuecomment-32581668
