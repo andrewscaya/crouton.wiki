@@ -4,4 +4,4 @@ If no release is specified, `xenial` is installed (Ubuntu 16.04 LTS). Prior rele
 
 ### Upgrade
 
-See [https://github.com/dnschneid/crouton/wiki/Upgrade-chroot-release](upgrade chroot release) wiki page.
+See [upgrade chroot release](https://github.com/dnschneid/crouton/wiki/Upgrade-chroot-release) wiki page.
