@@ -50,6 +50,7 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 ### [[crouton in a Chromium OS window (xiwi)]]
 
 ## Applications
+* [[Mail]]
 * [[Printing]]
 * [[VPNC]] - connect to VPNs not supported by Chromium OS
 * [[Using Cisco AnyConnect VPN with openconnect]]
