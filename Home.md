@@ -62,3 +62,4 @@ Feel free to add your tips and tricks to the wiki.  Do test any commands and scr
 * [Screencasting on a Chromebook](https://github.com/dnschneid/crouton/wiki/Screencasting-on-a-Chromebook)
 * [Ripping CDs on a Chromebook](https://github.com/dnschneid/crouton/wiki/Ripping-CDs)
 * [Change chroot user password](https://github.com/dnschneid/crouton/wiki/Change-Chroot-User-Password)
+* [Word Salad: A target for WordPress LEMP development](https://github.com/10up/word-salad)
