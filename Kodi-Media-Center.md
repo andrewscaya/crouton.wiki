@@ -1,8 +1,6 @@
 from [kodi.tv](kodi.tv)
 >Kodi (formerly XBMC) is a free and open source media player application developed by the XBMC/Kodi Foundation, a non-profit technology consortium. Kodi is available for multiple operating-systems and hardware platforms, featuring a 10-foot user interface for use with televisions and remote controls. It allows users to play and view most videos, music, podcasts, and other digital media files from local and network storage media and the internet.
 
-# This target is under development and exists in the kodi branch.  Development is 90% complete, and is mostly awaiting testing.
-
 Kodi is a target that can be installed with `-t kodi`.
 
 ### Features/Notes:
